@@ -1,0 +1,5 @@
+name: weight_calibrated_controller
+# Pinch valve controller that holds mL/h: the drop rate target follows the drop volume it measures by weighing.
+params: [params_base]
+set: {end_action: clamp}
+device: {type: weight_calibrated_controller}

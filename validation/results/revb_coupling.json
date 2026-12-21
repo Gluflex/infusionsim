@@ -1,0 +1,132 @@
+{
+  "case": "revb_coupling",
+  "kind": "VALIDATION of volume conservation (drop_cv part is a consistency check)",
+  "data_files": [
+    "research/data/revb_bench/run_summary.csv",
+    "research/data/revb_bench/window_stats.csv",
+    "research/data/revb_bench/quantisation_expectation.csv"
+  ],
+  "assumed": "tubing 2.2 m, head 0.91 m, 22 degC, no cannula (base values; not recorded in Rev-B)",
+  "criterion": "model CV within factor 1.5 of observed CV; agrees 6/6, partly >= 4/6",
+  "n_within": 6,
+  "verdict": "agrees",
+  "runs": {
+    "V50_02": {
+      "scale_flow_mlh": 120.09,
+      "q_initial_set_mlh": 147.40977839107137,
+      "outlet_drop_mg": 39.55,
+      "outlet_drop_sd_mg": 2.66,
+      "model_mean_flow_mlh": 120.08965134946826,
+      "chamber_drops_per_run": 387.35,
+      "liquid_volume_drift_relative_to_delivered": 8.333462919319269e-11,
+      "w60": {
+        "n_windows_obs": 46,
+        "mean_obs_uL": 55.17,
+        "sd_obs_uL": 0.95,
+        "cv_obs_pct": 1.71,
+        "floor_cv_pct": 1.58,
+        "mean_model_uL": 51.6154336572399,
+        "sd_model_uL": 0.7190701249467224,
+        "cv_model_pct": 1.3931198518295151,
+        "cv_model_pct_p5_p95": [
+          1.1755504452414205,
+          1.5497879135920598
+        ],
+        "within_factor_1.5": true
+      },
+      "w300": {
+        "n_windows_obs": 22,
+        "mean_obs_uL": 55.06,
+        "sd_obs_uL": 0.2,
+        "cv_obs_pct": 0.36,
+        "floor_cv_pct": 0.33,
+        "mean_model_uL": 51.6026046522323,
+        "sd_model_uL": 0.1524980219088808,
+        "cv_model_pct": 0.2955342832142245,
+        "cv_model_pct_p5_p95": [
+          0.21080755478586102,
+          0.3439476923878187
+        ],
+        "within_factor_1.5": true
+      }
+    },
+    "V50_03": {
+      "scale_flow_mlh": 64.04,
+      "q_initial_set_mlh": 78.72976566417158,
+      "outlet_drop_mg": 41.98,
+      "outlet_drop_sd_mg": 1.67,
+      "model_mean_flow_mlh": 64.03970980801454,
+      "chamber_drops_per_run": 206.65,
+      "liquid_volume_drift_relative_to_delivered": 6.61007897656631e-10,
+      "w60": {
+        "n_windows_obs": 43,
+        "mean_obs_uL": 52.93,
+        "sd_obs_uL": 1.31,
+        "cv_obs_pct": 2.47,
+        "floor_cv_pct": 3.02,
+        "mean_model_uL": 51.605195856889495,
+        "sd_model_uL": 1.3644498053497722,
+        "cv_model_pct": 2.643906258311324,
+        "cv_model_pct_p5_p95": [
+          2.2999719872785804,
+          3.0167710868770015
+        ],
+        "within_factor_1.5": true
+      },
+      "w300": {
+        "n_windows_obs": 19,
+        "mean_obs_uL": 52.81,
+        "sd_obs_uL": 0.25,
+        "cv_obs_pct": 0.48,
+        "floor_cv_pct": 0.44,
+        "mean_model_uL": 51.5334544574613,
+        "sd_model_uL": 0.27583912175408126,
+        "cv_model_pct": 0.5352407809928359,
+        "cv_model_pct_p5_p95": [
+          0.4319130375798049,
+          0.6067511533919387
+        ],
+        "within_factor_1.5": true
+      }
+    },
+    "V50_05": {
+      "scale_flow_mlh": 47.66,
+      "q_initial_set_mlh": 58.618002312546594,
+      "outlet_drop_mg": 39.86,
+      "outlet_drop_sd_mg": 1.07,
+      "model_mean_flow_mlh": 47.65979650690854,
+      "chamber_drops_per_run": 153.95,
+      "liquid_volume_drift_relative_to_delivered": 1.2683954163634003e-09,
+      "w60": {
+        "n_windows_obs": 54,
+        "mean_obs_uL": 52.22,
+        "sd_obs_uL": 1.39,
+        "cv_obs_pct": 2.67,
+        "floor_cv_pct": 3.13,
+        "mean_model_uL": 51.586610872140795,
+        "sd_model_uL": 1.8175913775964438,
+        "cv_model_pct": 3.5232933621403526,
+        "cv_model_pct_p5_p95": [
+          2.9804519167492725,
+          4.166202664375887
+        ],
+        "within_factor_1.5": true
+      },
+      "w300": {
+        "n_windows_obs": 30,
+        "mean_obs_uL": 52.18,
+        "sd_obs_uL": 0.36,
+        "cv_obs_pct": 0.69,
+        "floor_cv_pct": 0.7,
+        "mean_model_uL": 51.51314046735786,
+        "sd_model_uL": 0.37113524454592234,
+        "cv_model_pct": 0.7204905613928898,
+        "cv_model_pct_p5_p95": [
+          0.6250197640720141,
+          0.8675308560924981
+        ],
+        "within_factor_1.5": true
+      }
+    }
+  }
+}

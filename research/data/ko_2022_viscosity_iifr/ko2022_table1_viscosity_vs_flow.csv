@@ -1,0 +1,16 @@
+fluid,viscosity_mPa_s_at_20C_shear200_per_s,iifr_preset_mL_per_h,measured_median_mL_per_h,measured_mean_mL_per_h,measured_sd_mL_per_h,poiseuille_prediction_from_saline_mL_per_h
+0.9% NaCl,1.07,20,18.7,18.66,0.393,
+0.9% NaCl,1.07,100,95.3,96.24,1.647,
+0.9% NaCl,1.07,250,247.08,247.19,2.15,
+Hartmann,1.12,20,17.29,17.43,0.34,17.83
+Hartmann,1.12,100,98.13,97.86,1.285,91.94
+Hartmann,1.12,250,245.47,245.25,3.021,236.15
+Plasma solution-A,1.1,20,18.53,18.51,0.567,18.15
+Plasma solution-A,1.1,100,95.67,95.71,0.507,93.62
+Plasma solution-A,1.1,250,241.99,242.2,3.98,240.45
+6% hetastarch,2.77,20,7.63,7.51,0.269,7.21
+6% hetastarch,2.77,100,38.43,38.11,0.489,37.18
+6% hetastarch,2.77,250,113.9,111.83,5.49,95.48
+5% albumin,1.86,20,15.44,15.36,0.427,
+5% albumin,1.86,100,81.81,81.01,1.264,
+5% albumin,1.86,250,204.53,206.0,3.868,

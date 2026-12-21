@@ -1,0 +1,206 @@
+{
+  "case": "drop_volume",
+  "kind": "CALIBRATION (Horiuchi, Leetang, Rev-B) and VALIDATION (Oh 2025)",
+  "data_files": [
+    "research/notes/B_problem_size.md (Horiuchi 2020 quotes)",
+    "research/data/leetang_2013_imeko_drop_volume/fig3_fig4_drop_volume_vs_flow_read_by_eye.csv",
+    "research/data/revb_bench/run_summary.csv",
+    "research/data/oh_2025_drop_weight/oh2025_suppl_tables_7_8_9_mass_of_100_drops.csv"
+  ],
+  "saline_density_24C_g_mL": 1.00358983284,
+  "calibration_sets": [
+    {
+      "name": "Horiuchi 2020 Table 2 (JMS 20 drops/mL)",
+      "kind": "CALIBRATION",
+      "n": 7,
+      "inside_95_band": 7,
+      "mean_data_uL": 50.23571428571428,
+      "mean_model_uL": 51.619079283978614,
+      "mean_relative_difference_pct": -2.6947326253300874,
+      "slope_per_100_mlh": 0.02777574220329013
+    },
+    {
+      "name": "Horiuchi 2020 results text (25, 150, 500 mL/h)",
+      "kind": "CALIBRATION",
+      "n": 3,
+      "inside_95_band": 3,
+      "mean_data_uL": 50.46666666666666,
+      "mean_model_uL": 51.6823524703098,
+      "mean_relative_difference_pct": -2.3772744131570267,
+      "slope_per_100_mlh": 0.026281957685335887
+    },
+    {
+      "name": "Leetang 2013 20gtt_no1",
+      "kind": "CALIBRATION",
+      "n": 3,
+      "inside_95_band": 3,
+      "mean_data_uL": 52.76666666666667,
+      "mean_model_uL": 51.88269441346133,
+      "mean_relative_difference_pct": 1.7078435352209393,
+      "slope_per_100_mlh": -0.017685386286068958
+    },
+    {
+      "name": "Leetang 2013 20gtt_no2",
+      "kind": "CALIBRATION",
+      "n": 3,
+      "inside_95_band": 3,
+      "mean_data_uL": 52.56666666666666,
+      "mean_model_uL": 51.88269441346133,
+      "mean_relative_difference_pct": 1.3206994855891643,
+      "slope_per_100_mlh": -0.009422110552763924
+    },
+    {
+      "name": "Leetang 2013 20gtt_no3",
+      "kind": "CALIBRATION",
+      "n": 3,
+      "inside_95_band": 3,
+      "mean_data_uL": 51.26666666666667,
+      "mean_model_uL": 51.88269441346133,
+      "mean_relative_difference_pct": -1.1886484127378618,
+      "slope_per_100_mlh": 0.009848982271831586
+    },
+    {
+      "name": "Rev-B runs 01, 02, 03, 05 (run 04 exploratory)",
+      "kind": "CALIBRATION",
+      "n": 4,
+      "inside_95_band": 4,
+      "mean_data_uL": 54.025000000000006,
+      "mean_model_uL": 51.57361267627876,
+      "mean_relative_difference_pct": 4.750774967647203,
+      "slope_per_100_mlh": null
+    },
+    {
+      "name": "Rev-B run 04 (exploratory, many UART gaps)",
+      "kind": "not counted",
+      "n": 1,
+      "inside_95_band": 0,
+      "mean_data_uL": 58.41,
+      "mean_model_uL": 51.519316774050864,
+      "mean_relative_difference_pct": 13.374950712505985,
+      "slope_per_100_mlh": null
+    }
+  ],
+  "oh2025": {
+    "n": 120,
+    "inside": 116,
+    "fraction": 0.9666666666666667,
+    "verdict": "agrees",
+    "criteria": {
+      "agrees": 0.9,
+      "partly": 0.7
+    },
+    "per_product": {
+      "A": {
+        "n": 42,
+        "inside": 38,
+        "mean_uL": 48.91962481954044,
+        "mean_model_uL": 51.50055960914156,
+        "relative_difference_pct": -5.011469407689695,
+        "slope_per_100_mlh_all_bags": 0.02821832391772215,
+        "slope_per_100_mlh_by_curve": {
+          "trial1_bag900": 0.02785757813180111,
+          "trial1_bag500": 0.031242752352310877,
+          "trial1_bag100": 0.031242752352310877,
+          "trial2_bag900": 0.021691893397715545,
+          "trial2_bag500": 0.02874288116806161,
+          "trial2_bag100": 0.02874288116806161
+        }
+      },
+      "B": {
+        "n": 42,
+        "inside": 42,
+        "mean_uL": 53.47470142737349,
+        "mean_model_uL": 51.47403846148644,
+        "relative_difference_pct": 3.8867417938928117,
+        "slope_per_100_mlh_all_bags": 0.025769353480437726,
+        "slope_per_100_mlh_by_curve": {
+          "trial1_bag900": -1.657708426022457e-16,
+          "trial1_bag500": 0.006684558374852204,
+          "trial1_bag100": 0.009475139366882329,
+          "trial2_bag900": 0.045393243643301134,
+          "trial2_bag500": 0.040951205580796055,
+          "trial2_bag100": 0.055435548123613315
+        }
+      },
+      "C": {
+        "n": 36,
+        "inside": 36,
+        "mean_uL": 54.47112443533697,
+        "mean_model_uL": 51.46916221872981,
+        "relative_difference_pct": 5.83254532850106,
+        "slope_per_100_mlh_all_bags": 0.019234337077970825,
+        "slope_per_100_mlh_by_curve": {
+          "trial1_bag900": 0.024513790898876994,
+          "trial1_bag500": 0.024513790898876994,
+          "trial1_bag100": 0.024979184013322372,
+          "trial2_bag900": 0.015294589538950937,
+          "trial2_bag500": 0.006335246329283775,
+          "trial2_bag100": 0.020117261451732083
+        }
+      }
+    },
+    "set_means_uL": [
+      48.91962481954044,
+      53.47470142737349,
+      54.47112443533697
+    ],
+    "mean_all_uL": 52.17935151702097,
+    "mean_model_uL": 51.48185799033874,
+    "band_half_width_pct": 9.79128008637906,
+    "slopes_by_curve_per_100_mlh": [
+      0.02785757813180111,
+      0.031242752352310877,
+      0.031242752352310877,
+      0.021691893397715545,
+      0.02874288116806161,
+      0.02874288116806161,
+      -1.657708426022457e-16,
+      0.006684558374852204,
+      0.009475139366882329,
+      0.045393243643301134,
+      0.040951205580796055,
+      0.055435548123613315,
+      0.024513790898876994,
+      0.024513790898876994,
+      0.024979184013322372,
+      0.015294589538950937,
+      0.006335246329283775,
+      0.020117261451732083
+    ],
+    "model_slope_dist": {
+      "type": "normal",
+      "mean": 0.003,
+      "sd": 0.02
+    },
+    "slopes_outside_model_95pct_interval": 2,
+    "slopes_n": 18,
+    "residual_bag_100_vs_900_change_pct": {
+      "A": -1.44092219020171,
+      "B": -0.6631299734747964,
+      "C": -1.6666666666666718
+    }
+  },
+  "code_check": [
+    {
+      "q_mlh": 25.0,
+      "formula_uL": 51.461375,
+      "mean_drop_volume_uL": 51.461375000000004,
+      "simulated_mean_uL": 51.48088276162271,
+      "n_drops": 346
+    },
+    {
+      "q_mlh": 100.0,
+      "formula_uL": 51.57725000000001,
+      "mean_drop_volume_uL": 51.57725000000001,
+      "simulated_mean_uL": 51.59194657617473,
+      "n_drops": 1385
+    },
+    {
+      "q_mlh": 250.0,
+      "formula_uL": 51.809,
+      "mean_drop_volume_uL": 51.809000000000005,
+      "simulated_mean_uL": 51.72795259422235,
+      "n_drops": 3462
+    }
+  ]
+}

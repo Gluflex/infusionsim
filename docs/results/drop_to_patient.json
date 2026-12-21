@@ -1,0 +1,528 @@
+{
+ "steady": [
+  {
+   "label": "steady",
+   "rate_mLh": 5,
+   "hours": 8.0,
+   "flow_start_mLh": 3.8546764572491106,
+   "flow_end_mLh": 2.8707879220359858,
+   "per_drop": {
+    "n": 473,
+    "drop_volume_mean_uL": 50.94736420572177,
+    "drop_volume_cv": 0.024362024167649335,
+    "outflow_per_interval_mean_uL": 50.95266655001875,
+    "outflow_per_interval_cv": 0.024355257834667295,
+    "ratio_to_nominal_mean": 1.0190533310003749,
+    "ratio_to_nominal_sd": 0.024819306623790685,
+    "ratio_to_own_drop_sd": 9.744769484649063e-06
+   },
+   "window_1min": {
+    "n_windows": 2744,
+    "drops_per_window": 1.032069970845481,
+    "vol_ratio_mean": 1.0105396160460738,
+    "vol_ratio_sd": 0.10283047440774183,
+    "vol_ratio_min": 0.4959732580803866,
+    "vol_ratio_max": 1.2807128125253309,
+    "drug_ratio_mean": 1.0105396160397564,
+    "drug_ratio_sd": 0.1028304744084596,
+    "drug_ratio_min": 0.49597325807654075,
+    "drug_ratio_max": 1.2807128125249827
+   },
+   "window_5min": {
+    "n_windows": 557,
+    "drops_per_window": 5.039497307001795,
+    "vol_ratio_mean": 1.0254459893986714,
+    "vol_ratio_sd": 0.08398934084491318,
+    "vol_ratio_min": 0.8470386142086935,
+    "vol_ratio_max": 1.2680074205922853,
+    "drug_ratio_mean": 1.0254459893920955,
+    "drug_ratio_sd": 0.08398934084425878,
+    "drug_ratio_min": 0.8470386142026953,
+    "drug_ratio_max": 1.2680074205825385
+   },
+   "window_60min": {
+    "n_windows": 41,
+    "drops_per_window": 60.19512195121951,
+    "vol_ratio_mean": 1.0197800565589388,
+    "vol_ratio_sd": 0.007027332423774616,
+    "vol_ratio_min": 1.0063910479271132,
+    "vol_ratio_max": 1.036460849754099,
+    "drug_ratio_mean": 1.0197800565522692,
+    "drug_ratio_sd": 0.00702733242362341,
+    "drug_ratio_min": 1.0063910479185105,
+    "drug_ratio_max": 1.036460849745454
+   }
+  },
+  {
+   "label": "steady",
+   "rate_mLh": 10,
+   "hours": 8.0,
+   "flow_start_mLh": 7.686834958388195,
+   "flow_end_mLh": 5.708186033423895,
+   "per_drop": {
+    "n": 943,
+    "drop_volume_mean_uL": 50.95384457614473,
+    "drop_volume_cv": 0.02506806881722304,
+    "outflow_per_interval_mean_uL": 50.959149114000425,
+    "outflow_per_interval_cv": 0.02505409123589003,
+    "ratio_to_nominal_mean": 1.0191829822800085,
+    "ratio_to_nominal_sd": 0.025534703424109823,
+    "ratio_to_own_drop_sd": 2.0299506090831335e-05
+   },
+   "window_1min": {
+    "n_windows": 2808,
+    "drops_per_window": 2.011039886039886,
+    "vol_ratio_mean": 1.049158672646524,
+    "vol_ratio_sd": 0.21895164109398071,
+    "vol_ratio_min": 0.6780390642333127,
+    "vol_ratio_max": 2.0612953939618706,
+    "drug_ratio_mean": 1.0491586726425475,
+    "drug_ratio_sd": 0.21895164109309356,
+    "drug_ratio_min": 0.6780390642305445,
+    "drug_ratio_max": 2.0612953939538676
+   },
+   "window_5min": {
+    "n_windows": 557,
+    "drops_per_window": 10.048473967684021,
+    "vol_ratio_mean": 1.0213099074856968,
+    "vol_ratio_sd": 0.044671654413677056,
+    "vol_ratio_min": 0.9263208897152643,
+    "vol_ratio_max": 1.1274298151310407,
+    "drug_ratio_mean": 1.0213099074818168,
+    "drug_ratio_sd": 0.044671654413495326,
+    "drug_ratio_min": 0.9263208897114739,
+    "drug_ratio_max": 1.1274298151260156
+   },
+   "window_60min": {
+    "n_windows": 41,
+    "drops_per_window": 120.17073170731707,
+    "vol_ratio_mean": 1.0189006383641028,
+    "vol_ratio_sd": 0.00419011728846137,
+    "vol_ratio_min": 1.0103704214722449,
+    "vol_ratio_max": 1.026162776334983,
+    "drug_ratio_mean": 1.0189006383601302,
+    "drug_ratio_sd": 0.004190117288524978,
+    "drug_ratio_min": 1.0103704214677474,
+    "drug_ratio_max": 1.026162776330442
+   }
+  },
+  {
+   "label": "steady",
+   "rate_mLh": 25,
+   "hours": 8.0,
+   "flow_start_mLh": 19.3937944492256,
+   "flow_end_mLh": 14.081779687864858,
+   "per_drop": {
+    "n": 2340,
+    "drop_volume_mean_uL": 50.950080552654505,
+    "drop_volume_cv": 0.025157945552406236,
+    "outflow_per_interval_mean_uL": 50.9554012619534,
+    "outflow_per_interval_cv": 0.025123360414058528,
+    "ratio_to_nominal_mean": 1.0191080252390683,
+    "ratio_to_nominal_sd": 0.02560341821894056,
+    "ratio_to_own_drop_sd": 5.727493367088071e-05
+   },
+   "window_1min": {
+    "n_windows": 2808,
+    "drops_per_window": 4.988960113960114,
+    "vol_ratio_mean": 1.026718670453803,
+    "vol_ratio_sd": 0.09144976451620486,
+    "vol_ratio_min": 0.8494363116761389,
+    "vol_ratio_max": 1.2891820549734947,
+    "drug_ratio_mean": 1.0267186704520814,
+    "drug_ratio_sd": 0.09144976451604907,
+    "drug_ratio_min": 0.849436311674777,
+    "drug_ratio_max": 1.2891820549712831
+   },
+   "window_5min": {
+    "n_windows": 557,
+    "drops_per_window": 24.935368043087973,
+    "vol_ratio_mean": 1.0192775864118235,
+    "vol_ratio_sd": 0.018118183320802513,
+    "vol_ratio_min": 0.9757269400467788,
+    "vol_ratio_max": 1.0688115797318627,
+    "drug_ratio_mean": 1.01927758641011,
+    "drug_ratio_sd": 0.018118183320791674,
+    "drug_ratio_min": 0.9757269400449536,
+    "drug_ratio_max": 1.068811579729747
+   },
+   "window_60min": {
+    "n_windows": 41,
+    "drops_per_window": 298.0975609756098,
+    "vol_ratio_mean": 1.0189492022391826,
+    "vol_ratio_sd": 0.0019136061759822411,
+    "vol_ratio_min": 1.0150980439544701,
+    "vol_ratio_max": 1.0229152401069928,
+    "drug_ratio_mean": 1.018949202237448,
+    "drug_ratio_sd": 0.0019136061759633136,
+    "drug_ratio_min": 1.015098043952619,
+    "drug_ratio_max": 1.0229152401051655
+   }
+  },
+  {
+   "label": "steady",
+   "rate_mLh": 50,
+   "hours": 8.0,
+   "flow_start_mLh": 38.8606862442773,
+   "flow_end_mLh": 27.3220218689969,
+   "per_drop": {
+    "n": 4619,
+    "drop_volume_mean_uL": 50.97074610727227,
+    "drop_volume_cv": 0.024992408659994705,
+    "outflow_per_interval_mean_uL": 50.97607576707805,
+    "outflow_per_interval_cv": 0.024923758952540176,
+    "ratio_to_nominal_mean": 1.019521515341561,
+    "ratio_to_nominal_sd": 0.025410308495301553,
+    "ratio_to_own_drop_sd": 0.00013678250567155094
+   },
+   "window_1min": {
+    "n_windows": 2808,
+    "drops_per_window": 9.848290598290598,
+    "vol_ratio_mean": 1.021211752431198,
+    "vol_ratio_sd": 0.042020001306413875,
+    "vol_ratio_min": 0.9141513344242187,
+    "vol_ratio_max": 1.154321069645903,
+    "drug_ratio_mean": 1.021211752430302,
+    "drug_ratio_sd": 0.042020001306376904,
+    "drug_ratio_min": 0.914151334423238,
+    "drug_ratio_max": 1.1543210696456454
+   },
+   "window_5min": {
+    "n_windows": 557,
+    "drops_per_window": 49.217235188509875,
+    "vol_ratio_mean": 1.0195345607859896,
+    "vol_ratio_sd": 0.009251350488077022,
+    "vol_ratio_min": 0.9973681624475595,
+    "vol_ratio_max": 1.0453686625849314,
+    "drug_ratio_mean": 1.0195345607850932,
+    "drug_ratio_sd": 0.00925135048807161,
+    "drug_ratio_min": 0.9973681624462326,
+    "drug_ratio_max": 1.0453686625838625
+   },
+   "window_60min": {
+    "n_windows": 41,
+    "drops_per_window": 588.439024390244,
+    "vol_ratio_mean": 1.019455803273102,
+    "vol_ratio_sd": 0.0011978000936527617,
+    "vol_ratio_min": 1.015723298780882,
+    "vol_ratio_max": 1.0213468707280504,
+    "drug_ratio_mean": 1.0194558032722045,
+    "drug_ratio_sd": 0.0011978000936594397,
+    "drug_ratio_min": 1.0157232987799882,
+    "drug_ratio_max": 1.021346870727218
+   }
+  },
+  {
+   "label": "steady",
+   "rate_mLh": 100,
+   "hours": 4.0,
+   "flow_start_mLh": 78.39097032479694,
+   "flow_end_mLh": 57.28012555908758,
+   "per_drop": {
+    "n": 4770,
+    "drop_volume_mean_uL": 51.02237577107577,
+    "drop_volume_cv": 0.025056007534337565,
+    "outflow_per_interval_mean_uL": 51.02770851035076,
+    "outflow_per_interval_cv": 0.02491270433995786,
+    "ratio_to_nominal_mean": 1.0205541702070153,
+    "ratio_to_nominal_sd": 0.025424764305278402,
+    "ratio_to_own_drop_sd": 0.00026983784560659433
+   },
+   "window_1min": {
+    "n_windows": 1369,
+    "drops_per_window": 20.821767713659607,
+    "vol_ratio_mean": 1.0209759021517388,
+    "vol_ratio_sd": 0.0209418359951827,
+    "vol_ratio_min": 0.960044537607047,
+    "vol_ratio_max": 1.086155324400093,
+    "drug_ratio_mean": 1.0209759021512843,
+    "drug_ratio_sd": 0.020941835995176877,
+    "drug_ratio_min": 0.9600445376067627,
+    "drug_ratio_max": 1.0861553243996902
+   },
+   "window_5min": {
+    "n_windows": 269,
+    "drops_per_window": 104.04832713754647,
+    "vol_ratio_mean": 1.0206106922036653,
+    "vol_ratio_sd": 0.004868734603857115,
+    "vol_ratio_min": 1.0069048002789753,
+    "vol_ratio_max": 1.0315828295234795,
+    "drug_ratio_mean": 1.020610692203213,
+    "drug_ratio_sd": 0.004868734603854701,
+    "drug_ratio_min": 1.006904800278413,
+    "drug_ratio_max": 1.0315828295230154
+   },
+   "window_60min": {
+    "n_windows": 17,
+    "drops_per_window": 1246.0588235294117,
+    "vol_ratio_mean": 1.020535976425359,
+    "vol_ratio_sd": 0.0005850467098805286,
+    "vol_ratio_min": 1.0195672853803242,
+    "vol_ratio_max": 1.0217633242222528,
+    "drug_ratio_mean": 1.0205359764249102,
+    "drug_ratio_sd": 0.000585046709879426,
+    "drug_ratio_min": 1.0195672853798627,
+    "drug_ratio_max": 1.0217633242217903
+   }
+  },
+  {
+   "label": "steady",
+   "rate_mLh": 200,
+   "hours": 2.0,
+   "flow_start_mLh": 159.0274057735971,
+   "flow_end_mLh": 125.05521063771013,
+   "per_drop": {
+    "n": 4859,
+    "drop_volume_mean_uL": 51.153086883086694,
+    "drop_volume_cv": 0.025150290848229298,
+    "outflow_per_interval_mean_uL": 51.1584692139043,
+    "outflow_per_interval_cv": 0.024856295570536948,
+    "ratio_to_nominal_mean": 1.023169384278086,
+    "ratio_to_nominal_sd": 0.025432200634340398,
+    "ratio_to_own_drop_sd": 0.0005673029737075248
+   },
+   "window_1min": {
+    "n_windows": 649,
+    "drops_per_window": 44.568567026194145,
+    "vol_ratio_mean": 1.0232931663628457,
+    "vol_ratio_sd": 0.010104656021143731,
+    "vol_ratio_min": 0.997720270076069,
+    "vol_ratio_max": 1.0487779564443234,
+    "drug_ratio_mean": 1.0232931663626579,
+    "drug_ratio_sd": 0.010104656021145433,
+    "drug_ratio_min": 0.9977202700758881,
+    "drug_ratio_max": 1.0487779564440711
+   },
+   "window_5min": {
+    "n_windows": 125,
+    "drops_per_window": 222.744,
+    "vol_ratio_mean": 1.023165719843257,
+    "vol_ratio_sd": 0.0025310995708889435,
+    "vol_ratio_min": 1.0184856394104147,
+    "vol_ratio_max": 1.0314802070526559,
+    "drug_ratio_mean": 1.0231657198430708,
+    "drug_ratio_sd": 0.0025310995708974246,
+    "drug_ratio_min": 1.0184856394102015,
+    "drug_ratio_max": 1.0314802070524987
+   }
+  }
+ ],
+ "disturbed": [
+  {
+   "label": "disturbed",
+   "rate_mLh": 10,
+   "hours": 4.0,
+   "flow_start_mLh": 7.686834958388195,
+   "flow_end_mLh": 6.01498176819325,
+   "per_drop": {
+    "n": 511,
+    "drop_volume_mean_uL": 50.61551410931991,
+    "drop_volume_cv": 0.02431461447163964,
+    "outflow_per_interval_mean_uL": 50.620770195026566,
+    "outflow_per_interval_cv": 0.05157720959822209,
+    "ratio_to_nominal_mean": 1.0124154039005313,
+    "ratio_to_nominal_sd": 0.05221756148744638,
+    "ratio_to_own_drop_sd": 0.044905956916017516
+   },
+   "window_1min": {
+    "n_windows": 1362,
+    "drops_per_window": 2.2437591776798826,
+    "vol_ratio_mean": 1.0411259503516257,
+    "vol_ratio_sd": 0.1999808287570392,
+    "vol_ratio_min": 7.560361581226971e-07,
+    "vol_ratio_max": 2.1610317579413163,
+    "drug_ratio_mean": 1.0409371069129232,
+    "drug_ratio_sd": 0.19795264462881312,
+    "drug_ratio_min": 7.560361980907259e-07,
+    "drug_ratio_max": 2.16103175793314
+   },
+   "window_5min": {
+    "n_windows": 269,
+    "drops_per_window": 11.1635687732342,
+    "vol_ratio_mean": 1.0142775233144523,
+    "vol_ratio_sd": 0.05278509884060986,
+    "vol_ratio_min": 0.8224783476588549,
+    "vol_ratio_max": 1.3447207957739593,
+    "drug_ratio_mean": 1.0142775233113306,
+    "drug_ratio_sd": 0.052785098840739876,
+    "drug_ratio_min": 0.8224783476556429,
+    "drug_ratio_max": 1.3447207957690241
+   },
+   "window_60min": {
+    "n_windows": 17,
+    "drops_per_window": 135.2941176470588,
+    "vol_ratio_mean": 1.0083542340622307,
+    "vol_ratio_sd": 0.01257221992397414,
+    "vol_ratio_min": 0.9838368702667365,
+    "vol_ratio_max": 1.0334541676578088,
+    "drug_ratio_mean": 1.0083542340590448,
+    "drug_ratio_sd": 0.012572219924659886,
+    "drug_ratio_min": 0.9838368702629314,
+    "drug_ratio_max": 1.0334541676564488
+   }
+  },
+  {
+   "label": "disturbed",
+   "rate_mLh": 25,
+   "hours": 4.0,
+   "flow_start_mLh": 19.3937944492256,
+   "flow_end_mLh": 14.86837999598717,
+   "per_drop": {
+    "n": 1274,
+    "drop_volume_mean_uL": 50.59655293307719,
+    "drop_volume_cv": 0.025467043808370442,
+    "outflow_per_interval_mean_uL": 50.60181357117378,
+    "outflow_per_interval_cv": 0.047005930889245234,
+    "ratio_to_nominal_mean": 1.0120362714234756,
+    "ratio_to_nominal_sd": 0.04757170703194133,
+    "ratio_to_own_drop_sd": 0.0391984205096768
+   },
+   "window_1min": {
+    "n_windows": 1369,
+    "drops_per_window": 5.558802045288532,
+    "vol_ratio_mean": 1.0176037768524617,
+    "vol_ratio_sd": 0.09739555347821903,
+    "vol_ratio_min": 1.8864916739858022e-06,
+    "vol_ratio_max": 2.0029876836048293,
+    "drug_ratio_mean": 1.0176377925720201,
+    "drug_ratio_sd": 0.09709296450155065,
+    "drug_ratio_min": 1.8864914608229814e-06,
+    "drug_ratio_max": 2.002987683602209
+   },
+   "window_5min": {
+    "n_windows": 269,
+    "drops_per_window": 27.806691449814128,
+    "vol_ratio_mean": 1.0119834343323277,
+    "vol_ratio_sd": 0.018955895186915806,
+    "vol_ratio_min": 0.9655864183052645,
+    "vol_ratio_max": 1.0629029532363314,
+    "drug_ratio_mean": 1.011983434330786,
+    "drug_ratio_sd": 0.018955895186968937,
+    "drug_ratio_min": 0.9655864183036263,
+    "drug_ratio_max": 1.062902953235071
+   },
+   "window_60min": {
+    "n_windows": 17,
+    "drops_per_window": 336.3529411764706,
+    "vol_ratio_mean": 1.0094559086711807,
+    "vol_ratio_sd": 0.005314354898913273,
+    "vol_ratio_min": 1.0020070530881047,
+    "vol_ratio_max": 1.0211325539713467,
+    "drug_ratio_mean": 1.0094559086696235,
+    "drug_ratio_sd": 0.0053143548990568995,
+    "drug_ratio_min": 1.0020070530864174,
+    "drug_ratio_max": 1.0211325539701943
+   }
+  }
+ ],
+ "carrier_primed": null,
+ "systematic": {
+  "n": 400,
+  "mean": 0.9831966016057876,
+  "sd": 0.048352467677865524,
+  "p2_5": 0.8930580061752076,
+  "p97_5": 1.0808249452004732
+ },
+ "whole_infusion": {
+  "primed with drug solution": [
+   {
+    "t_min": 15.0,
+    "drops": 118,
+    "counted_volume_mL": 5.9,
+    "true_volume_mL": 6.031601648094959,
+    "inferred_drug_frac": 0.05130434782608696,
+    "true_drug_frac": 0.05244870998343119
+   },
+   {
+    "t_min": 30.0,
+    "drops": 242,
+    "counted_volume_mL": 12.1,
+    "true_volume_mL": 12.355356768057696,
+    "inferred_drug_frac": 0.10521739130434782,
+    "true_drug_frac": 0.10743788493961738
+   },
+   {
+    "t_min": 60.0,
+    "drops": 491,
+    "counted_volume_mL": 24.55,
+    "true_volume_mL": 25.035503884003138,
+    "inferred_drug_frac": 0.21347826086956523,
+    "true_drug_frac": 0.21770003377388958
+   },
+   {
+    "t_min": 120.0,
+    "drops": 989,
+    "counted_volume_mL": 49.45,
+    "true_volume_mL": 50.43360451185517,
+    "inferred_drug_frac": 0.43,
+    "true_drug_frac": 0.43855308271166327
+   },
+   {
+    "t_min": 180.0,
+    "drops": 1487,
+    "counted_volume_mL": 74.35,
+    "true_volume_mL": 75.87008757018188,
+    "inferred_drug_frac": 0.6465217391304346,
+    "true_drug_frac": 0.6597398919144213
+   },
+   {
+    "t_min": 234.9166666672291,
+    "drops": 1892,
+    "counted_volume_mL": 94.6,
+    "true_volume_mL": 96.84236642562921,
+    "inferred_drug_frac": 0.8226086956521739,
+    "true_drug_frac": 0.8421075341356321
+   }
+  ],
+  "primed with plain carrier": [
+   {
+    "t_min": 15.0,
+    "drops": 118,
+    "counted_volume_mL": 5.9,
+    "true_volume_mL": 6.031601648094959,
+    "inferred_drug_frac": 0.05130434782608696,
+    "true_drug_frac": 6.78378349972985e-45
+   },
+   {
+    "t_min": 30.0,
+    "drops": 242,
+    "counted_volume_mL": 12.1,
+    "true_volume_mL": 12.355356768057696,
+    "inferred_drug_frac": 0.10521739130434782,
+    "true_drug_frac": 0.001182153686676758
+   },
+   {
+    "t_min": 60.0,
+    "drops": 491,
+    "counted_volume_mL": 24.55,
+    "true_volume_mL": 25.035503884003138,
+    "inferred_drug_frac": 0.21347826086956523,
+    "true_drug_frac": 0.07660895901245719
+   },
+   {
+    "t_min": 120.0,
+    "drops": 989,
+    "counted_volume_mL": 49.45,
+    "true_volume_mL": 50.43360451185517,
+    "inferred_drug_frac": 0.43,
+    "true_drug_frac": 0.3383792992576551
+   },
+   {
+    "t_min": 180.0,
+    "drops": 1487,
+    "counted_volume_mL": 74.35,
+    "true_volume_mL": 75.87008757018188,
+    "inferred_drug_frac": 0.6465217391304346,
+    "true_drug_frac": 0.6031301609005887
+   },
+   {
+    "t_min": 234.9166666672291,
+    "drops": 1892,
+    "counted_volume_mL": 94.6,
+    "true_volume_mL": 96.84236642562921,
+    "inferred_drug_frac": 0.8226086956521739,
+    "true_drug_frac": 0.8214171800778294
+   }
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+# Overlay: a load cell on the hook that carries the bag (weighing sensor), and the masses that hang on it.
+# Loaded by itself when a device or monitor weighs the bag (load_cell_monitor, fused_monitor,
+# weight_calibrated_controller). Model: src/infusionsim/sensors.py.
+# The cell is a 1 kg bar-type strain gauge cell with a 24-bit bridge converter at 10 readings per second.
+# Sources: research/notes/G_load_cell.md, files in research/downloads/G_load_cell/ (D: below). The datasheets
+# are copies from distributors, not from the makers' own sites.
+# File paths in "source" are relative to the repository root.
+
+# ---- what hangs on the hook
+bag_empty_g:
+  value: 8.0
+  unit: g
+  label: estimate
+  note: "Mass of the empty 100 mL bag. Not found for 100 mL. Flexible 250 and 500 mL bags weigh 12.3 +- 0.2 g and 16.4 +- 0.3 g after drainage (Strbova 2016, D:Strbova_ijpps.html, n = 10 each). A constant: it matters only through the swing and creep terms."
+  dist: {type: uniform, low: 5.0, high: 12.0}
+set_upper_g:
+  value: 10.0
+  unit: g
+  label: estimate
+  note: "Mass of the spike and the drip chamber without liquid. No manufacturer sheet with a mass was found."
+  dist: {type: uniform, low: 5.0, high: 15.0}
+clip_device_g:
+  value: 0.0
+  unit: g
+  label: choice
+  note: "Mass of a device clipped onto the drip chamber, if it hangs from the same hook."
+tube_od_mm:
+  value: 4.1
+  unit: mm
+  label: estimate
+  source: "Outer diameter of gravity set tubing: 'Tube diameter: I 3.0 mm, O 4.1 mm' (product page of one set maker, D:erglobal_flow_regulator_set.html, text in research/scratch/G_load_cell/txt/erglobal.txt). One maker; the bore of the base set of this package is an estimate (tube_id_mm)."
+  dist: {type: uniform, low: 3.9, high: 4.3}
+tube_wall_density_kg_m3:
+  value: 1220.0
+  unit: kg/m3
+  label: estimate
+  source: "Plasticised PVC tubing: specific gravity 1.22 for a medical grade (Tygon ND 100-80 data sheet p. 2, text in research/scratch/G_load_cell/txt/Tygon_ND100-80.txt) and 1.19 for a laboratory grade (same folder, Nalgene_tubing_guide.txt). No sheet for the tubing of an infusion set was found."
+  dist: {type: uniform, low: 1190.0, high: 1220.0}
+bag_pendulum_len_m:
+  value: 0.15
+  unit: m
+  label: estimate
+  note: "Distance from the hook to the centre of mass of the hanging bag and chamber. Sets the frequency of the swing term only."
+  dist: {type: uniform, low: 0.1, high: 0.3}
+
+# ---- the load cell and its converter
+lc_noise_g:
+  value: 0.02
+  unit: g
+  label: estimate
+  source: "Noise of one reading (10 per second), 1 SD. Lower bound 0.01 g from the converter alone: input noise 50 nV rms at gain 128 and 10 readings per second (HX711 data sheet p. 3, D:HX711_ti.pdf) over 5 uV per gram (cell with 1.0 mV/V rated output at 1 kg and 5 V excitation, TAL221 data sheet, D:components_ru_2459570.pdf). Noise of the cell, the excitation and the mechanics is not in any sheet; the range allows five times the bound."
+  dist: {type: uniform, low: 0.01, high: 0.05}
+lc_creep_frac:
+  value: 0.001
+  unit: fraction of load
+  label: estimate
+  source: "Creep 'within 0.05 %FS in 3 min' for the 0.1 to 1.5 kg cell (D:components_ru_2459570.pdf) and 0.1 %FS in 30 min for a 0.3 to 3 kg cell (D:TAL220F_shopify.pdf), both at rated load. Taken as proportional to the load, which the sheets do not state. The data sheet value is the creep reached within 3 min and has either sign. With the time constant of 10 min used here, 26 % of the final creep is reached in 3 min, so the bound on the final creep is 0.0005 / 0.26 = 0.0019. Value: about half the bound; range: the bound in both directions. (Changed after the review of 21.12.2026, research/notes/R2_review.md.)"
+  dist: {type: uniform, low: -0.0019, high: 0.0019}
+lc_creep_tau_min:
+  value: 10.0
+  unit: min
+  label: estimate
+  note: "Time constant of the creep. The sheets give windows of 3 and 30 min, not a time constant."
+  dist: {type: uniform, low: 3.0, high: 30.0}
+lc_hang_before_start_min:
+  value: 2.0
+  unit: min
+  label: estimate
+  note: "How long the bag has been hanging on the cell when the infusion starts (creep that is still developing)."
+  dist: {type: uniform, low: 0.5, high: 10.0}
+lc_zero_tc_g_K:
+  value: 0.05
+  unit: g/K
+  label: estimate
+  source: "Temperature effect on zero within 0.1 %FS per 10 K for the 0.1 to 1.5 kg cell (D:components_ru_2459570.pdf): 0.1 g/K on a 1 kg cell, either sign. A 5 kg cell of the same family states 0.05 %FS per 10 K, which is 0.25 g/K (D:TAL220B_gotron_SEN14729.pdf). A third cell (D:TAL220F_shopify.pdf) states 0.20 %FS per 10 K, 0.2 g/K on 1 kg; the range was widened to it. The value is half the bound of the first cell, a choice. (Changed after the review of 21.12.2026, research/notes/R2_review.md.)"
+  dist: {type: uniform, low: -0.2, high: 0.2}
+lc_span_tc_per_K:
+  value: 0.00005
+  unit: per K
+  label: standard
+  source: "Temperature effect on the output within 0.1 %FS per 10 K (D:components_ru_2459570.pdf), either sign."
+  dist: {type: uniform, low: -0.0001, high: 0.0001}
+lc_gain_error:
+  value: 0.001
+  unit: fraction
+  label: estimate
+  note: "Error of the grams-per-count calibration of the device, including the local slope error from the non-linearity of the cell (within 0.05 %FS, D:components_ru_2459570.pdf). How a device would be calibrated is not known."
+  dist: {type: uniform, low: -0.003, high: 0.003}
+lc_drift_g_sqrt_h:
+  value: 0.02
+  unit: g per square root of hour
+  label: estimate
+  note: "Slow wander of the zero that is not temperature (random walk). No sheet states it."
+  dist: {type: uniform, low: 0.0, high: 0.05}
+lc_resolution_g:
+  value: 0.001
+  unit: g
+  label: estimate
+  source: "Step of the reading. A 24-bit converter on a 1 kg cell resolves far below the noise (D:HX711_ti.pdf p. 1); 1 mg is a placeholder below the noise."

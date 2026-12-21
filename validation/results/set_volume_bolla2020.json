@@ -1,0 +1,257 @@
+{
+  "case": "set_volume_bolla2020",
+  "kind": "VALIDATION (arithmetic)",
+  "sets": [
+    {
+      "set": "Bolla: Intrafix Safeset 180 cm",
+      "length_m": 1.8,
+      "stated_mL": 11.33,
+      "range_mL": [
+        10.82,
+        12.11
+      ],
+      "source": "measured, Bolla 2020",
+      "model_parts_mL": {
+        "spike_and_drip_tube": 0.4,
+        "chamber_pool": 3.3,
+        "tube": 12.723450247038663,
+        "hub": 0.15,
+        "cannula": 0.004050595994544568,
+        "wall_store": 0.02415296032187212
+      },
+      "model_total_mL": 16.60165380335508,
+      "model_tube_only_mL": 12.723450247038663,
+      "deviation_total": 0.4652827716994776,
+      "deviation_tube_only": 0.1229876652284787,
+      "bore_total_reading_mm": 2.295880599805611,
+      "bore_tube_only_reading_mm": 2.830960186722028,
+      "verdict_total_reading": "fails"
+    },
+    {
+      "set": "Bolla: Volumat VL ST 02 235 cm",
+      "length_m": 2.35,
+      "stated_mL": 15.83,
+      "range_mL": [
+        15.06,
+        16.47
+      ],
+      "source": "measured, Bolla 2020",
+      "model_parts_mL": {
+        "spike_and_drip_tube": 0.4,
+        "chamber_pool": 3.3,
+        "tube": 16.611171155856034,
+        "hub": 0.15,
+        "cannula": 0.004050595994544568,
+        "wall_store": 0.045952188566136996
+      },
+      "model_total_mL": 20.511173940416715,
+      "model_tube_only_mL": 16.611171155856034,
+      "deviation_total": 0.29571534683617906,
+      "deviation_tube_only": 0.04934751458345121,
+      "bore_total_reading_mm": 2.542384893377796,
+      "bore_tube_only_reading_mm": 2.928610300972236,
+      "verdict_total_reading": "fails"
+    },
+    {
+      "set": "Volumed 2200 mm tubing",
+      "length_m": 2.2,
+      "stated_mL": 16.0,
+      "range_mL": null,
+      "source": "stated priming volume, Donders 2021 App. B",
+      "model_parts_mL": {
+        "spike_and_drip_tube": 0.4,
+        "chamber_pool": 3.3,
+        "tube": 15.550883635269477,
+        "hub": 0.15,
+        "cannula": 0.004050595994544568,
+        "wall_store": 0.0393109683808273
+      },
+      "model_total_mL": 19.444245199644847,
+      "model_tube_only_mL": 15.550883635269477,
+      "deviation_total": 0.21526532497780293,
+      "deviation_tube_only": -0.0280697727956577,
+      "bore_total_reading_mm": 2.647009531360379,
+      "bore_tube_only_reading_mm": 3.0430123170487287,
+      "verdict_total_reading": "partly"
+    },
+    {
+      "set": "BD 42000, 264 cm, 20 gtt",
+      "length_m": 2.64,
+      "stated_mL": 17.0,
+      "range_mL": null,
+      "source": "manufacturer page (fetch summary)",
+      "model_parts_mL": {
+        "spike_and_drip_tube": 0.4,
+        "chamber_pool": 3.3,
+        "tube": 18.661060362323372,
+        "hub": 0.15,
+        "cannula": 0.004050595994544568,
+        "wall_store": 0.060292651976036955
+      },
+      "model_total_mL": 22.575403610293954,
+      "model_tube_only_mL": 18.661060362323372,
+      "deviation_total": 0.32796491825258545,
+      "deviation_tube_only": 0.09770943307784541,
+      "bore_total_reading_mm": 2.5121806027586313,
+      "bore_tube_only_reading_mm": 2.8633705676639734,
+      "verdict_total_reading": "fails"
+    },
+    {
+      "set": "BD 42434E, 264 cm, 60 gtt, 3 Y-sites",
+      "length_m": 2.64,
+      "stated_mL": 23.0,
+      "range_mL": null,
+      "source": "manufacturer page (fetch summary)",
+      "model_parts_mL": {
+        "spike_and_drip_tube": 0.4,
+        "chamber_pool": 3.3,
+        "tube": 18.661060362323372,
+        "hub": 0.15,
+        "cannula": 0.004050595994544568,
+        "wall_store": 0.060292651976036955
+      },
+      "model_total_mL": 22.575403610293954,
+      "model_tube_only_mL": 18.661060362323372,
+      "deviation_total": -0.018460712595915085,
+      "deviation_tube_only": -0.1886495494642012,
+      "bore_total_reading_mm": 3.0339376425548337,
+      "bore_tube_only_reading_mm": 3.330558098247014,
+      "verdict_total_reading": "agrees"
+    }
+  ],
+  "case_verdict": "fails",
+  "criterion": "model total within 10 % (agrees) or 25 % (partly) of the stated volume; worst Bolla set",
+  "addendum_residual_by_end_state": {
+    "note": "added 21.12.2026 after the case had failed; a description, not a validation",
+    "rows": [
+      {
+        "set": "Bolla: Intrafix Safeset 180 cm (gravity)",
+        "bore_mm": 2.85,
+        "end_state": "run dry",
+        "measured_mL": 11.33,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.0,
+          "chamber": 0.0,
+          "tube": 9.594346872027431,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 9.748397468021976
+        },
+        "deviation": -0.13959422171032876,
+        "mode_end": "held"
+      },
+      {
+        "set": "Bolla: Intrafix Safeset 180 cm (gravity)",
+        "bore_mm": 2.85,
+        "end_state": "stopped full",
+        "measured_mL": 11.33,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.3982576640587136,
+          "chamber": 2.9336319469524477,
+          "tube": 11.499441865644062,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 14.985382072649767
+        },
+        "deviation": 0.3226286030582317,
+        "mode_end": "run"
+      },
+      {
+        "set": "Bolla: Intrafix Safeset 180 cm (gravity)",
+        "bore_mm": 3.0,
+        "end_state": "run dry",
+        "measured_mL": 11.33,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.0,
+          "chamber": 0.0,
+          "tube": 10.628115927636705,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 10.782166523631249
+        },
+        "deviation": -0.04835246922936909,
+        "mode_end": "held"
+      },
+      {
+        "set": "Bolla: Intrafix Safeset 180 cm (gravity)",
+        "bore_mm": 3.0,
+        "end_state": "stopped full",
+        "measured_mL": 11.33,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.3981446939277184,
+          "chamber": 2.934279073066653,
+          "tube": 12.73997826473033,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 16.226452627719247
+        },
+        "deviation": 0.43216704569454967,
+        "mode_end": "run"
+      },
+      {
+        "set": "Bolla: Volumat VL ST 02 235 cm (pump)",
+        "bore_mm": 2.85,
+        "end_state": "run dry",
+        "measured_mL": 15.83,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.0,
+          "chamber": 0.0,
+          "tube": 12.472534639804012,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 12.626585235798556
+        },
+        "deviation": -0.20236353532542284,
+        "mode_end": "held"
+      },
+      {
+        "set": "Bolla: Volumat VL ST 02 235 cm (pump)",
+        "bore_mm": 2.85,
+        "end_state": "stopped full",
+        "measured_mL": 15.83,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.39800224773893694,
+          "chamber": 1.9380729382173814,
+          "tube": 14.998548657062004,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 17.48867443901287
+        },
+        "deviation": 0.10478044466284708,
+        "mode_end": "run"
+      },
+      {
+        "set": "Bolla: Volumat VL ST 02 235 cm (pump)",
+        "bore_mm": 3.0,
+        "end_state": "run dry",
+        "measured_mL": 15.83,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.0,
+          "chamber": 0.0,
+          "tube": 13.81912591164829,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 13.973176507642835
+        },
+        "deviation": -0.11729775693980826,
+        "mode_end": "held"
+      },
+      {
+        "set": "Bolla: Volumat VL ST 02 235 cm (pump)",
+        "bore_mm": 3.0,
+        "end_state": "stopped full",
+        "measured_mL": 15.83,
+        "model_left_mL": {
+          "spike_and_drip_tube": 0.39999373877629435,
+          "chamber": 1.9408256019863455,
+          "tube": 16.618165454318554,
+          "extension_elements": 0.0,
+          "hub_and_cannula": 0.15405059599454457,
+          "total": 19.113035391075737
+        },
+        "deviation": 0.20739326538697012,
+        "mode_end": "run"
+      }
+    ]
+  }
+}

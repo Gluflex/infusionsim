@@ -1,0 +1,199 @@
+{
+ "seed": 0,
+ "rows": [
+  {
+   "setup": "roller_clamp",
+   "disturbances": "none",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 34.421945332238046,
+   "volume_at_intended_end_mL": 73.09203795864006,
+   "dose_at_intended_end": 0.6355829387705161,
+   "dose_at_end": 0.8518938329774202,
+   "alarms": [],
+   "reading_minus_true_at_2h_mL": {
+    "ideal_drop_count": -0.671945332238046
+   }
+  },
+  {
+   "setup": "dripito_v1",
+   "disturbances": "none",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 34.421945332238046,
+   "volume_at_intended_end_mL": 73.09203795864006,
+   "dose_at_intended_end": 0.6355829387705161,
+   "dose_at_end": 0.8518938329774202,
+   "alarms": [],
+   "reading_minus_true_at_2h_mL": {
+    "dripito_v1": -0.7219453322380431,
+    "ideal_drop_count": -0.671945332238046
+   }
+  },
+  {
+   "setup": "dripito_v2",
+   "disturbances": "none",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 34.421945332238046,
+   "volume_at_intended_end_mL": 73.09203795864006,
+   "dose_at_intended_end": 0.6355829387705161,
+   "dose_at_end": 0.8518938329774202,
+   "alarms": [],
+   "reading_minus_true_at_2h_mL": {
+    "dripito_v2": -8.017985577884094,
+    "ideal_drop_count": -0.671945332238046
+   },
+   "v2_volume_ratio_of_this_run": 0.803
+  },
+  {
+   "setup": "dripito_v3",
+   "disturbances": "none",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 50.349005258761686,
+   "volume_at_intended_end_mL": 96.81791018477969,
+   "dose_at_intended_end": 0.8418948711717574,
+   "dose_at_end": 0.8418948711717574,
+   "alarms": [
+    "no_flow"
+   ],
+   "reading_minus_true_at_2h_mL": {
+    "drop_rate_controller": -0.9490052588049949
+   }
+  },
+  {
+   "setup": "volumetric_pump",
+   "disturbances": "none",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 48.770056781886325,
+   "volume_at_intended_end_mL": 97.46914586061246,
+   "dose_at_intended_end": 0.8475577900917642,
+   "dose_at_end": 0.8480723404208146,
+   "alarms": [
+    "pump_infusion_complete",
+    "pump_air_in_line"
+   ],
+   "reading_minus_true_at_2h_mL": {
+    "ideal_drop_count": -0.920056781929631,
+    "pump_display": 1.2299432181044523
+   }
+  },
+  {
+   "setup": "lowcost_pump",
+   "disturbances": "none",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 50.414809772698064,
+   "volume_at_intended_end_mL": 100.61226272140897,
+   "dose_at_intended_end": 0.8748892410554808,
+   "dose_at_end": 0.8748964680972959,
+   "alarms": [
+    "pump_infusion_complete"
+   ],
+   "reading_minus_true_at_2h_mL": {
+    "ideal_drop_count": -0.9648097727413685,
+    "pump_display": -0.4148097727072866
+   }
+  },
+  {
+   "setup": "roller_clamp",
+   "disturbances": "bad_day",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 33.45813006960533,
+   "volume_at_intended_end_mL": 83.48632284057491,
+   "dose_at_intended_end": 0.7259680247003898,
+   "dose_at_end": 0.8473689838336063,
+   "alarms": [],
+   "reading_minus_true_at_2h_mL": {
+    "ideal_drop_count": -0.5081300696486366
+   }
+  },
+  {
+   "setup": "dripito_v1",
+   "disturbances": "bad_day",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 33.45813006960533,
+   "volume_at_intended_end_mL": 83.48632284057491,
+   "dose_at_intended_end": 0.7259680247003898,
+   "dose_at_end": 0.8473689838336063,
+   "alarms": [],
+   "reading_minus_true_at_2h_mL": {
+    "dripito_v1": -0.5581300696486409,
+    "ideal_drop_count": -0.5081300696486366
+   }
+  },
+  {
+   "setup": "dripito_v2",
+   "disturbances": "bad_day",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 33.45813006960533,
+   "volume_at_intended_end_mL": 83.48632284057491,
+   "dose_at_intended_end": 0.7259680247003898,
+   "dose_at_end": 0.8473689838336063,
+   "alarms": [],
+   "reading_minus_true_at_2h_mL": {
+    "dripito_v2": -7.92323130113563,
+    "ideal_drop_count": -0.5081300696486366
+   },
+   "v2_volume_ratio_of_this_run": 0.803
+  },
+  {
+   "setup": "dripito_v3",
+   "disturbances": "bad_day",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 47.51629050307215,
+   "volume_at_intended_end_mL": 95.73529352184788,
+   "dose_at_intended_end": 0.8324808132332042,
+   "dose_at_end": 0.8420639976248819,
+   "alarms": [
+    "no_flow",
+    "no_flow",
+    "no_flow"
+   ],
+   "reading_minus_true_at_2h_mL": {
+    "drop_rate_controller": -0.6662905031587698
+   }
+  },
+  {
+   "setup": "volumetric_pump",
+   "disturbances": "bad_day",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 48.73703406786052,
+   "volume_at_intended_end_mL": 95.01250813735653,
+   "dose_at_intended_end": 0.8261957229333764,
+   "dose_at_end": 0.8454604623451334,
+   "alarms": [
+    "pump_occlusion_downstream",
+    "pump_infusion_complete"
+   ],
+   "reading_minus_true_at_2h_mL": {
+    "ideal_drop_count": -0.6870340679471454,
+    "pump_display": 1.2629659321302569
+   }
+  },
+  {
+   "setup": "lowcost_pump",
+   "disturbances": "bad_day",
+   "rate_mLh": 25.0,
+   "t_intended_h": 4.0,
+   "volume_at_2h_mL": 50.30483685921663,
+   "volume_at_intended_end_mL": 100.37879958630475,
+   "dose_at_intended_end": 0.8728591268371783,
+   "dose_at_end": 0.8728626401300095,
+   "alarms": [
+    "pump_infusion_complete"
+   ],
+   "reading_minus_true_at_2h_mL": {
+    "ideal_drop_count": -0.7048368592599346,
+    "pump_display": -0.30483685922585124
+   }
+  }
+ ]
+}

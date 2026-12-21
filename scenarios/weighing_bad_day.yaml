@@ -1,0 +1,17 @@
+name: weighing_bad_day
+# Gravity line with a roller clamp that is reset every hour. Three monitors watch the same run:
+# drops x nominal drop volume, weight lost, and drops x drop volume calibrated by the weight.
+# The disturbances are those that move the weight on the hook.
+params: [params_base]
+set: {end_action: clamp, check_interval_min: 60}
+monitors:
+  - {type: monitor, name: drop_count}
+  - {type: load_cell_monitor, name: weight}
+  - {type: fused_monitor, name: drops_and_weight}
+events:
+  - {name: arm_raised, t_min: 50}
+  - {name: tube_pulled, t_min: 60}
+  - {name: bag_swings, t_min: 85}
+  - {name: patient_sits_up, t_min: 110}
+  - {name: tube_laid_on_bed, t_min: 130}
+  - {name: bag_handled, t_min: 150}

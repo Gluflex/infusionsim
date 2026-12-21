@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infusionsim"
+version = "0.1.0"
+description = "Research simulator of an intravenous infusion line: delivered volume and drug mass at the cannula, with uncertainty. Not for clinical use."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Leandro Catarci" }]
+keywords = ["intravenous infusion", "gravity infusion", "drip chamber", "drug delivery", "uncertainty", "simulation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+]
+
+[project.urls]
+Repository = "https://github.com/Gluflex/infusionsim"
+Documentation = "https://github.com/Gluflex/infusionsim/tree/main/docs"
+Issues = "https://github.com/Gluflex/infusionsim/issues"
+Changelog = "https://github.com/Gluflex/infusionsim/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+infusionsim = "infusionsim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+infusionsim = ["data/**/*.yaml", "data/**/*.csv", "data/**/*.md", "viewer/*.html", "viewer/*.js", "viewer/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+# Folders that are not committed (see .gitignore): scratch work, downloads, run outputs, working papers.
+extend-exclude = ["research/scratch", "research/downloads", "out", "private"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+    "B905",  # zip() without strict=: adding strict=True raises where the lengths differ, so it is not a mechanical fix
+    "E501",  # line length: the code has table rows and source texts that read better on one line
+]

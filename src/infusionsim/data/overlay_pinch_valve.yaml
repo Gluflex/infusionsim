@@ -1,0 +1,47 @@
+# Overlay for runs with a device that drives a pinch valve (replaces the roller clamp of params_base.yaml).
+# File paths in "source" are relative to the repository root.
+
+reg_len_mm:
+  value: 14.0
+  unit: mm
+  label: estimate
+  note: "Length of the pinched section. 14 mm is the pincher width of the Donders 2021 tests and the value in dripito-v3/research/hydraulics_findings.md."
+  dist: {type: uniform, low: 8.0, high: 16.0}
+reg_pos_m:
+  value: 0.08
+  unit: m
+  label: estimate
+  note: "The valve sits directly below the drip chamber."
+  dist: {type: uniform, low: 0.05, high: 0.15}
+creep_scale:
+  value: 1.0
+  unit: factor
+  label: estimate
+  note: "One factor on all four creep amplitudes of the pinch valve. The range runs from the roller clamp amplitude (0.051, factor 0.5) to the plastic wheel pincher (0.140, factor 1.35) of Donders 2021; the Dripito pincher itself was not measured."
+  dist: {type: uniform, low: 0.5, high: 1.35}
+creep_a_1min:
+  value: 0.104
+  unit: fraction of gap
+  label: derived
+  source: "Calibrated like the roller clamp, on the four steel 14 mm pincher runs at 100 mL/h (Donders 2021 Figure 27, research/data/dropadjust_thesis/creep_timecourses.csv). Not validated on a second dataset, and the first 5 minutes fail (docs/validation.md case 1d: the model starts too steep). A plastic wheel gives 0.140. Its uncertainty is carried by creep_scale."
+creep_a_10min:
+  value: 0.104
+  unit: fraction of gap
+  label: derived
+  source: "Same calibration as creep_a_1min of this file."
+creep_a_100min:
+  value: 0.104
+  unit: fraction of gap
+  label: derived
+  source: "Same calibration as creep_a_1min of this file."
+creep_a_1000min:
+  value: 0.104
+  unit: fraction of gap
+  label: derived
+  source: "Same calibration as creep_a_1min of this file (extrapolated)."
+  dist: {type: uniform, low: 0.03, high: 0.14}
+check_interval_min:
+  value: 0.0
+  unit: min
+  label: choice
+  source: "Scenario: the device holds the rate, no manual resetting."

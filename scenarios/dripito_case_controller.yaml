@@ -1,0 +1,5 @@
+name: dripito_case_controller
+# The same line with a closed-loop drop-rate controller on a pinch valve.
+params: [params_base]
+set: {end_action: clamp}
+device: {type: drop_rate_controller}

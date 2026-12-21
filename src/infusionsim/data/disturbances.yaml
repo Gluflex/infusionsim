@@ -1,0 +1,220 @@
+# Library of patient and surroundings disturbances.
+#
+# kind       which input of the line changes (see src/infusionsim/patient.py)
+# magnitude  m for heights, mmHg for venous pressure, factor or .inf for occlusion, K, degrees, N for a pull on
+#            the hook, m of tube for tube_off_hook
+# rise, hold, fall  time course in seconds; repeats and period for a train of pulses
+# label      measured, standard, derived or estimate. Most rows are estimates: the search found very few measured
+#            magnitudes for children (research/notes/E1_patient_disturbances.md).
+# range      plausible range of the magnitude, used by the uncertainty runs
+
+cough:
+  kind: venous_pressure
+  magnitude: 30.0
+  range: [10.0, 75.0]
+  rise: 0.2
+  hold: 0.3
+  fall: 0.5
+  label: estimate
+  source: "Forceful cough of adults: central venous pressure maximum median 75 mmHg, quartiles 67 to 110 (Aguilera 2018, full text). Whether and how much of it reaches a hand vein of a child was not measured by anyone found; the magnitude here is a guess below the central value. Duration not extracted from the paper."
+coughing_fit:
+  kind: venous_pressure
+  magnitude: 30.0
+  range: [10.0, 75.0]
+  rise: 0.2
+  hold: 0.3
+  fall: 0.5
+  repeats: 10
+  period: 2.0
+  label: estimate
+  source: "Ten coughs of the kind above, one every 2 s. The count and spacing are guesses."
+crying:
+  kind: venous_pressure
+  magnitude: 15.0
+  range: [5.0, 25.0]
+  rise: 0.5
+  hold: 3.0
+  fall: 0.3
+  repeats: 30
+  period: 5.0
+  label: estimate
+  source: "Crying neonate: oesophageal pressure +4.6 to +25 mmHg on expiration, strain periods of several seconds (Dinwiddie 1979, abstract only). No venous pressure during crying was found. Magnitude, cycle and the 2.5 min duration are guesses."
+straining:
+  kind: venous_pressure
+  magnitude: 25.0
+  range: [17.0, 34.0]
+  rise: 20.0
+  hold: 0.0
+  fall: 1.0
+  label: measured
+  source: "Valsalva in healthy adults: antecubital venous pressure rises 17 to 34 mmHg over a 20 s effort and falls abruptly on release (Brown 1958, full text; table partly garbled in the text extraction). Adults at maximal effort; for a child this is an upper range."
+bp_cuff_same_arm:
+  kind: venous_floor
+  magnitude: 70.0
+  range: [40.0, 100.0]
+  rise: 8.0
+  hold: 15.0
+  fall: 3.0
+  label: estimate
+  source: "Non-invasive blood pressure cuff proximal to the cannula: inflation target 140 mmHg paediatric, typical determination time 15 s (Welch Allyn Connex Spot instructions, pp. 56 and 142). Blood running back up the line is reported (Ambesh 2015, letter, no numbers). The venous pressure reached distal to the cuff was not measured; the value is a guess limited by arterial pressure."
+tourniquet:
+  kind: venous_floor
+  magnitude: 60.0
+  range: [40.0, 80.0]
+  rise: 3.0
+  hold: 60.0
+  fall: 1.0
+  label: estimate
+  source: "No source. A venous tourniquet proximal to the site for one minute."
+arm_raised:
+  kind: site_height
+  magnitude: 0.30
+  range: [0.10, 0.45]
+  rise: 2.0
+  hold: 120.0
+  fall: 2.0
+  label: estimate
+  source: "No measured hand height excursion for children was found. Rough bounds 25 cm below to 30 cm above heart level (research/notes/E1_patient_disturbances.md row 13). The slope of 0.74 mmHg per cm is hydrostatics (derived); McIntire 1935 measured that it adds in dependent veins."
+arm_lowered:
+  kind: site_height
+  magnitude: -0.25
+  range: [-0.40, -0.10]
+  rise: 2.0
+  hold: 120.0
+  fall: 2.0
+  label: estimate
+  source: "As arm_raised."
+patient_sits_up:
+  kind: patient_height
+  magnitude: 0.30
+  range: [0.15, 0.45]
+  rise: 5.0
+  hold: 600.0
+  fall: 5.0
+  label: estimate
+  source: "No source. Cannula site and heart rise together by 30 cm for 10 min."
+bed_raised:
+  kind: patient_height
+  magnitude: 0.30
+  range: [0.20, 0.40]
+  rise: 10.0
+  hold: 1800.0
+  fall: 10.0
+  label: estimate
+  source: "Bed height changes of 20 to 40 cm are an assumption (research/notes/E1_patient_disturbances.md row 15)."
+elbow_flexed:
+  kind: site_occlusion
+  magnitude: .inf
+  rise: 1.0
+  hold: 60.0
+  fall: 1.0
+  label: estimate
+  source: "Guidelines state that cannulas in areas of flexion fail more often and can interrupt flow (RCH guideline, qualitative). No measured flow reduction against joint angle was found. Full occlusion for 60 s is a guess."
+site_partly_occluded:
+  kind: site_occlusion
+  magnitude: 500.0
+  range: [10.0, 5000.0]
+  rise: 5.0
+  hold: 600.0
+  fall: 5.0
+  label: estimate
+  source: "No source. The resistance at the cannula rises by a factor (catheter tip against the vein wall, pressure on the site)."
+tube_kinked:
+  kind: kink
+  magnitude: .inf
+  rise: 1.0
+  hold: 120.0
+  fall: 1.0
+  label: estimate
+  source: "Tubing 'may become kinked if caught under the patient or on equipment' (nursing text, qualitative). The resistance of a kink was not found. Fully shut for 2 min is a guess."
+bag_lowered:
+  kind: bag_height
+  magnitude: -0.50
+  range: [-0.80, -0.20]
+  rise: 3.0
+  hold: 300.0
+  fall: 3.0
+  label: estimate
+  source: "No source. Bag held low for 5 min, for example during a transfer."
+stand_bumped:
+  kind: tilt
+  magnitude: 25.0
+  range: [10.0, 40.0]
+  rise: 0.3
+  hold: 2.0
+  fall: 3.0
+  repeats: 3
+  period: 4.0
+  label: estimate
+  source: "No source for the motion. A swinging chamber stops infrared drop counters above 10 to 20 degrees of tilt (Sakai 2024, static tilt). Drop volume against tilt was not measured by anyone found, so the model changes only what the sensor sees."
+chamber_tilted:
+  kind: tilt
+  magnitude: 20.0
+  range: [10.0, 20.0]
+  rise: 1.0
+  hold: 900.0
+  fall: 1.0
+  label: measured
+  source: "Static tilt of 10 or 20 degrees stopped two infrared drop counters (Sakai 2024, full text). 15 min duration is a guess."
+room_warms:
+  kind: temperature
+  magnitude: 5.0
+  range: [2.0, 10.0]
+  rise: 1800.0
+  hold: 7200.0
+  fall: 1800.0
+  label: estimate
+  source: "Ward temperatures of 24.9 to 34.4 degC were measured in one ICU in the rainy season (research/notes/E1_sub_temperature.md). The 5 K rise over 30 min is a guess."
+infiltration:
+  kind: infiltration
+  magnitude: 25.0
+  range: [6.0, 45.0]
+  rise: 1.0
+  hold: 14400.0
+  fall: 1.0
+  label: estimate
+  source: "The cannula leaves the vein and the fluid goes into the tissue for the rest of the infusion. Tissue counter-pressure 6 to 45 mmHg at 0.6 to 30 mL/h (adult subcutaneous saline infusion, quoted second-hand by Thomsen 2014). In-line pressure did not separate infiltrated from non-infiltrated infant catheters (Phelps 1990, abstract only), so no pressure-based detection is assumed. The model books the drug as infiltrated, not delivered."
+tube_pulled:
+  kind: hook_force
+  magnitude: 2.0
+  range: [0.5, 10.0]
+  rise: 0.3
+  hold: 2.0
+  fall: 0.3
+  label: estimate
+  source: "A pull on the line that reaches the hook, in newtons. No source gives the force on a line during ordinary movement. The only numbers found are failure thresholds: taped catheters dislodge at 37 to 64 N (Patel 1994, abstract only), a breakaway connector separates at about 18 N (research/notes/G_load_cell.md item 5). 2 N for 2 s is a guess far below them."
+bag_handled:
+  kind: hook_force
+  magnitude: 3.0
+  range: [1.0, 10.0]
+  rise: 0.5
+  hold: 10.0
+  fall: 0.5
+  label: estimate
+  source: "A person holds or presses the bag for 10 s (reading the label, checking the port). Force and duration are guesses."
+bag_swings:
+  kind: bag_swing
+  magnitude: 10.0
+  range: [3.0, 20.0]
+  rise: 0.2
+  hold: 0.0
+  fall: 30.0
+  label: estimate
+  source: "The bag swings after the stand was bumped: amplitude in degrees, dying away over 30 s. No source gives amplitude or decay (research/notes/G_load_cell.md item 5). One abstract reports a weight error of 10 g or more (standard deviation) from vibration on a small portable infusion device (Biomed Eng Lett 2019, abstract only)."
+tube_laid_on_bed:
+  kind: tube_off_hook
+  magnitude: 0.3
+  range: [-0.3, 0.6]
+  rise: 3.0
+  hold: 86400.0
+  fall: 3.0
+  label: estimate
+  source: "Metres of filled tube whose weight leaves the hook because the tube now rests on the bed or the rail, for the rest of the infusion. Negative: tube that was resting is picked up and hangs again. No source; the lengths are guesses."
+tube_kinked_upstream:
+  kind: kink_upstream
+  magnitude: .inf
+  rise: 1.0
+  hold: 120.0
+  fall: 1.0
+  label: estimate
+  source: "The tube between the drip chamber and the regulator or pump is shut for 2 min (kinked, or the roller clamp of a pump set left closed). Duration is a guess."

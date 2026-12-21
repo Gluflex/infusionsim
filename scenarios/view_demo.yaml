@@ -1,0 +1,14 @@
+name: view_demo
+# For the 3D view (infusionsim view scenarios/view_demo.yaml): the line is primed with plain carrier, so the
+# drug front can be seen moving down the tube, and the bag is followed by a flush. A controller holds the rate.
+# Disturbances are taken from the library with their library magnitudes (labels are shown in the view).
+params: [params_base]
+set: {prime_with_drug: 0, end_action: flush, flush_mL: 25.0}
+device: {type: drop_rate_controller}
+events:
+  - {name: crying, t_min: 20}
+  - {name: arm_raised, t_min: 40}
+  - {name: elbow_flexed, t_min: 70}
+  - {name: bag_lowered, t_min: 100}
+  - {name: chamber_tilted, t_min: 130}
+  - {name: patient_sits_up, t_min: 160}

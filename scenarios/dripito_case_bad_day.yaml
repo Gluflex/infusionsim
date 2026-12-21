@@ -1,0 +1,15 @@
+name: dripito_case_bad_day
+# Controller arm with a series of patient and surroundings disturbances.
+params: [params_base]
+set: {end_action: clamp}
+device: {type: drop_rate_controller}
+events:
+  - {name: room_warms, t_min: 20}
+  - {name: crying, t_min: 30}
+  - {name: arm_raised, t_min: 50}
+  - {name: elbow_flexed, t_min: 70}
+  - {name: bp_cuff_same_arm, t_min: 90}
+  - {name: coughing_fit, t_min: 100}
+  - {name: patient_sits_up, t_min: 110}
+  - {name: tube_kinked, t_min: 140}
+  - {name: stand_bumped, t_min: 160}

@@ -1,0 +1,19 @@
+# Overlay: drop volume of the 20 drops/mL set of the Rev-B bench, from the project's own gravimetric runs.
+# Use with params_base.yaml when the question is about that set, for example
+#   params: [params_base, overlay_revb_set]
+# It replaces the spread between sets from the literature by the fit to one set. It is a calibration for that one
+# set with water; it says nothing about another set type or another lot.
+# File paths in "source" are relative to the repository root.
+
+drop_vol_uL:
+  value: 52.1
+  unit: uL
+  label: measured
+  source: "Drop volume at 50 mL/h: weighted fit to 16 gravimetric runs of the Rev-B bench at 22 to 120 mL/h, scale mass per drop counted at the chamber (13.05.2026 and 14.05.2026; analysis/revb_set.py, docs/results/revb_set.md, data in research/data/revb_bench/). 52.11 with a standard error of 0.49. One set, water, free drip onto a balance, room temperature not recorded (22 degC assumed)."
+  dist: {type: normal, mean: 52.1, sd: 0.5, low: 50.0, high: 54.5}
+drop_rate_slope:
+  value: 0.104
+  unit: per 100 mL/h
+  label: measured
+  source: "Relative change of the drop volume per 100 mL/h, same fit: +0.104 with a standard error of 0.020. It rests mainly on the two long runs without gaps (51.8 uL at 47.7 mL/h, 55.8 uL at 120.1 mL/h). Larger than the literature values in params_base.yaml (+0.003 on average, +0.025 in Oh 2025). Below 39 mL/h there are only three short runs without a shared clock, so the value at pediatric rates is an extrapolation."
+  dist: {type: normal, mean: 0.104, sd: 0.02}

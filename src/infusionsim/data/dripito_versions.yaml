@@ -1,0 +1,55 @@
+# What is known about the drop sensing of the Dripito versions, for the device models in
+# src/infusionsim/adapters/dripito_versions.py. Same four labels as the parameter files:
+# measured, standard, derived (arithmetic on sourced inputs, method stated), estimate.
+# Sources were read on 21.12.2026. Nothing here is fit for clinical dosing decisions.
+#
+# T: = Catarci L. Development of Pediatric Intravenous Flow Rate Monitor for Humanitarian Settings.
+#      Bachelor thesis, ETH Zurich, 2025. https://doi.org/10.3929/ethz-c-000782953
+# R: = docs/results.md of the Dripito Rev-B repository, https://github.com/Gluflex/dripito
+#      (https://doi.org/10.5281/zenodo.20199232), written dripito-revb/ elsewhere in this repository
+# N: = research/notes/L_local_data.md (own re-analysis of the Rev-B raw files)
+
+# ---- Dripito v1 (Rev-A, bachelor thesis 2025): one infrared beam, fixed threshold, counts drops,
+#      volume = count times the nominal drop volume of the set.
+v1_miss_prob:
+  value: 0.00063
+  unit: probability per drop
+  label: derived
+  source: "T: Appendix B. Test 1: 1429 drops recorded against 1430 counted by eye in 15 min. Test 2: 154 of 154 drops in 10 min. 1 missed in 1584 drops. One set (B. Braun Exadrop), one fluid (Ringer acetate), dial at 100 mL/h, indoors at 22 degC, device not moved."
+  note: "Bench value under stable conditions. No data on tilt, movement, daylight or other sets."
+v1_gap_rate_per_h:
+  value: 0.0
+  unit: per h
+  label: estimate
+  note: "No stretch without counted drops is reported in T: (25 min of tests in total). Not a proof that none occur."
+
+# ---- Dripito v2 (Rev-B, 2026): two infrared beams 10 mm apart, estimates the volume of each drop from its
+#      speed and the time it shades a beam, scaled by the firmware constant V_CAL_K = 1.27.
+v2_volume_ratio:
+  value: [1.051, 0.893, 1.081, 0.803]
+  unit: estimated drop volume / true drop volume, mean of a run
+  label: derived
+  source: "R: table 'Per-run summary', column V_est_calibrated: 58.35, 49.84, 57.29, 41.59 uL for runs V_50_01, 02, 03, 05. Divided by the mass per counted drop with gaps filled from N: section 3: 55.5, 55.8, 53.0, 51.8 uL. Run V_50_04 left out (10 gaps, estimate 208 uL)."
+  note: "One value is drawn per simulated run. R: itself gives 0.79 to 1.27 for the inverse ratio, with the true drop volume taken from the uncorrected count and, for V_50_02, a mass that N: found to be wrong. One set, water, 48 to 120 mL/h. V_50_05 is the only run recorded after V_CAL_K was fixed."
+v2_miss_prob:
+  value: 0.0041
+  unit: probability per drop
+  label: derived
+  source: "N: section 3: in runs V_50_02 and V_50_05 (339 and 153 counted drops, no gaps) two intervals of about twice the median, read as one missed drop each. 2 in 494."
+  note: "That a double interval is a missed drop is an inference from the intervals, not an observation."
+v2_gap_rate_per_h:
+  value: 5.5
+  unit: per h
+  label: derived
+  source: "N: section 3: three stretches without counted drops in runs V_50_01, 02, 03 and 05 (185.6 + 573.5 + 600.0 + 599.7 s = 1959 s). Run V_50_04 (10 gaps in 600 s, sensor position known to be poor) left out."
+  note: "That the stretches are missed detections and not gaps in the serial log is an inference. R: reads the same runs as 'the firmware is not missing or doubling chamber drops'."
+v2_gap_durations_s:
+  value: [44.5, 21.8, 46.8]
+  unit: s
+  label: measured
+  source: "N: section 3, the three stretches of the entry above."
+
+# ---- Dripito v3 (design of 12.2026, no hardware measured yet): two beams, drop count, pinch valve.
+#      In the simulator: device drop_rate_controller with overlay_pinch_valve.yaml, or the v3 firmware itself
+#      through src/infusionsim/adapters/dripito_v3.py. Its drop sensing uses sensor_miss_prob and
+#      sensor_tilt_limit_deg of params_base.yaml (estimate and measured on other counters).

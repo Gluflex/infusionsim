@@ -1,0 +1,13 @@
+neonate_model,total_flow_mL_per_h,drug_flow_mL_per_h,connection_point,dead_volume_mL,pump_position,expected_time_to_steady_state_min,observed_time_mean_min,observed_time_sd_min,amount_delivered_pct_of_expected_mean,amount_delivered_pct_sd,n,source_verification
+500g_ELBW,2.1,0.1,proximal,0.43,low,258,122,44,92.7,7.0,6,secondary_read_via_WebFetch_summary
+500g_ELBW,2.1,0.1,proximal,0.43,neutral,258,97,31,100.4,4.7,6,time_row_secondary; delivered_neutral_confirmed_in_abstract
+500g_ELBW,2.1,0.1,proximal,0.43,high,258,116,12,88.5,7.3,6,secondary_read_via_WebFetch_summary
+500g_ELBW,2.1,0.1,distal,1.09,low,654,328,29,28.1,3.9,6,secondary_read_via_WebFetch_summary
+500g_ELBW,2.1,0.1,distal,1.09,neutral,654,337,30,27.5,5.8,6,confirmed_in_abstract
+500g_ELBW,2.1,0.1,distal,1.09,high,654,309,31,31.0,4.8,6,secondary_read_via_WebFetch_summary
+1000g_VLBW,7.5,0.5,proximal,0.43,low,51.6,32,10,96.4,2.7,6,secondary_read_via_WebFetch_summary
+1000g_VLBW,7.5,0.5,proximal,0.43,neutral,51.6,18,12,100.2,2.7,6,confirmed_in_abstract
+1000g_VLBW,7.5,0.5,proximal,0.43,high,51.6,34,14,90.6,4.7,6,secondary_read_via_WebFetch_summary
+1000g_VLBW,7.5,0.5,distal,1.09,low,130.8,100,34,60.2,6.3,6,secondary_read_via_WebFetch_summary
+1000g_VLBW,7.5,0.5,distal,1.09,neutral,130.8,69,32,68.9,2.5,6,secondary_read_via_WebFetch_summary
+1000g_VLBW,7.5,0.5,distal,1.09,high,130.8,73,22,65.5,5.8,6,secondary_read_via_WebFetch_summary

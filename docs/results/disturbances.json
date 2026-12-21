@@ -1,0 +1,4620 @@
+[
+ {
+  "arm": "clamp_once",
+  "disturbance": "none",
+  "variant": "nominal",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "cough",
+  "variant": "nominal",
+  "v_at_end_mL": 48.74681647406445,
+  "m_frac_at_end": 0.4238853606437038,
+  "v_30min_after_mL": 7.926530071945795,
+  "m_frac_final": 0.8444784790513136,
+  "t_bag_empty_h": 6.51044444442762,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.160389356590628,
+  "q_min_after_mLh": 12.721010651617632,
+  "reflux_max_uL": 31.15599676112125,
+  "dv_end_vs_undisturbed_mL": -0.0016487017861877007,
+  "dm_end_vs_undisturbed_pct": -0.001433653726995443,
+  "dv_30min_vs_undisturbed_mL": -0.0016813501629719951
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "cough",
+  "variant": "low",
+  "v_at_end_mL": 48.74791787278579,
+  "m_frac_at_end": 0.42389493802388406,
+  "v_30min_after_mL": 7.927628806563973,
+  "m_frac_final": 0.8444781750214684,
+  "t_bag_empty_h": 6.510361111094287,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.160629175885077,
+  "q_min_after_mLh": 12.720719857338736,
+  "reflux_max_uL": 9.152150964022795,
+  "dv_end_vs_undisturbed_mL": -0.0005473030648488475,
+  "dm_end_vs_undisturbed_pct": -0.00047591570896954316,
+  "dv_30min_vs_undisturbed_mL": -0.0005826155447934411
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "cough",
+  "variant": "high",
+  "v_at_end_mL": 48.74459832416463,
+  "m_frac_at_end": 0.42386607238370877,
+  "v_30min_after_mL": 7.924196165266849,
+  "m_frac_final": 0.844478429042841,
+  "t_bag_empty_h": 6.510611111094284,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.160828521296935,
+  "q_min_after_mLh": 12.7207317861604,
+  "reflux_max_uL": 76.41065113426185,
+  "dv_end_vs_undisturbed_mL": -0.003866851686012751,
+  "dm_end_vs_undisturbed_pct": -0.003362479726498613,
+  "dv_30min_vs_undisturbed_mL": -0.004015256841917392
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "coughing_fit",
+  "variant": "nominal",
+  "v_at_end_mL": 48.7325558815928,
+  "m_frac_at_end": 0.4237613554917771,
+  "v_30min_after_mL": 7.911795772033155,
+  "m_frac_final": 0.8444770488803307,
+  "t_bag_empty_h": 6.5114722222053825,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.155543803076355,
+  "q_min_after_mLh": 12.720970931457032,
+  "reflux_max_uL": 31.15599676112125,
+  "dv_end_vs_undisturbed_mL": -0.01590929425783827,
+  "dm_end_vs_undisturbed_pct": -0.013834168919663048,
+  "dv_30min_vs_undisturbed_mL": -0.01641565007561141
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "coughing_fit",
+  "variant": "low",
+  "v_at_end_mL": 48.74306430260553,
+  "m_frac_at_end": 0.42385273306580445,
+  "v_30min_after_mL": 7.9226168606886205,
+  "m_frac_final": 0.8444782180322811,
+  "t_bag_empty_h": 6.510722222205393,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.15225576294094,
+  "q_min_after_mLh": 12.720505945225113,
+  "reflux_max_uL": 9.156129536476568,
+  "dv_end_vs_undisturbed_mL": -0.005400873245108073,
+  "dm_end_vs_undisturbed_pct": -0.004696411516930121,
+  "dv_30min_vs_undisturbed_mL": -0.005594561420146249
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "coughing_fit",
+  "variant": "high",
+  "v_at_end_mL": 48.70986819650306,
+  "m_frac_at_end": 0.42356407127360085,
+  "v_30min_after_mL": 7.888432459349772,
+  "m_frac_final": 0.8444774813357953,
+  "t_bag_empty_h": 6.5131388888720245,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.15369783170337,
+  "q_min_after_mLh": 12.720282502643556,
+  "reflux_max_uL": 76.41065113426185,
+  "dv_end_vs_undisturbed_mL": -0.038596979347580884,
+  "dm_end_vs_undisturbed_pct": -0.03356259073729051,
+  "dv_30min_vs_undisturbed_mL": -0.039778962758994396
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "crying",
+  "variant": "nominal",
+  "v_at_end_mL": 48.621566501805916,
+  "m_frac_at_end": 0.4227962304501465,
+  "v_30min_after_mL": 7.797589659713083,
+  "m_frac_final": 0.8444769486642433,
+  "t_bag_empty_h": 6.519583333316375,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.087460717287044,
+  "q_min_after_mLh": 12.719545352934176,
+  "reflux_max_uL": 14.077535923757601,
+  "dv_end_vs_undisturbed_mL": -0.12689867404472466,
+  "dm_end_vs_undisturbed_pct": -0.11034667308272295,
+  "dv_30min_vs_undisturbed_mL": -0.13062176239568402
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "crying",
+  "variant": "low",
+  "v_at_end_mL": 48.70624012563629,
+  "m_frac_at_end": 0.42353252283128734,
+  "v_30min_after_mL": 7.8846930330611364,
+  "m_frac_final": 0.8444764935750818,
+  "t_bag_empty_h": 6.513388888872021,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.435171506175976,
+  "q_min_after_mLh": 12.720602802587564,
+  "reflux_max_uL": 2.7661082972768223,
+  "dv_end_vs_undisturbed_mL": -0.042225050214348414,
+  "dm_end_vs_undisturbed_pct": -0.03671743496864166,
+  "dv_30min_vs_undisturbed_mL": -0.04351838904763028
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "crying",
+  "variant": "high",
+  "v_at_end_mL": 48.536773315560524,
+  "m_frac_at_end": 0.4220588983958388,
+  "v_30min_after_mL": 7.710418153212327,
+  "m_frac_final": 0.8444771445057406,
+  "t_bag_empty_h": 6.525777777760729,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.736789280988532,
+  "q_min_after_mLh": 10.63374455374749,
+  "reflux_max_uL": 25.86815894143764,
+  "dv_end_vs_undisturbed_mL": -0.21169186029011655,
+  "dm_end_vs_undisturbed_pct": -0.1840798785134934,
+  "dv_30min_vs_undisturbed_mL": -0.21779326889643968
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "straining",
+  "variant": "nominal",
+  "v_at_end_mL": 48.726601902241356,
+  "m_frac_at_end": 0.42370958175828294,
+  "v_30min_after_mL": 7.905718244646678,
+  "m_frac_final": 0.844478298965849,
+  "t_bag_empty_h": 6.51191666664982,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.811529935043424,
+  "q_min_after_mLh": 12.720384778591267,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.021863273609284306,
+  "dm_end_vs_undisturbed_pct": -0.01901154226908175,
+  "dv_30min_vs_undisturbed_mL": -0.022493177462088454
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "straining",
+  "variant": "low",
+  "v_at_end_mL": 48.73370613479371,
+  "m_frac_at_end": 0.4237713576935162,
+  "v_30min_after_mL": 7.91295532361687,
+  "m_frac_final": 0.8444773295076042,
+  "t_bag_empty_h": 6.51138888887205,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.281297768730255,
+  "q_min_after_mLh": 12.720602296537322,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.014759041056933597,
+  "dm_end_vs_undisturbed_pct": -0.012833948745755164,
+  "dv_30min_vs_undisturbed_mL": -0.015256098491896353
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "straining",
+  "variant": "high",
+  "v_at_end_mL": 48.71886425450851,
+  "m_frac_at_end": 0.4236422978649515,
+  "v_30min_after_mL": 7.897719328770872,
+  "m_frac_final": 0.8444773060217229,
+  "t_bag_empty_h": 6.512472222205368,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 18.406090327672047,
+  "q_min_after_mLh": 12.720507921703188,
+  "reflux_max_uL": 0.5579941742525946,
+  "dv_end_vs_undisturbed_mL": -0.029600921342129993,
+  "dm_end_vs_undisturbed_pct": -0.02573993160222554,
+  "dv_30min_vs_undisturbed_mL": -0.030492093337894488
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "nominal",
+  "v_at_end_mL": 48.6656654616081,
+  "m_frac_at_end": 0.42317969966582114,
+  "v_30min_after_mL": 7.843010649971472,
+  "m_frac_final": 0.8444772203690596,
+  "t_bag_empty_h": 6.5163611110942,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 19.20728244917747,
+  "q_min_after_mLh": 10.9944078546512,
+  "reflux_max_uL": 47.205322356381586,
+  "dv_end_vs_undisturbed_mL": -0.08279971424254029,
+  "dm_end_vs_undisturbed_pct": -0.0719997515152615,
+  "dv_30min_vs_undisturbed_mL": -0.08520077213729493
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "low",
+  "v_at_end_mL": 48.71487210661373,
+  "m_frac_at_end": 0.4236075835354313,
+  "v_30min_after_mL": 7.893606357584254,
+  "m_frac_final": 0.8444777564163688,
+  "t_bag_empty_h": 6.512777777760919,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.492156566859123,
+  "q_min_after_mLh": 12.7203915852391,
+  "reflux_max_uL": 9.648300489398277,
+  "dv_end_vs_undisturbed_mL": -0.033593069236907525,
+  "dm_end_vs_undisturbed_pct": -0.029211364554243557,
+  "dv_30min_vs_undisturbed_mL": -0.03460506452451284
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "high",
+  "v_at_end_mL": 48.622130153948866,
+  "m_frac_at_end": 0.4228011317731318,
+  "v_30min_after_mL": 7.798149258252131,
+  "m_frac_final": 0.8444762915582561,
+  "t_bag_empty_h": 6.51952777776082,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 21.116572610973776,
+  "q_min_after_mLh": 8.275710452498686,
+  "reflux_max_uL": 123.73891114073757,
+  "dv_end_vs_undisturbed_mL": -0.12633502190177381,
+  "dm_end_vs_undisturbed_pct": -0.10985654078419782,
+  "dv_30min_vs_undisturbed_mL": -0.1300621638566355
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "tourniquet",
+  "variant": "nominal",
+  "v_at_end_mL": 48.532883045062334,
+  "m_frac_at_end": 0.4220250699567316,
+  "v_30min_after_mL": 7.7063390937549165,
+  "m_frac_final": 0.8444766092919328,
+  "t_bag_empty_h": 6.526055555538504,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 18.754261777524164,
+  "q_min_after_mLh": 0.5016618472181023,
+  "reflux_max_uL": 42.67615546469266,
+  "dv_end_vs_undisturbed_mL": -0.2155821307883059,
+  "dm_end_vs_undisturbed_pct": -0.18746272242421425,
+  "dv_30min_vs_undisturbed_mL": -0.22187232835385018
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "tourniquet",
+  "variant": "low",
+  "v_at_end_mL": 48.635056795297956,
+  "m_frac_at_end": 0.42291353735008125,
+  "v_30min_after_mL": 7.811482014926195,
+  "m_frac_final": 0.8444785476221632,
+  "t_bag_empty_h": 6.518611111094168,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.530469627760255,
+  "q_min_after_mLh": 7.909134652775904,
+  "reflux_max_uL": 19.029790826103056,
+  "dv_end_vs_undisturbed_mL": -0.11340838055268421,
+  "dm_end_vs_undisturbed_pct": -0.09861598308925079,
+  "dv_30min_vs_undisturbed_mL": -0.11672940718257152
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "tourniquet",
+  "variant": "high",
+  "v_at_end_mL": 48.44826713605853,
+  "m_frac_at_end": 0.42128927944364625,
+  "v_30min_after_mL": 7.61934562249122,
+  "m_frac_final": 0.8444749966545787,
+  "t_bag_empty_h": 6.53222222220508,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 20.13813025244353,
+  "q_min_after_mLh": -6.018559600062119,
+  "reflux_max_uL": 104.21967897421129,
+  "dv_end_vs_undisturbed_mL": -0.30019803979210735,
+  "dm_end_vs_undisturbed_pct": -0.26104177373275084,
+  "dv_30min_vs_undisturbed_mL": -0.30886579961754634
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "arm_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 48.70333847571695,
+  "m_frac_at_end": 0.4235072910928568,
+  "v_30min_after_mL": 7.881710596375168,
+  "m_frac_final": 0.8444769596670412,
+  "t_bag_empty_h": 6.51361111109424,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.11578821400876,
+  "q_min_after_mLh": 12.720374745867389,
+  "reflux_max_uL": 1.3910479415900205,
+  "dv_end_vs_undisturbed_mL": -0.04512670013369302,
+  "dm_end_vs_undisturbed_pct": -0.039240608811697,
+  "dv_30min_vs_undisturbed_mL": -0.046500825733598816
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "arm_raised",
+  "variant": "low",
+  "v_at_end_mL": 48.75233991174864,
+  "m_frac_at_end": 0.4239333905366039,
+  "v_30min_after_mL": 7.932174323541847,
+  "m_frac_final": 0.8444792423658535,
+  "t_bag_empty_h": 6.510055555538736,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.502397015092996,
+  "q_min_after_mLh": 12.72076794067317,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.003874735898001802,
+  "dm_end_vs_undisturbed_pct": 0.0033693355630137756,
+  "dv_30min_vs_undisturbed_mL": 0.003962901433080646
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "arm_raised",
+  "variant": "high",
+  "v_at_end_mL": 48.5924217449999,
+  "m_frac_at_end": 0.4225427977822737,
+  "v_30min_after_mL": 7.767601924995276,
+  "m_frac_final": 0.8444780587475882,
+  "t_bag_empty_h": 6.521722222205233,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.163140271594898,
+  "q_min_after_mLh": 11.270459202625176,
+  "reflux_max_uL": 5.131746939655581,
+  "dv_end_vs_undisturbed_mL": -0.1560434308507368,
+  "dm_end_vs_undisturbed_pct": -0.135689939870004,
+  "dv_30min_vs_undisturbed_mL": -0.16060949711349082
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "arm_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 48.73870467365405,
+  "m_frac_at_end": 0.4238148232488286,
+  "v_30min_after_mL": 7.918175335401468,
+  "m_frac_final": 0.8444777693722726,
+  "t_bag_empty_h": 6.511027777760944,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.600466606293267,
+  "q_min_after_mLh": 12.72062921680515,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.009760502196591858,
+  "dm_end_vs_undisturbed_pct": -0.008487393214517969,
+  "dv_30min_vs_undisturbed_mL": -0.010036086707298608
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "arm_lowered",
+  "variant": "low",
+  "v_at_end_mL": 48.73296650141879,
+  "m_frac_at_end": 0.42376492609896105,
+  "v_30min_after_mL": 7.91221796753106,
+  "m_frac_final": 0.8444770973960912,
+  "t_bag_empty_h": 6.511444444427605,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.860437463394078,
+  "q_min_after_mLh": 12.720920616802402,
+  "reflux_max_uL": 3.3388540854735944,
+  "dv_end_vs_undisturbed_mL": -0.015498674431853487,
+  "dm_end_vs_undisturbed_pct": -0.013477108201270793,
+  "dv_30min_vs_undisturbed_mL": -0.015993454577706956
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "arm_lowered",
+  "variant": "high",
+  "v_at_end_mL": 48.74457689211034,
+  "m_frac_at_end": 0.42386588601801506,
+  "v_30min_after_mL": 7.924185266101791,
+  "m_frac_final": 0.8444784097668396,
+  "t_bag_empty_h": 6.510611111094284,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.314881416922304,
+  "q_min_after_mLh": 12.72073111320708,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.0038882837403022563,
+  "dm_end_vs_undisturbed_pct": -0.0033811162958696794,
+  "dv_30min_vs_undisturbed_mL": -0.004026156006975867
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "patient_sits_up",
+  "variant": "nominal",
+  "v_at_end_mL": 47.64381207136055,
+  "m_frac_at_end": 0.41429401801149013,
+  "v_30min_after_mL": 6.7916469777651365,
+  "m_frac_final": 0.8444699718713555,
+  "t_bag_empty_h": 6.5909166666486705,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.540512078706016,
+  "q_min_after_mLh": 8.687235989649551,
+  "reflux_max_uL": 0.05879788750493278,
+  "dv_end_vs_undisturbed_mL": -1.1046531044900902,
+  "dm_end_vs_undisturbed_pct": -0.9605679169483627,
+  "dv_30min_vs_undisturbed_mL": -1.1365644443436302
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "patient_sits_up",
+  "variant": "low",
+  "v_at_end_mL": 48.19621953579217,
+  "m_frac_at_end": 0.4190975611804567,
+  "v_30min_after_mL": 7.359943527519864,
+  "m_frac_final": 0.8444756852383649,
+  "t_bag_empty_h": 6.550638888871479,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.249121722883615,
+  "q_min_after_mLh": 12.408910264440536,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.552245640058473,
+  "dm_end_vs_undisturbed_pct": -0.4802136000517043,
+  "dv_30min_vs_undisturbed_mL": -0.568267894588903
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "patient_sits_up",
+  "variant": "high",
+  "v_at_end_mL": 47.09154605125362,
+  "m_frac_at_end": 0.40949170479316416,
+  "v_30min_after_mL": 6.223381764265294,
+  "m_frac_final": 0.8444667435744385,
+  "t_bag_empty_h": 6.631194444425862,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.80740438969174,
+  "q_min_after_mLh": 4.993662195152595,
+  "reflux_max_uL": 6.407686032161315,
+  "dv_end_vs_undisturbed_mL": -1.6569191245970174,
+  "dm_end_vs_undisturbed_pct": -1.4407992387809598,
+  "dv_30min_vs_undisturbed_mL": -1.7048296578434723
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bed_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 45.46011368224594,
+  "m_frac_at_end": 0.39530533636701676,
+  "v_30min_after_mL": 4.557996358085806,
+  "m_frac_final": 0.844457414401054,
+  "t_bag_empty_h": 6.750055555535243,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.013146379696366,
+  "q_min_after_mLh": 8.94723903502694,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -3.2883514936047007,
+  "dm_end_vs_undisturbed_pct": -2.8594360813956996,
+  "dv_30min_vs_undisturbed_mL": -3.370215064022961
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bed_raised",
+  "variant": "low",
+  "v_at_end_mL": 46.556324634326764,
+  "m_frac_at_end": 0.40483760551554454,
+  "v_30min_after_mL": 5.681158107797582,
+  "m_frac_final": 0.8444649260085267,
+  "t_bag_empty_h": 6.670222222203072,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 15.865989700542684,
+  "q_min_after_mLh": 11.161154297718099,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -2.1921405415238766,
+  "dm_end_vs_undisturbed_pct": -1.9062091665429215,
+  "dv_30min_vs_undisturbed_mL": -2.2470533143111844
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bed_raised",
+  "variant": "high",
+  "v_at_end_mL": 44.36393389910493,
+  "m_frac_at_end": 0.3857733382527389,
+  "v_30min_after_mL": 3.4347560128172994,
+  "m_frac_final": 0.8444521479677831,
+  "t_bag_empty_h": 6.829833333311861,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.145896472725454,
+  "q_min_after_mLh": 6.565952715078112,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -4.384531276745712,
+  "dm_end_vs_undisturbed_pct": -3.8126358928234847,
+  "dv_30min_vs_undisturbed_mL": -4.493455409291467
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "elbow_flexed",
+  "variant": "nominal",
+  "v_at_end_mL": 48.53772257109978,
+  "m_frac_at_end": 0.4220671527918342,
+  "v_30min_after_mL": 7.711362572744676,
+  "m_frac_final": 0.8444761503261528,
+  "t_bag_empty_h": 6.525694444427398,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 19.654490984651503,
+  "q_min_after_mLh": 7.034373084024992e-12,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.21074260475086248,
+  "dm_end_vs_undisturbed_pct": -0.18325443891395454,
+  "dv_30min_vs_undisturbed_mL": -0.21684884936409077
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "site_partly_occluded",
+  "variant": "nominal",
+  "v_at_end_mL": 46.827488833661484,
+  "m_frac_at_end": 0.4071955550749734,
+  "v_30min_after_mL": 5.951703938509809,
+  "m_frac_final": 0.8444678290036477,
+  "t_bag_empty_h": 6.650472222203359,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 18.221000719224065,
+  "q_min_after_mLh": 3.4818346842372705,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -1.9209763421891566,
+  "dm_end_vs_undisturbed_pct": -1.6704142106000353,
+  "dv_30min_vs_undisturbed_mL": -1.976507483598958
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "site_partly_occluded",
+  "variant": "low",
+  "v_at_end_mL": 48.61580530470168,
+  "m_frac_at_end": 0.42274613308402637,
+  "v_30min_after_mL": 7.791627311567243,
+  "m_frac_final": 0.844476830557349,
+  "t_bag_empty_h": 6.519999999983036,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.087597656234962,
+  "q_min_after_mLh": 12.719759589306818,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.1326598711489595,
+  "dm_end_vs_undisturbed_pct": -0.11535640969473904,
+  "dv_30min_vs_undisturbed_mL": -0.13658411054152353
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "site_partly_occluded",
+  "variant": "high",
+  "v_at_end_mL": 46.26567558414652,
+  "m_frac_at_end": 0.40231022247049497,
+  "v_30min_after_mL": 5.373746144187905,
+  "m_frac_final": 0.844464625826015,
+  "t_bag_empty_h": 6.691416666647208,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 19.306310248852228,
+  "q_min_after_mLh": 0.4283679134436369,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -2.482789591704119,
+  "dm_end_vs_undisturbed_pct": -2.1589474710478784,
+  "dv_30min_vs_undisturbed_mL": -2.554465277920862
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "tube_kinked",
+  "variant": "nominal",
+  "v_at_end_mL": 48.279636763951146,
+  "m_frac_at_end": 0.4198229283818478,
+  "v_30min_after_mL": 7.44585442999416,
+  "m_frac_final": 0.8444752384090745,
+  "t_bag_empty_h": 6.5445277777604565,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 19.675999306028658,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.4688284118994943,
+  "dm_end_vs_undisturbed_pct": -0.40767687991259405,
+  "dv_30min_vs_undisturbed_mL": -0.4823569921146067
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bag_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 47.82504481224028,
+  "m_frac_at_end": 0.41586995488870593,
+  "v_30min_after_mL": 6.978104437552634,
+  "m_frac_final": 0.8444733693089428,
+  "t_bag_empty_h": 6.577722222204418,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.01178198735576,
+  "q_min_after_mLh": 3.5899811800468484,
+  "reflux_max_uL": 14.816282044201476,
+  "dv_end_vs_undisturbed_mL": -0.9234203636103615,
+  "dm_end_vs_undisturbed_pct": -0.8029742292267827,
+  "dv_30min_vs_undisturbed_mL": -0.9501069845561325
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bag_lowered",
+  "variant": "low",
+  "v_at_end_mL": 47.40265699888979,
+  "m_frac_at_end": 0.4121970173813087,
+  "v_30min_after_mL": 6.543571820476888,
+  "m_frac_final": 0.844470915990011,
+  "t_bag_empty_h": 6.608527777759526,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.68709404210476,
+  "q_min_after_mLh": -3.2182567864093414,
+  "reflux_max_uL": 73.60154370450715,
+  "dv_end_vs_undisturbed_mL": -1.3458081769608512,
+  "dm_end_vs_undisturbed_pct": -1.170267979966505,
+  "dv_30min_vs_undisturbed_mL": -1.3846396016318785
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bag_lowered",
+  "variant": "high",
+  "v_at_end_mL": 48.37910402229362,
+  "m_frac_at_end": 0.4206878610630895,
+  "v_30min_after_mL": 7.548160909056698,
+  "m_frac_final": 0.8444752358936458,
+  "t_bag_empty_h": 6.537277777760562,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.48015330720085,
+  "q_min_after_mLh": 11.087316118469133,
+  "reflux_max_uL": 0.03744456803585364,
+  "dv_end_vs_undisturbed_mL": -0.3693611535570227,
+  "dm_end_vs_undisturbed_pct": -0.32118361178842814,
+  "dv_30min_vs_undisturbed_mL": -0.38005051305206905
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "stand_bumped",
+  "variant": "nominal",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "stand_bumped",
+  "variant": "low",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "stand_bumped",
+  "variant": "high",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "chamber_tilted",
+  "variant": "nominal",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "chamber_tilted",
+  "variant": "low",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "chamber_tilted",
+  "variant": "high",
+  "v_at_end_mL": 48.74846517585064,
+  "m_frac_at_end": 0.42389969718097376,
+  "v_30min_after_mL": 7.928211422108767,
+  "m_frac_final": 0.844479038068005,
+  "t_bag_empty_h": 6.51033333331651,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.16078608429497,
+  "q_min_after_mLh": 12.720538258846545,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "room_warms",
+  "variant": "nominal",
+  "v_at_end_mL": 51.179216321446006,
+  "m_frac_at_end": 0.44503666366440553,
+  "v_30min_after_mL": 8.35744209350105,
+  "m_frac_final": 0.8445010602398371,
+  "t_bag_empty_h": 6.218861111098529,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 17.251636346871422,
+  "q_min_after_mLh": 12.758839491613685,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 2.430751145595366,
+  "dm_end_vs_undisturbed_pct": 2.1136966483431774,
+  "dv_30min_vs_undisturbed_mL": 0.42923067139228266
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "room_warms",
+  "variant": "low",
+  "v_at_end_mL": 49.718577435759464,
+  "m_frac_at_end": 0.432335455962788,
+  "v_30min_after_mL": 8.09826491061359,
+  "m_frac_final": 0.8444852526135084,
+  "t_bag_empty_h": 6.394027777762647,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.2408291207354,
+  "q_min_after_mLh": 12.73583267590567,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.9701122599088237,
+  "dm_end_vs_undisturbed_pct": 0.843575878181424,
+  "dv_30min_vs_undisturbed_mL": 0.1700534885048235
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "room_warms",
+  "variant": "high",
+  "v_at_end_mL": 53.656765816950056,
+  "m_frac_at_end": 0.4665805723209489,
+  "v_30min_after_mL": 8.792136585808777,
+  "m_frac_final": 0.8445353726952552,
+  "t_bag_empty_h": 5.921777777769519,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 18.979979080344407,
+  "q_min_after_mLh": 12.7987507796729,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 4.908300641099416,
+  "dm_end_vs_undisturbed_pct": 4.268087513997515,
+  "dv_30min_vs_undisturbed_mL": 0.86392516370001
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "infiltration",
+  "variant": "nominal",
+  "v_at_end_mL": 44.9477094713288,
+  "m_frac_at_end": 0.1921756699065682,
+  "v_30min_after_mL": 6.791854028466773,
+  "m_frac_final": 0.4141533277802153,
+  "t_bag_empty_h": 7.137638888862937,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 13.863633176368495,
+  "q_min_after_mLh": 11.340878593272805,
+  "reflux_max_uL": 6.509020547973103,
+  "dv_end_vs_undisturbed_mL": -3.8007557045218405,
+  "dm_end_vs_undisturbed_pct": -23.172402727440556,
+  "dv_30min_vs_undisturbed_mL": -1.136357393641994
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "infiltration",
+  "variant": "low",
+  "v_at_end_mL": 54.67982855763044,
+  "m_frac_at_end": 0.1921756699065682,
+  "v_30min_after_mL": 9.701473513205439,
+  "m_frac_final": 0.23127213185718054,
+  "t_bag_empty_h": 5.522388888886442,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 20.515709761056726,
+  "q_min_after_mLh": 12.226384063166336,
+  "reflux_max_uL": 11.12763201405966,
+  "dv_end_vs_undisturbed_mL": 5.931363381779796,
+  "dm_end_vs_undisturbed_pct": -23.172402727440556,
+  "dv_30min_vs_undisturbed_mL": 1.7732620910966723
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "infiltration",
+  "variant": "high",
+  "v_at_end_mL": 34.702339179558955,
+  "m_frac_at_end": 0.1921756699065682,
+  "v_30min_after_mL": 3.7286260847272743,
+  "m_frac_final": 0.6067182060491711,
+  "t_bag_empty_h": 8.804333333283127,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 15.567867610345019,
+  "q_min_after_mLh": 5.848532548460952,
+  "reflux_max_uL": 29.65532152030338,
+  "dv_end_vs_undisturbed_mL": -14.046125996291686,
+  "dm_end_vs_undisturbed_pct": -23.172402727440556,
+  "dv_30min_vs_undisturbed_mL": -4.199585337381492
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "tube_kinked_upstream",
+  "variant": "nominal",
+  "v_at_end_mL": 48.22234978307992,
+  "m_frac_at_end": 0.41932478072208973,
+  "v_30min_after_mL": 7.386876980166679,
+  "m_frac_final": 0.8444751461801289,
+  "t_bag_empty_h": 6.54872222220484,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 16.12815044908757,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.5261153927707198,
+  "dm_end_vs_undisturbed_pct": -0.45749164588840263,
+  "dv_30min_vs_undisturbed_mL": -0.5413344419420874
+ },
+ {
+  "arm": "clamp_once",
+  "disturbance": "bad_day",
+  "variant": "nominal",
+  "v_at_end_mL": 50.471081693635384,
+  "m_frac_at_end": 0.43887897124864883,
+  "v_30min_after_mL": 8.667448065201647,
+  "m_frac_final": 0.8444867381759745,
+  "t_bag_empty_h": 6.371666666651861,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 23.84305705518128,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 47.388671782214765,
+  "dv_end_vs_undisturbed_mL": 1.7226165177847435,
+  "dm_end_vs_undisturbed_pct": 1.4979274067675075,
+  "dv_30min_vs_undisturbed_mL": 0.7392366430928803
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "none",
+  "variant": "nominal",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "cough",
+  "variant": "nominal",
+  "v_at_end_mL": 64.82019819436991,
+  "m_frac_at_end": 0.5636538973419813,
+  "v_30min_after_mL": 12.268665280041603,
+  "m_frac_final": 0.8497506669954938,
+  "t_bag_empty_h": 4.553611111122762,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.8731901582604,
+  "q_min_after_mLh": 18.10989961589968,
+  "reflux_max_uL": 30.29494992047203,
+  "dv_end_vs_undisturbed_mL": -0.0025611956479139053,
+  "dm_end_vs_undisturbed_pct": -0.002227126650766742,
+  "dv_30min_vs_undisturbed_mL": -0.0025954116711375264
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "cough",
+  "variant": "low",
+  "v_at_end_mL": 64.82181150431228,
+  "m_frac_at_end": 0.5636679261240839,
+  "v_30min_after_mL": 12.270286726282698,
+  "m_frac_final": 0.8497499152913888,
+  "t_bag_empty_h": 4.553527777789429,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873563094893655,
+  "q_min_after_mLh": 18.109972676776067,
+  "reflux_max_uL": 8.040797906801448,
+  "dv_end_vs_undisturbed_mL": -0.000947885705542717,
+  "dm_end_vs_undisturbed_pct": -0.0008242484405118766,
+  "dv_30min_vs_undisturbed_mL": -0.000973965430041801
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "cough",
+  "variant": "high",
+  "v_at_end_mL": 64.81661532896052,
+  "m_frac_at_end": 0.5636227419905939,
+  "v_30min_after_mL": 12.264935022254875,
+  "m_frac_final": 0.8497500889202485,
+  "t_bag_empty_h": 4.553777777789426,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.872009997635814,
+  "q_min_after_mLh": 18.108914895917962,
+  "reflux_max_uL": 76.03011047084725,
+  "dv_end_vs_undisturbed_mL": -0.0061440610572987,
+  "dm_end_vs_undisturbed_pct": -0.005342661789509151,
+  "dv_30min_vs_undisturbed_mL": -0.0063256694578655015
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "coughing_fit",
+  "variant": "nominal",
+  "v_at_end_mL": 64.79681558172247,
+  "m_frac_at_end": 0.5634505702754887,
+  "v_30min_after_mL": 12.245273670954887,
+  "m_frac_final": 0.8497464546547033,
+  "t_bag_empty_h": 4.554722222233857,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.87634040466952,
+  "q_min_after_mLh": 18.10935804599268,
+  "reflux_max_uL": 30.298290906475735,
+  "dv_end_vs_undisturbed_mL": -0.025943808295352255,
+  "dm_end_vs_undisturbed_pct": -0.022559833300028753,
+  "dv_30min_vs_undisturbed_mL": -0.025987020757852974
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "coughing_fit",
+  "variant": "low",
+  "v_at_end_mL": 64.81426690605284,
+  "m_frac_at_end": 0.5636023209218384,
+  "v_30min_after_mL": 12.262505964528302,
+  "m_frac_final": 0.849748141667898,
+  "t_bag_empty_h": 4.553888888900535,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.87169948904716,
+  "q_min_after_mLh": 18.109453402065583,
+  "reflux_max_uL": 8.046882337240625,
+  "dv_end_vs_undisturbed_mL": -0.008492483964985809,
+  "dm_end_vs_undisturbed_pct": -0.007384768665064101,
+  "dv_30min_vs_undisturbed_mL": -0.008754727184438593
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "coughing_fit",
+  "variant": "high",
+  "v_at_end_mL": 64.76072511266487,
+  "m_frac_at_end": 0.5631367401097702,
+  "v_30min_after_mL": 12.208376115957613,
+  "m_frac_final": 0.8497470132506123,
+  "t_bag_empty_h": 4.556500000011608,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.87108096299758,
+  "q_min_after_mLh": 18.108806195007503,
+  "reflux_max_uL": 76.03011047084725,
+  "dv_end_vs_undisturbed_mL": -0.062034277352950085,
+  "dm_end_vs_undisturbed_pct": -0.053942849871879694,
+  "dv_30min_vs_undisturbed_mL": -0.06288457575512751
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "crying",
+  "variant": "nominal",
+  "v_at_end_mL": 64.61925808260652,
+  "m_frac_at_end": 0.5619065920223003,
+  "v_30min_after_mL": 12.06540003844092,
+  "m_frac_final": 0.8497343002027141,
+  "t_bag_empty_h": 4.5633333333448425,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.264679955134582,
+  "q_min_after_mLh": 18.11082242499623,
+  "reflux_max_uL": 12.45687814984528,
+  "dv_end_vs_undisturbed_mL": -0.203501307411301,
+  "dm_end_vs_undisturbed_pct": -0.17695765861887036,
+  "dv_30min_vs_undisturbed_mL": -0.20586065327182013
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "crying",
+  "variant": "low",
+  "v_at_end_mL": 64.75441007770506,
+  "m_frac_at_end": 0.5630818267622912,
+  "v_30min_after_mL": 12.202651389874056,
+  "m_frac_final": 0.8497465797112445,
+  "t_bag_empty_h": 4.55680555556716,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.871613029168117,
+  "q_min_after_mLh": 18.109222889397643,
+  "reflux_max_uL": 1.4812348098815291,
+  "dv_end_vs_undisturbed_mL": -0.06834931231276187,
+  "dm_end_vs_undisturbed_pct": -0.059434184619777675,
+  "dv_30min_vs_undisturbed_mL": -0.06860930183868419
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "crying",
+  "variant": "high",
+  "v_at_end_mL": 64.48317985754093,
+  "m_frac_at_end": 0.5607233031086838,
+  "v_30min_after_mL": 11.927964515068417,
+  "m_frac_final": 0.8497257037161843,
+  "t_bag_empty_h": 4.56991666667808,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.888561796344348,
+  "q_min_after_mLh": 16.883462139775673,
+  "reflux_max_uL": 24.207338024427635,
+  "dv_end_vs_undisturbed_mL": -0.33957953247688977,
+  "dm_end_vs_undisturbed_pct": -0.2952865499805224,
+  "dv_30min_vs_undisturbed_mL": -0.34329617664432277
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "straining",
+  "variant": "nominal",
+  "v_at_end_mL": 64.78760067481136,
+  "m_frac_at_end": 0.563370440650163,
+  "v_30min_after_mL": 12.235890274974267,
+  "m_frac_final": 0.8497469665643317,
+  "t_bag_empty_h": 4.555166666678295,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 27.129312849317202,
+  "q_min_after_mLh": 18.110265469188676,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.03515871520646385,
+  "dm_end_vs_undisturbed_pct": -0.030572795832606303,
+  "dv_30min_vs_undisturbed_mL": -0.03537041673847341
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "straining",
+  "variant": "low",
+  "v_at_end_mL": 64.79867335630398,
+  "m_frac_at_end": 0.5634667248370689,
+  "v_30min_after_mL": 12.247213659571031,
+  "m_frac_final": 0.8497470183280699,
+  "t_bag_empty_h": 4.5546388889005245,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.61616876098641,
+  "q_min_after_mLh": 18.1094236129195,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.02408603371384288,
+  "dm_end_vs_undisturbed_pct": -0.02094437714200703,
+  "dv_30min_vs_undisturbed_mL": -0.024047032141709224
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "straining",
+  "variant": "high",
+  "v_at_end_mL": 64.77521618689065,
+  "m_frac_at_end": 0.5632627494508574,
+  "v_30min_after_mL": 12.223138602825486,
+  "m_frac_final": 0.8497468797457577,
+  "t_bag_empty_h": 4.555777777789397,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 27.704288978373484,
+  "q_min_after_mLh": 18.110798963541583,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.047543203127176525,
+  "dm_end_vs_undisturbed_pct": -0.04134191576316004,
+  "dv_30min_vs_undisturbed_mL": -0.04812208888725422
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "nominal",
+  "v_at_end_mL": 64.68879657814078,
+  "m_frac_at_end": 0.5625112745921647,
+  "v_30min_after_mL": 12.13612034118163,
+  "m_frac_final": 0.8497378264387876,
+  "t_bag_empty_h": 4.559944444456003,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 28.207658226781618,
+  "q_min_after_mLh": 17.29895779670123,
+  "reflux_max_uL": 40.48694824632577,
+  "dv_end_vs_undisturbed_mL": -0.13396281187704062,
+  "dm_end_vs_undisturbed_pct": -0.11648940163243582,
+  "dv_30min_vs_undisturbed_mL": -0.13514035053110973
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "low",
+  "v_at_end_mL": 64.76896080933106,
+  "m_frac_at_end": 0.5632083548633957,
+  "v_30min_after_mL": 12.216763810605507,
+  "m_frac_final": 0.8497450630390397,
+  "t_bag_empty_h": 4.556083333344948,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.720035341853006,
+  "q_min_after_mLh": 18.109975986808422,
+  "reflux_max_uL": 2.161114129011782,
+  "dv_end_vs_undisturbed_mL": -0.05379858068675958,
+  "dm_end_vs_undisturbed_pct": -0.0467813745093304,
+  "dv_30min_vs_undisturbed_mL": -0.05449688110723372
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "high",
+  "v_at_end_mL": 64.62559732212792,
+  "m_frac_at_end": 0.5619617158442193,
+  "v_30min_after_mL": 12.071883492335118,
+  "m_frac_final": 0.8497341410318577,
+  "t_bag_empty_h": 4.563000000011514,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 30.154768914259193,
+  "q_min_after_mLh": 13.379761153514735,
+  "reflux_max_uL": 136.71955457969216,
+  "dv_end_vs_undisturbed_mL": -0.19716206788990576,
+  "dm_end_vs_undisturbed_pct": -0.1714452764269736,
+  "dv_30min_vs_undisturbed_mL": -0.1993771993776221
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "tourniquet",
+  "variant": "nominal",
+  "v_at_end_mL": 64.47674334338873,
+  "m_frac_at_end": 0.5606673334204042,
+  "v_30min_after_mL": 11.921426464338715,
+  "m_frac_final": 0.8497248648353646,
+  "t_bag_empty_h": 4.570222222233631,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 27.86487005048528,
+  "q_min_after_mLh": 2.448023452195116,
+  "reflux_max_uL": 38.968113707205305,
+  "dv_end_vs_undisturbed_mL": -0.3460160466290887,
+  "dm_end_vs_undisturbed_pct": -0.3008835188084813,
+  "dv_30min_vs_undisturbed_mL": -0.3498342273740249
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "tourniquet",
+  "variant": "low",
+  "v_at_end_mL": 64.64039810871597,
+  "m_frac_at_end": 0.5620904183362928,
+  "v_30min_after_mL": 12.087197247224829,
+  "m_frac_final": 0.8497370984582148,
+  "t_bag_empty_h": 4.56230555556708,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.74237943555532,
+  "q_min_after_mLh": 13.379385152912988,
+  "reflux_max_uL": 15.173763365204353,
+  "dv_end_vs_undisturbed_mL": -0.18236128130185136,
+  "dm_end_vs_undisturbed_pct": -0.1585750272196207,
+  "dv_30min_vs_undisturbed_mL": -0.18406344448791145
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "tourniquet",
+  "variant": "high",
+  "v_at_end_mL": 64.35236787181545,
+  "m_frac_at_end": 0.5595858075806368,
+  "v_30min_after_mL": 11.79581808004911,
+  "m_frac_final": 0.8497184770454563,
+  "t_bag_empty_h": 4.576277777789098,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 29.288051574281724,
+  "q_min_after_mLh": -6.448004579455144,
+  "reflux_max_uL": 113.00756505649392,
+  "dv_end_vs_undisturbed_mL": -0.47039151820237635,
+  "dm_end_vs_undisturbed_pct": -0.40903610278522073,
+  "dv_30min_vs_undisturbed_mL": -0.475442611663631
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "arm_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 64.74986118530157,
+  "m_frac_at_end": 0.5630422711761736,
+  "v_30min_after_mL": 12.197961910115055,
+  "m_frac_final": 0.8497426701390107,
+  "t_bag_empty_h": 4.557000000011601,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.87373015083628,
+  "q_min_after_mLh": 18.10902824986755,
+  "reflux_max_uL": 0.003344071696468637,
+  "dv_end_vs_undisturbed_mL": -0.07289820471625319,
+  "dm_end_vs_undisturbed_pct": -0.06338974323154556,
+  "dv_30min_vs_undisturbed_mL": -0.07329878159768555
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "arm_raised",
+  "variant": "low",
+  "v_at_end_mL": 64.82891619574185,
+  "m_frac_at_end": 0.5637297060495685,
+  "v_30min_after_mL": 12.277536161074863,
+  "m_frac_final": 0.8497489016231786,
+  "t_bag_empty_h": 4.553166666678324,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.96412480088439,
+  "q_min_after_mLh": 18.11172927118946,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0061568057240322105,
+  "dm_end_vs_undisturbed_pct": 0.005353744107949865,
+  "dv_30min_vs_undisturbed_mL": 0.006275469362122976
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "arm_raised",
+  "variant": "high",
+  "v_at_end_mL": 64.5725449769365,
+  "m_frac_at_end": 0.5615003911034294,
+  "v_30min_after_mL": 12.018211428609696,
+  "m_frac_final": 0.8497295101042157,
+  "t_bag_empty_h": 4.56558333334481,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.875266434692463,
+  "q_min_after_mLh": 17.801022443371792,
+  "reflux_max_uL": 3.0614634524652264,
+  "dv_end_vs_undisturbed_mL": -0.25021441308132353,
+  "dm_end_vs_undisturbed_pct": -0.2175777505059595,
+  "dv_30min_vs_undisturbed_mL": -0.2530492631030441
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "arm_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 64.80667947566523,
+  "m_frac_at_end": 0.5635363432662885,
+  "v_30min_after_mL": 12.255512379269412,
+  "m_frac_final": 0.8497464486798273,
+  "t_bag_empty_h": 4.554250000011641,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.870651144233108,
+  "q_min_after_mLh": 18.109249720313585,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.01607991435258782,
+  "dm_end_vs_undisturbed_pct": -0.013982534220047249,
+  "dv_30min_vs_undisturbed_mL": -0.015748312443328416
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "arm_lowered",
+  "variant": "low",
+  "v_at_end_mL": 64.7974593089347,
+  "m_frac_at_end": 0.5634561679034167,
+  "v_30min_after_mL": 12.246032933319029,
+  "m_frac_final": 0.8497465662782973,
+  "t_bag_empty_h": 4.5546944444560795,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.094268241620213,
+  "q_min_after_mLh": 18.109729001418202,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.025300081083116766,
+  "dm_end_vs_undisturbed_pct": -0.022000070507233183,
+  "dv_30min_vs_undisturbed_mL": -0.025227758393711497
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "arm_lowered",
+  "variant": "high",
+  "v_at_end_mL": 64.81662921263506,
+  "m_frac_at_end": 0.5636228627182025,
+  "v_30min_after_mL": 12.265006944962352,
+  "m_frac_final": 0.8497506749520255,
+  "t_bag_empty_h": 4.553777777789426,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.872300062920033,
+  "q_min_after_mLh": 18.108999180432477,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.006130177382758006,
+  "dm_end_vs_undisturbed_pct": -0.005330589028651467,
+  "dv_30min_vs_undisturbed_mL": -0.0062537467503887
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "patient_sits_up",
+  "variant": "nominal",
+  "v_at_end_mL": 63.062675087705024,
+  "m_frac_at_end": 0.5483710877188037,
+  "v_30min_after_mL": 10.491945311428026,
+  "m_frac_final": 0.8496285797954668,
+  "t_bag_empty_h": 4.639055555565963,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.8756593260469,
+  "q_min_after_mLh": 14.227749461427877,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -1.7600843023127979,
+  "dm_end_vs_undisturbed_pct": -1.5305080889685296,
+  "dv_30min_vs_undisturbed_mL": -1.7793153802847144
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "patient_sits_up",
+  "variant": "low",
+  "v_at_end_mL": 63.942321688341494,
+  "m_frac_at_end": 0.556020188593904,
+  "v_30min_after_mL": 11.38156301304214,
+  "m_frac_final": 0.8496868106453705,
+  "t_bag_empty_h": 4.596166666677698,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.8700442380227,
+  "q_min_after_mLh": 18.110289939183986,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.8804377016763283,
+  "dm_end_vs_undisturbed_pct": -0.7655980014585007,
+  "dv_30min_vs_undisturbed_mL": -0.8896976786706006
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "patient_sits_up",
+  "variant": "high",
+  "v_at_end_mL": 62.182900092882576,
+  "m_frac_at_end": 0.5407208703725214,
+  "v_30min_after_mL": 9.602026737642007,
+  "m_frac_final": 0.8495687928860179,
+  "t_bag_empty_h": 4.682083333343114,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.876419428466306,
+  "q_min_after_mLh": 8.604348136008753,
+  "reflux_max_uL": 1.2088997512060506,
+  "dv_end_vs_undisturbed_mL": -2.6398592971352457,
+  "dm_end_vs_undisturbed_pct": -2.2955298235967647,
+  "dv_30min_vs_undisturbed_mL": -2.6692339540707337
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bed_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 59.624371892768785,
+  "m_frac_at_end": 0.5184727990671896,
+  "v_30min_after_mL": 7.043517831604063,
+  "m_frac_final": 0.8494085820539994,
+  "t_bag_empty_h": 4.808333333341277,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873307745670502,
+  "q_min_after_mLh": 13.640182158590335,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -5.198387497249037,
+  "dm_end_vs_undisturbed_pct": -4.520336954129944,
+  "dv_30min_vs_undisturbed_mL": -5.227742860108677
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bed_raised",
+  "variant": "low",
+  "v_at_end_mL": 61.3576357370466,
+  "m_frac_at_end": 0.5335446585826416,
+  "v_30min_after_mL": 8.786149850257722,
+  "m_frac_final": 0.8495171980976111,
+  "t_bag_empty_h": 4.7226388888980795,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.87486061408569,
+  "q_min_after_mLh": 17.021525599462564,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -3.465123652971222,
+  "dm_end_vs_undisturbed_pct": -3.0131510025847463,
+  "dv_30min_vs_undisturbed_mL": -3.4851108414550183
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bed_raised",
+  "variant": "high",
+  "v_at_end_mL": 57.891625548711666,
+  "m_frac_at_end": 0.5034054395536551,
+  "v_30min_after_mL": 5.300983311024844,
+  "m_frac_final": 0.849308357942704,
+  "t_bag_empty_h": 4.894666666673355,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.874777377608353,
+  "q_min_after_mLh": 10.266658395447763,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -6.931133841306156,
+  "dm_end_vs_undisturbed_pct": -6.027072905483388,
+  "dv_30min_vs_undisturbed_mL": -6.970277380687897
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "elbow_flexed",
+  "variant": "nominal",
+  "v_at_end_mL": 64.45178782892692,
+  "m_frac_at_end": 0.5604503289468239,
+  "v_30min_after_mL": 11.896636225415904,
+  "m_frac_final": 0.8497235053463732,
+  "t_bag_empty_h": 4.571444444455835,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 28.94826835844185,
+  "q_min_after_mLh": 8.526512829121202e-12,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.37097156109089724,
+  "dm_end_vs_undisturbed_pct": -0.32258396616651197,
+  "dv_30min_vs_undisturbed_mL": -0.37462446629683654
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "site_partly_occluded",
+  "variant": "nominal",
+  "v_at_end_mL": 61.44401139669889,
+  "m_frac_at_end": 0.5342957512752758,
+  "v_30min_after_mL": 8.855364286494968,
+  "m_frac_final": 0.8495211927181225,
+  "t_bag_empty_h": 4.718388888898142,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 27.06885555297383,
+  "q_min_after_mLh": 4.088737575898733,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -3.3787479933189317,
+  "dm_end_vs_undisturbed_pct": -2.938041733321317,
+  "dv_30min_vs_undisturbed_mL": -3.4158964052177723
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "site_partly_occluded",
+  "variant": "low",
+  "v_at_end_mL": 64.49643315395208,
+  "m_frac_at_end": 0.5608385491644333,
+  "v_30min_after_mL": 11.941725001826796,
+  "m_frac_final": 0.8497249883606994,
+  "t_bag_empty_h": 4.569277777789201,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.87335279833269,
+  "q_min_after_mLh": 18.109599925992654,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.3263262360657393,
+  "dm_end_vs_undisturbed_pct": -0.28376194440556946,
+  "dv_30min_vs_undisturbed_mL": -0.32953568988594384
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "site_partly_occluded",
+  "variant": "high",
+  "v_at_end_mL": 60.80312360215965,
+  "m_frac_at_end": 0.528722813931454,
+  "v_30min_after_mL": 8.206827903680214,
+  "m_frac_final": 0.8494809972280564,
+  "t_bag_empty_h": 4.7499722222310155,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 28.194407717516654,
+  "q_min_after_mLh": 0.4784626947830617,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -4.019635787858171,
+  "dm_end_vs_undisturbed_pct": -3.4953354677034976,
+  "dv_30min_vs_undisturbed_mL": -4.064432788032526
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "tube_kinked",
+  "variant": "nominal",
+  "v_at_end_mL": 64.03918120960246,
+  "m_frac_at_end": 0.5568624453005239,
+  "v_30min_after_mL": 11.47942512761177,
+  "m_frac_final": 0.849692723227689,
+  "t_bag_empty_h": 4.591472222233322,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 28.871529055456335,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.7835781804153612,
+  "dm_end_vs_undisturbed_pct": -0.6813723307965147,
+  "dv_30min_vs_undisturbed_mL": -0.7918355641009711
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bag_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 63.34637166966186,
+  "m_frac_at_end": 0.5508380145184317,
+  "v_30min_after_mL": 10.778435940228448,
+  "m_frac_final": 0.8496445029334229,
+  "t_bag_empty_h": 4.625166666677276,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.012992502267025,
+  "q_min_after_mLh": 6.44629263693119,
+  "reflux_max_uL": 9.70027697887216,
+  "dv_end_vs_undisturbed_mL": -1.4763877203559588,
+  "dm_end_vs_undisturbed_pct": -1.2838154090057285,
+  "dv_30min_vs_undisturbed_mL": -1.4928247514842923
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bag_lowered",
+  "variant": "low",
+  "v_at_end_mL": 62.700740607456424,
+  "m_frac_at_end": 0.5452238313688176,
+  "v_30min_after_mL": 10.125848042763998,
+  "m_frac_final": 0.8496013554144918,
+  "t_bag_empty_h": 4.656722222232372,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.675576229906284,
+  "q_min_after_mLh": -3.487531861175057,
+  "reflux_max_uL": 71.52064411398813,
+  "dv_end_vs_undisturbed_mL": -2.1220187825613976,
+  "dm_end_vs_undisturbed_pct": -1.8452337239671435,
+  "dv_30min_vs_undisturbed_mL": -2.145412648948742
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bag_lowered",
+  "variant": "high",
+  "v_at_end_mL": 64.23195925787682,
+  "m_frac_at_end": 0.5585387761550813,
+  "v_30min_after_mL": 11.674115220905797,
+  "m_frac_final": 0.8497082826251108,
+  "t_bag_empty_h": 4.582111111122347,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.8765513892736,
+  "q_min_after_mLh": 17.865236824105537,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.5908001321409984,
+  "dm_end_vs_undisturbed_pct": -0.5137392453407719,
+  "dv_30min_vs_undisturbed_mL": -0.597145470806943
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "stand_bumped",
+  "variant": "nominal",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "stand_bumped",
+  "variant": "low",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "stand_bumped",
+  "variant": "high",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "chamber_tilted",
+  "variant": "nominal",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "chamber_tilted",
+  "variant": "low",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "chamber_tilted",
+  "variant": "high",
+  "v_at_end_mL": 64.82275939001782,
+  "m_frac_at_end": 0.563676168608489,
+  "v_30min_after_mL": 12.27126069171274,
+  "m_frac_final": 0.8497485339902583,
+  "t_bag_empty_h": 4.553472222233875,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.873141845402472,
+  "q_min_after_mLh": 18.109596841795224,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "room_warms",
+  "variant": "nominal",
+  "v_at_end_mL": 66.00967452692682,
+  "m_frac_at_end": 0.5739971697989962,
+  "v_30min_after_mL": 12.929819798412339,
+  "m_frac_final": 0.8489771138197528,
+  "t_bag_empty_h": 4.536583333344968,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 26.325756657211485,
+  "q_min_after_mLh": 17.090203410457434,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 1.1869151369089934,
+  "dm_end_vs_undisturbed_pct": 1.0321001190507162,
+  "dv_30min_vs_undisturbed_mL": 0.6585591066995988
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "room_warms",
+  "variant": "low",
+  "v_at_end_mL": 65.29587703610548,
+  "m_frac_at_end": 0.567790235096201,
+  "v_30min_after_mL": 12.532265719287047,
+  "m_frac_final": 0.8494222258183584,
+  "t_bag_empty_h": 4.547388888900563,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.781713883078083,
+  "q_min_after_mLh": 17.67203741053379,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.4731176460876583,
+  "dm_end_vs_undisturbed_pct": 0.41140664877119537,
+  "dv_30min_vs_undisturbed_mL": 0.2610050275743063
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "room_warms",
+  "variant": "high",
+  "v_at_end_mL": 67.21371248622441,
+  "m_frac_at_end": 0.584467065097235,
+  "v_30min_after_mL": 13.59645993006157,
+  "m_frac_final": 0.8482827204807877,
+  "t_bag_empty_h": 4.512527777789324,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 28.947682898226077,
+  "q_min_after_mLh": 16.190152520296408,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 2.3909530962065872,
+  "dm_end_vs_undisturbed_pct": 2.079089648874599,
+  "dv_30min_vs_undisturbed_mL": 1.32519923834883
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "infiltration",
+  "variant": "nominal",
+  "v_at_end_mL": 62.01000717235535,
+  "m_frac_at_end": 0.2151795003322249,
+  "v_30min_after_mL": 10.51053749719496,
+  "m_frac_final": 0.2151795003322249,
+  "t_bag_empty_h": 4.694805555565152,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.832428609060116,
+  "q_min_after_mLh": 18.004107793969126,
+  "reflux_max_uL": 5.643492150214761,
+  "dv_end_vs_undisturbed_mL": -2.812752217662471,
+  "dm_end_vs_undisturbed_pct": -34.849666827626415,
+  "dv_30min_vs_undisturbed_mL": -1.7607231945177801
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "infiltration",
+  "variant": "low",
+  "v_at_end_mL": 69.16303269752771,
+  "m_frac_at_end": 0.2151795003322249,
+  "v_30min_after_mL": 15.018657542797698,
+  "m_frac_final": 0.2151795003322249,
+  "t_bag_empty_h": 4.343111111122042,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 31.990280925334815,
+  "q_min_after_mLh": 18.232079866593836,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 4.340273307509889,
+  "dm_end_vs_undisturbed_pct": -34.849666827626415,
+  "dv_30min_vs_undisturbed_mL": 2.7473968510849573
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "infiltration",
+  "variant": "high",
+  "v_at_end_mL": 54.183272141315285,
+  "m_frac_at_end": 0.2151795003322249,
+  "v_30min_after_mL": 5.764057183048212,
+  "m_frac_final": 0.2151795003322249,
+  "t_bag_empty_h": 5.095027777781549,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 27.089242557660498,
+  "q_min_after_mLh": 10.307169546487813,
+  "reflux_max_uL": 28.524025065111964,
+  "dv_end_vs_undisturbed_mL": -10.639487248702537,
+  "dm_end_vs_undisturbed_pct": -34.849666827626415,
+  "dv_30min_vs_undisturbed_mL": -6.507203508664528
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "tube_kinked_upstream",
+  "variant": "nominal",
+  "v_at_end_mL": 63.98216976975314,
+  "m_frac_at_end": 0.5563666936496565,
+  "v_30min_after_mL": 11.42169483384508,
+  "m_frac_final": 0.8496904656703446,
+  "t_bag_empty_h": 4.594250000011059,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 25.875283707120218,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.8405896202646801,
+  "dm_end_vs_undisturbed_pct": -0.7309474958832496,
+  "dv_30min_vs_undisturbed_mL": -0.8495658578676597
+ },
+ {
+  "arm": "clamp_hourly",
+  "disturbance": "bad_day",
+  "variant": "nominal",
+  "v_at_end_mL": 77.01024352813555,
+  "m_frac_at_end": 0.6696542915486249,
+  "v_30min_after_mL": 12.058386757254553,
+  "m_frac_final": 0.8514172611316702,
+  "t_bag_empty_h": 4.024638888898661,
+  "alarms": [],
+  "restarts": 0,
+  "q_max_after_mLh": 45.16113024311551,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 42.201538340669195,
+  "dv_end_vs_undisturbed_mL": 12.187484138117725,
+  "dm_end_vs_undisturbed_pct": 10.597812294013586,
+  "dv_30min_vs_undisturbed_mL": -0.21287393445818736
+ },
+ {
+  "arm": "controller",
+  "disturbance": "none",
+  "variant": "nominal",
+  "v_at_end_mL": 75.87055151615232,
+  "m_frac_at_end": 0.6597439262270399,
+  "v_30min_after_mL": 12.691241276848288,
+  "m_frac_final": 0.8421665536873307,
+  "t_bag_empty_h": 3.7951944444533816,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.814780406295768,
+  "q_min_after_mLh": 25.029421253437647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "controller",
+  "disturbance": "cough",
+  "variant": "nominal",
+  "v_at_end_mL": 75.874717168934,
+  "m_frac_at_end": 0.6597801492947071,
+  "v_30min_after_mL": 12.686462092189032,
+  "m_frac_final": 0.8421621543763842,
+  "t_bag_empty_h": 3.7949722222311584,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.812866579103257,
+  "q_min_after_mLh": 25.02975011364029,
+  "reflux_max_uL": 33.22697610001414,
+  "dv_end_vs_undisturbed_mL": 0.004165652781679796,
+  "dm_end_vs_undisturbed_pct": 0.0036223067667151554,
+  "dv_30min_vs_undisturbed_mL": -0.004779184659255975
+ },
+ {
+  "arm": "controller",
+  "disturbance": "cough",
+  "variant": "low",
+  "v_at_end_mL": 75.86879683883889,
+  "m_frac_at_end": 0.6597286681634449,
+  "v_30min_after_mL": 12.690230879368208,
+  "m_frac_final": 0.8421610346516033,
+  "t_bag_empty_h": 3.7951111111200477,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.815323302882973,
+  "q_min_after_mLh": 25.02957868282195,
+  "reflux_max_uL": 9.092410341448058,
+  "dv_end_vs_undisturbed_mL": -0.0017546773134284877,
+  "dm_end_vs_undisturbed_pct": -0.001525806359503612,
+  "dv_30min_vs_undisturbed_mL": -0.0010103974800799165
+ },
+ {
+  "arm": "controller",
+  "disturbance": "cough",
+  "variant": "high",
+  "v_at_end_mL": 75.87194958671805,
+  "m_frac_at_end": 0.6597560833623929,
+  "v_30min_after_mL": 12.687729545723215,
+  "m_frac_final": 0.842162777077804,
+  "t_bag_empty_h": 3.7951111111200477,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.814135488653704,
+  "q_min_after_mLh": 25.02858190893761,
+  "reflux_max_uL": 81.5913287641042,
+  "dv_end_vs_undisturbed_mL": 0.0013980705657274939,
+  "dm_end_vs_undisturbed_pct": 0.00121571353529637,
+  "dv_30min_vs_undisturbed_mL": -0.00351173112507297
+ },
+ {
+  "arm": "controller",
+  "disturbance": "coughing_fit",
+  "variant": "nominal",
+  "v_at_end_mL": 75.86400643323438,
+  "m_frac_at_end": 0.6596870124625361,
+  "v_30min_after_mL": 12.685573148040312,
+  "m_frac_final": 0.8421644915434403,
+  "t_bag_empty_h": 3.7953888888978264,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.515916565061346,
+  "q_min_after_mLh": 24.79442669530698,
+  "reflux_max_uL": 33.23289078454991,
+  "dv_end_vs_undisturbed_mL": -0.006545082917938316,
+  "dm_end_vs_undisturbed_pct": -0.005691376450378538,
+  "dv_30min_vs_undisturbed_mL": -0.005668128807975847
+ },
+ {
+  "arm": "controller",
+  "disturbance": "coughing_fit",
+  "variant": "low",
+  "v_at_end_mL": 75.8798874388908,
+  "m_frac_at_end": 0.6598251081638945,
+  "v_30min_after_mL": 12.690965237388461,
+  "m_frac_final": 0.8421659340839704,
+  "t_bag_empty_h": 3.794805555564491,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.828096688868385,
+  "q_min_after_mLh": 25.029101089462955,
+  "reflux_max_uL": 9.111474662272013,
+  "dv_end_vs_undisturbed_mL": 0.009335922738486602,
+  "dm_end_vs_undisturbed_pct": 0.008118193685457964,
+  "dv_30min_vs_undisturbed_mL": -0.0002760394598269045
+ },
+ {
+  "arm": "controller",
+  "disturbance": "coughing_fit",
+  "variant": "high",
+  "v_at_end_mL": 75.85719802837802,
+  "m_frac_at_end": 0.6596278089420544,
+  "v_30min_after_mL": 12.675750880431572,
+  "m_frac_final": 0.8421625441332321,
+  "t_bag_empty_h": 3.7955555555644938,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 27.79688731850854,
+  "q_min_after_mLh": 23.57970049144342,
+  "reflux_max_uL": 81.5913287641042,
+  "dv_end_vs_undisturbed_mL": -0.013353487774296013,
+  "dm_end_vs_undisturbed_pct": -0.011611728498550633,
+  "dv_30min_vs_undisturbed_mL": -0.015490396416716123
+ },
+ {
+  "arm": "controller",
+  "disturbance": "crying",
+  "variant": "nominal",
+  "v_at_end_mL": 75.85557501949093,
+  "m_frac_at_end": 0.6596136958212891,
+  "v_30min_after_mL": 12.680181255148128,
+  "m_frac_final": 0.8421648895036823,
+  "t_bag_empty_h": 3.7955555555644938,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 29.587669826071448,
+  "q_min_after_mLh": 21.877493950837135,
+  "reflux_max_uL": 14.107142904164741,
+  "dv_end_vs_undisturbed_mL": -0.014976496661390115,
+  "dm_end_vs_undisturbed_pct": -0.013023040575077527,
+  "dv_30min_vs_undisturbed_mL": -0.011060021700160405
+ },
+ {
+  "arm": "controller",
+  "disturbance": "crying",
+  "variant": "low",
+  "v_at_end_mL": 75.8677111154366,
+  "m_frac_at_end": 0.6597192270903792,
+  "v_30min_after_mL": 12.685489558192842,
+  "m_frac_final": 0.8421631819042193,
+  "t_bag_empty_h": 3.795277777786715,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.671681486648566,
+  "q_min_after_mLh": 24.2992485490052,
+  "reflux_max_uL": 1.8398667682597278,
+  "dv_end_vs_undisturbed_mL": -0.0028404007157121214,
+  "dm_end_vs_undisturbed_pct": -0.002469913666069967,
+  "dv_30min_vs_undisturbed_mL": -0.005751718655446325
+ },
+ {
+  "arm": "controller",
+  "disturbance": "crying",
+  "variant": "high",
+  "v_at_end_mL": 75.83774465005281,
+  "m_frac_at_end": 0.6594586491305193,
+  "v_30min_after_mL": 12.663626553045042,
+  "m_frac_final": 0.8421639070199565,
+  "t_bag_empty_h": 3.7965555555644976,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 32.86342886738254,
+  "q_min_after_mLh": 18.93191683244595,
+  "reflux_max_uL": 27.261049797092053,
+  "dv_end_vs_undisturbed_mL": -0.03280686609950578,
+  "dm_end_vs_undisturbed_pct": -0.02852770965205975,
+  "dv_30min_vs_undisturbed_mL": -0.027614723803246477
+ },
+ {
+  "arm": "controller",
+  "disturbance": "straining",
+  "variant": "nominal",
+  "v_at_end_mL": 75.86658464654198,
+  "m_frac_at_end": 0.6597094317086897,
+  "v_30min_after_mL": 12.68357660009763,
+  "m_frac_final": 0.8421657313809274,
+  "t_bag_empty_h": 3.795250000008937,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 28.64907985014625,
+  "q_min_after_mLh": 24.431198600455488,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.003966869610337653,
+  "dm_end_vs_undisturbed_pct": -0.003449451835024764,
+  "dv_30min_vs_undisturbed_mL": -0.0076646767506574065
+ },
+ {
+  "arm": "controller",
+  "disturbance": "straining",
+  "variant": "low",
+  "v_at_end_mL": 75.87059363309376,
+  "m_frac_at_end": 0.6597442924613124,
+  "v_30min_after_mL": 12.690536673315322,
+  "m_frac_final": 0.8421649202842232,
+  "t_bag_empty_h": 3.7951111111200477,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 27.668747782343104,
+  "q_min_after_mLh": 24.748614373626552,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 4.211694144373723e-05,
+  "dm_end_vs_undisturbed_pct": 3.6623427246418316e-05,
+  "dv_30min_vs_undisturbed_mL": -0.0007046035329665301
+ },
+ {
+  "arm": "controller",
+  "disturbance": "straining",
+  "variant": "high",
+  "v_at_end_mL": 75.8615489142992,
+  "m_frac_at_end": 0.659665642732662,
+  "v_30min_after_mL": 12.68100519286805,
+  "m_frac_final": 0.8421651472936147,
+  "t_bag_empty_h": 3.7955555555644938,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 29.762014349714576,
+  "q_min_after_mLh": 24.027824346420203,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.009002601853111969,
+  "dm_end_vs_undisturbed_pct": -0.007828349437788429,
+  "dv_30min_vs_undisturbed_mL": -0.010236083980238675
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "nominal",
+  "v_at_end_mL": 75.8196540666723,
+  "m_frac_at_end": 0.6593013397098256,
+  "v_30min_after_mL": 12.635114105919278,
+  "m_frac_final": 0.8421632151443389,
+  "t_bag_empty_h": 3.797111111120055,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 32.37306438266316,
+  "q_min_after_mLh": 20.07168531555145,
+  "reflux_max_uL": 47.994705693988585,
+  "dv_end_vs_undisturbed_mL": -0.05089744948001851,
+  "dm_end_vs_undisturbed_pct": -0.0442586517214294,
+  "dv_30min_vs_undisturbed_mL": -0.05612717092900965
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "low",
+  "v_at_end_mL": 75.86472036608605,
+  "m_frac_at_end": 0.6596932205742948,
+  "v_30min_after_mL": 12.680840957891391,
+  "m_frac_final": 0.8421650752736034,
+  "t_bag_empty_h": 3.7954166666756044,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 28.94079143206568,
+  "q_min_after_mLh": 23.761282372028774,
+  "reflux_max_uL": 4.152917347541929,
+  "dv_end_vs_undisturbed_mL": -0.005831150066271107,
+  "dm_end_vs_undisturbed_pct": -0.005070565274511996,
+  "dv_30min_vs_undisturbed_mL": -0.010400318956897081
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "high",
+  "v_at_end_mL": 75.76998315428152,
+  "m_frac_at_end": 0.6588694187325126,
+  "v_30min_after_mL": 12.595209834614884,
+  "m_frac_final": 0.8421648145409205,
+  "t_bag_empty_h": 3.798916666675617,
+  "alarms": [
+   [
+    229.7,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 35.23078281630873,
+  "q_min_after_mLh": 16.16841582701589,
+  "reflux_max_uL": 149.43286166693989,
+  "dv_end_vs_undisturbed_mL": -0.1005683618707991,
+  "dm_end_vs_undisturbed_pct": -0.08745074945273323,
+  "dv_30min_vs_undisturbed_mL": -0.09603144223340365
+ },
+ {
+  "arm": "controller",
+  "disturbance": "tourniquet",
+  "variant": "nominal",
+  "v_at_end_mL": 75.68139553442225,
+  "m_frac_at_end": 0.658099091603302,
+  "v_30min_after_mL": 12.510257252420452,
+  "m_frac_final": 0.8421646311354855,
+  "t_bag_empty_h": 3.8025000000089637,
+  "alarms": [
+   [
+    229.9,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 36.07590092428367,
+  "q_min_after_mLh": 2.2390140933109848,
+  "reflux_max_uL": 44.66609303261841,
+  "dv_end_vs_undisturbed_mL": -0.18915598173006742,
+  "dm_end_vs_undisturbed_pct": -0.16448346237378786,
+  "dv_30min_vs_undisturbed_mL": -0.18098402442783623
+ },
+ {
+  "arm": "controller",
+  "disturbance": "tourniquet",
+  "variant": "low",
+  "v_at_end_mL": 75.82862215453673,
+  "m_frac_at_end": 0.6593793230825624,
+  "v_30min_after_mL": 12.65513416870548,
+  "m_frac_final": 0.8421619387757074,
+  "t_bag_empty_h": 3.796638888897831,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 32.448411545546065,
+  "q_min_after_mLh": 15.042994483345709,
+  "reflux_max_uL": 18.037900952842982,
+  "dv_end_vs_undisturbed_mL": -0.04192936161558691,
+  "dm_end_vs_undisturbed_pct": -0.03646031444775044,
+  "dv_30min_vs_undisturbed_mL": -0.03610710814280793
+ },
+ {
+  "arm": "controller",
+  "disturbance": "tourniquet",
+  "variant": "high",
+  "v_at_end_mL": 73.41391334600486,
+  "m_frac_at_end": 0.63838185518226,
+  "v_30min_after_mL": 10.232452461217441,
+  "m_frac_final": 0.8421614275172967,
+  "t_bag_empty_h": 3.891361111120398,
+  "alarms": [
+   [
+    75.7,
+    "no_flow"
+   ],
+   [
+    235.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 25.808762620850132,
+  "q_min_after_mLh": -6.59890656674861,
+  "reflux_max_uL": 114.23536967406243,
+  "dv_end_vs_undisturbed_mL": -2.456638170147457,
+  "dm_end_vs_undisturbed_pct": -2.136207104477994,
+  "dv_30min_vs_undisturbed_mL": -2.4587888156308466
+ },
+ {
+  "arm": "controller",
+  "disturbance": "arm_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 75.86800450311594,
+  "m_frac_at_end": 0.6597217782875933,
+  "v_30min_after_mL": 12.690139011634919,
+  "m_frac_final": 0.8421645782785852,
+  "t_bag_empty_h": 3.795361111120049,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.46197319985305,
+  "q_min_after_mLh": 23.87151155807686,
+  "reflux_max_uL": 0.21849518266527526,
+  "dv_end_vs_undisturbed_mL": -0.002547013036377166,
+  "dm_end_vs_undisturbed_pct": -0.0022147939446659493,
+  "dv_30min_vs_undisturbed_mL": -0.0011022652133689803
+ },
+ {
+  "arm": "controller",
+  "disturbance": "arm_raised",
+  "variant": "low",
+  "v_at_end_mL": 75.86437296321046,
+  "m_frac_at_end": 0.659690199679721,
+  "v_30min_after_mL": 12.685832844034614,
+  "m_frac_final": 0.8421642940647647,
+  "t_bag_empty_h": 3.795222222231159,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.815174923559425,
+  "q_min_after_mLh": 24.92443420571405,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.006178552941861426,
+  "dm_end_vs_undisturbed_pct": -0.005372654731894411,
+  "dv_30min_vs_undisturbed_mL": -0.005408432813673869
+ },
+ {
+  "arm": "controller",
+  "disturbance": "arm_raised",
+  "variant": "high",
+  "v_at_end_mL": 75.8411245965163,
+  "m_frac_at_end": 0.6594880399693456,
+  "v_30min_after_mL": 12.66983353368299,
+  "m_frac_final": 0.8421639647307475,
+  "t_bag_empty_h": 3.796166666675607,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 30.378220599312442,
+  "q_min_after_mLh": 19.640214989989886,
+  "reflux_max_uL": 4.816725499727745,
+  "dv_end_vs_undisturbed_mL": -0.029426919636023285,
+  "dm_end_vs_undisturbed_pct": -0.02558862576943488,
+  "dv_30min_vs_undisturbed_mL": -0.021407743165298143
+ },
+ {
+  "arm": "controller",
+  "disturbance": "arm_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 75.86710065391274,
+  "m_frac_at_end": 0.6597139187293177,
+  "v_30min_after_mL": 12.684680002404939,
+  "m_frac_final": 0.8421657917359413,
+  "t_bag_empty_h": 3.795222222231159,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.005503621094874,
+  "q_min_after_mLh": 24.584190172938634,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.0034508622395748034,
+  "dm_end_vs_undisturbed_pct": -0.0030007497722195353,
+  "dv_30min_vs_undisturbed_mL": -0.0065612744433494186
+ },
+ {
+  "arm": "controller",
+  "disturbance": "arm_lowered",
+  "variant": "low",
+  "v_at_end_mL": 75.8687191572469,
+  "m_frac_at_end": 0.6597279926713456,
+  "v_30min_after_mL": 12.688811077364456,
+  "m_frac_final": 0.842166316236255,
+  "t_bag_empty_h": 3.795250000008937,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.55273722320814,
+  "q_min_after_mLh": 24.112182116403886,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.0018323589054176637,
+  "dm_end_vs_undisturbed_pct": -0.001593355569429189,
+  "dv_30min_vs_undisturbed_mL": -0.002430199483832496
+ },
+ {
+  "arm": "controller",
+  "disturbance": "arm_lowered",
+  "variant": "high",
+  "v_at_end_mL": 75.87597342879202,
+  "m_frac_at_end": 0.6597910732934824,
+  "v_30min_after_mL": 12.689748474281792,
+  "m_frac_final": 0.8421608907689181,
+  "t_bag_empty_h": 3.7950555555644923,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.815144581648894,
+  "q_min_after_mLh": 25.028301610094275,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.005421912639704374,
+  "dm_end_vs_undisturbed_pct": 0.004714706644248778,
+  "dv_30min_vs_undisturbed_mL": -0.0014928025664957545
+ },
+ {
+  "arm": "controller",
+  "disturbance": "patient_sits_up",
+  "variant": "nominal",
+  "v_at_end_mL": 75.80063611610157,
+  "m_frac_at_end": 0.6591359662265927,
+  "v_30min_after_mL": 12.624226381933305,
+  "m_frac_final": 0.8421522860832076,
+  "t_bag_empty_h": 3.798055555564503,
+  "alarms": [
+   [
+    229.6,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 34.76137886825654,
+  "q_min_after_mLh": 15.874162099569844,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.06991540005074626,
+  "dm_end_vs_undisturbed_pct": -0.06079600004472718,
+  "dv_30min_vs_undisturbed_mL": -0.06701489491498336
+ },
+ {
+  "arm": "controller",
+  "disturbance": "patient_sits_up",
+  "variant": "low",
+  "v_at_end_mL": 75.85065248130532,
+  "m_frac_at_end": 0.6595708911414122,
+  "v_30min_after_mL": 12.67330517704712,
+  "m_frac_final": 0.8421624835424367,
+  "t_bag_empty_h": 3.7955555555644938,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 29.45578481966166,
+  "q_min_after_mLh": 21.192499849756743,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.019899034847000507,
+  "dm_end_vs_undisturbed_pct": -0.01730350856277152,
+  "dv_30min_vs_undisturbed_mL": -0.017936099801168837
+ },
+ {
+  "arm": "controller",
+  "disturbance": "patient_sits_up",
+  "variant": "high",
+  "v_at_end_mL": 75.23188535763421,
+  "m_frac_at_end": 0.6541903074573119,
+  "v_30min_after_mL": 12.045386896153147,
+  "m_frac_final": 0.8421698960070374,
+  "t_bag_empty_h": 3.8200000000090273,
+  "alarms": [
+   [
+    230.9,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 42.09100131638934,
+  "q_min_after_mLh": 9.462579657713519,
+  "reflux_max_uL": 3.555889469715297,
+  "dv_end_vs_undisturbed_mL": -0.6386661585181059,
+  "dm_end_vs_undisturbed_pct": -0.5553618769728041,
+  "dv_30min_vs_undisturbed_mL": -0.6458543806951411
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bed_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 75.77884964854958,
+  "m_frac_at_end": 0.6589465186826702,
+  "v_30min_after_mL": 12.364468031934031,
+  "m_frac_final": 0.8421576571496157,
+  "t_bag_empty_h": 3.798527777786727,
+  "alarms": [
+   [
+    229.6,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 35.117671574249414,
+  "q_min_after_mLh": 16.11486698370136,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.0917018676027368,
+  "dm_end_vs_undisturbed_pct": -0.07974075443697437,
+  "dv_30min_vs_undisturbed_mL": -0.3267732449142571
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bed_raised",
+  "variant": "low",
+  "v_at_end_mL": 75.83903692063438,
+  "m_frac_at_end": 0.6594698862660198,
+  "v_30min_after_mL": 12.509592205736105,
+  "m_frac_final": 0.8421721333533984,
+  "t_bag_empty_h": 3.7964166666756083,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 31.241291541084024,
+  "q_min_after_mLh": 19.654760417899695,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.03151459551793323,
+  "dm_end_vs_undisturbed_pct": -0.027403996102015604,
+  "dv_30min_vs_undisturbed_mL": -0.18164907111218298
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bed_raised",
+  "variant": "high",
+  "v_at_end_mL": 75.6770968318678,
+  "m_frac_at_end": 0.6580617115810832,
+  "v_30min_after_mL": 12.150277703010566,
+  "m_frac_final": 0.8421718072914576,
+  "t_bag_empty_h": 3.8024722222311858,
+  "alarms": [
+   [
+    229.9,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 40.226631906670036,
+  "q_min_after_mLh": 12.092785030589894,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.19345468428451795,
+  "dm_end_vs_undisturbed_pct": -0.16822146459567477,
+  "dv_30min_vs_undisturbed_mL": -0.5409635738377219
+ },
+ {
+  "arm": "controller",
+  "disturbance": "elbow_flexed",
+  "variant": "nominal",
+  "v_at_end_mL": 73.41698489665949,
+  "m_frac_at_end": 0.6384085643183981,
+  "v_30min_after_mL": 10.233081841776631,
+  "m_frac_final": 0.8421581452477449,
+  "t_bag_empty_h": 3.8912500000092862,
+  "alarms": [
+   [
+    75.9,
+    "no_flow"
+   ],
+   [
+    235.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 25.846159976852903,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -2.4535666194928325,
+  "dm_end_vs_undisturbed_pct": -2.1335361908641826,
+  "dv_30min_vs_undisturbed_mL": -2.458159435071657
+ },
+ {
+  "arm": "controller",
+  "disturbance": "site_partly_occluded",
+  "variant": "nominal",
+  "v_at_end_mL": 72.81088404723802,
+  "m_frac_at_end": 0.6331381221495134,
+  "v_30min_after_mL": 9.636183803155149,
+  "m_frac_final": 0.8421545003202443,
+  "t_bag_empty_h": 3.9153055555649297,
+  "alarms": [
+   [
+    236.6,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 44.75238909315692,
+  "q_min_after_mLh": 4.038565067866173,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -3.0596674689142986,
+  "dm_end_vs_undisturbed_pct": -2.660580407752655,
+  "dv_30min_vs_undisturbed_mL": -3.0550574736931395
+ },
+ {
+  "arm": "controller",
+  "disturbance": "site_partly_occluded",
+  "variant": "low",
+  "v_at_end_mL": 75.86551658338453,
+  "m_frac_at_end": 0.6597001442029671,
+  "v_30min_after_mL": 12.687307654106192,
+  "m_frac_final": 0.8421648829532947,
+  "t_bag_empty_h": 3.7955555555644938,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.85909101487283,
+  "q_min_after_mLh": 23.728548207657028,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.005034932767784994,
+  "dm_end_vs_undisturbed_pct": -0.004378202407284704,
+  "dv_30min_vs_undisturbed_mL": -0.003933622742096077
+ },
+ {
+  "arm": "controller",
+  "disturbance": "site_partly_occluded",
+  "variant": "high",
+  "v_at_end_mL": 70.90664695797787,
+  "m_frac_at_end": 0.6165795387646519,
+  "v_30min_after_mL": 7.758992152823808,
+  "m_frac_final": 0.8421564587188191,
+  "t_bag_empty_h": 3.9895555555652,
+  "alarms": [
+   [
+    75.9,
+    "no_flow"
+   ],
+   [
+    81.9,
+    "no_flow"
+   ],
+   [
+    241.1,
+    "no_flow"
+   ]
+  ],
+  "restarts": 2,
+  "q_max_after_mLh": 25.851770187003638,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -4.963904558174448,
+  "dm_end_vs_undisturbed_pct": -4.316438746238804,
+  "dv_30min_vs_undisturbed_mL": -4.93224912402448
+ },
+ {
+  "arm": "controller",
+  "disturbance": "tube_kinked",
+  "variant": "nominal",
+  "v_at_end_mL": 73.41698489591468,
+  "m_frac_at_end": 0.6384085643119257,
+  "v_30min_after_mL": 10.233081841776126,
+  "m_frac_final": 0.8421581439824196,
+  "t_bag_empty_h": 3.8912500000092862,
+  "alarms": [
+   [
+    75.9,
+    "no_flow"
+   ],
+   [
+    235.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 25.846159972470275,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -2.4535666202376376,
+  "dm_end_vs_undisturbed_pct": -2.1335361915114204,
+  "dv_30min_vs_undisturbed_mL": -2.4581594350721616
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bag_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 75.16123203284242,
+  "m_frac_at_end": 0.6535759307199863,
+  "v_30min_after_mL": 11.997267818337157,
+  "m_frac_final": 0.8421541511861956,
+  "t_bag_empty_h": 3.823027777786816,
+  "alarms": [
+   [
+    231.1,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 39.66267427877568,
+  "q_min_after_mLh": 6.8732176635011655,
+  "reflux_max_uL": 14.62436103447406,
+  "dv_end_vs_undisturbed_mL": -0.7093194833098977,
+  "dm_end_vs_undisturbed_pct": -0.6167995507053603,
+  "dv_30min_vs_undisturbed_mL": -0.693973458511131
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bag_lowered",
+  "variant": "low",
+  "v_at_end_mL": 73.42011873697889,
+  "m_frac_at_end": 0.6384358151037944,
+  "v_30min_after_mL": 10.241694713079937,
+  "m_frac_final": 0.8421609006240273,
+  "t_bag_empty_h": 3.8914444444537315,
+  "alarms": [
+   [
+    75.7,
+    "no_flow"
+   ],
+   [
+    235.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 25.84660155653154,
+  "q_min_after_mLh": -3.780572217883673,
+  "reflux_max_uL": 63.00953696475757,
+  "dv_end_vs_undisturbed_mL": -2.4504327791734255,
+  "dm_end_vs_undisturbed_pct": -2.130811112324549,
+  "dv_30min_vs_undisturbed_mL": -2.449546563768351
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bag_lowered",
+  "variant": "high",
+  "v_at_end_mL": 75.85191518929453,
+  "m_frac_at_end": 0.6595818712108865,
+  "v_30min_after_mL": 12.672332822556946,
+  "m_frac_final": 0.8421623745570374,
+  "t_bag_empty_h": 3.7955555555644938,
+  "alarms": [
+   [
+    229.5,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 31.271992810555247,
+  "q_min_after_mLh": 19.448506575687787,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.01863632685778782,
+  "dm_end_vs_undisturbed_pct": -0.016205501615340623,
+  "dv_30min_vs_undisturbed_mL": -0.018908454291342025
+ },
+ {
+  "arm": "controller",
+  "disturbance": "stand_bumped",
+  "variant": "nominal",
+  "v_at_end_mL": 75.87055151615232,
+  "m_frac_at_end": 0.6597439262270399,
+  "v_30min_after_mL": 12.691241276848288,
+  "m_frac_final": 0.8421665536873307,
+  "t_bag_empty_h": 3.7951944444533816,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.814780406295768,
+  "q_min_after_mLh": 25.029421253437647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "controller",
+  "disturbance": "stand_bumped",
+  "variant": "low",
+  "v_at_end_mL": 75.87055151615232,
+  "m_frac_at_end": 0.6597439262270399,
+  "v_30min_after_mL": 12.691241276848288,
+  "m_frac_final": 0.8421665536873307,
+  "t_bag_empty_h": 3.7951944444533816,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.814780406295768,
+  "q_min_after_mLh": 25.029421253437647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "controller",
+  "disturbance": "stand_bumped",
+  "variant": "high",
+  "v_at_end_mL": 75.93231198961541,
+  "m_frac_at_end": 0.6602809738223666,
+  "v_30min_after_mL": 12.756867406355312,
+  "m_frac_final": 0.8421653577257802,
+  "t_bag_empty_h": 3.7926388888978164,
+  "alarms": [
+   [
+    229.3,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 28.66745450703391,
+  "q_min_after_mLh": 25.03195951215531,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.06176047346309588,
+  "dm_end_vs_undisturbed_pct": 0.053704759532668955,
+  "dv_30min_vs_undisturbed_mL": 0.06562612950702373
+ },
+ {
+  "arm": "controller",
+  "disturbance": "chamber_tilted",
+  "variant": "nominal",
+  "v_at_end_mL": 69.51321213846356,
+  "m_frac_at_end": 0.6044627142471315,
+  "v_30min_after_mL": 6.346625076041093,
+  "m_frac_final": 0.8421606510049007,
+  "t_bag_empty_h": 4.044916666676512,
+  "alarms": [
+   [
+    75.7,
+    "no_flow"
+   ],
+   [
+    81.4,
+    "no_flow"
+   ],
+   [
+    87.2,
+    "no_flow"
+   ],
+   [
+    244.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 3,
+  "q_max_after_mLh": 25.815255802468755,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -6.35733937768876,
+  "dm_end_vs_undisturbed_pct": -5.528121197990843,
+  "dv_30min_vs_undisturbed_mL": -6.344616200807195
+ },
+ {
+  "arm": "controller",
+  "disturbance": "chamber_tilted",
+  "variant": "low",
+  "v_at_end_mL": 75.87055151615232,
+  "m_frac_at_end": 0.6597439262270399,
+  "v_30min_after_mL": 12.691241276848288,
+  "m_frac_final": 0.8421665536873307,
+  "t_bag_empty_h": 3.7951944444533816,
+  "alarms": [
+   [
+    229.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.814780406295768,
+  "q_min_after_mLh": 25.029421253437647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "controller",
+  "disturbance": "chamber_tilted",
+  "variant": "high",
+  "v_at_end_mL": 69.51321213846356,
+  "m_frac_at_end": 0.6044627142471315,
+  "v_30min_after_mL": 6.346625076041093,
+  "m_frac_final": 0.8421606510049007,
+  "t_bag_empty_h": 4.044916666676512,
+  "alarms": [
+   [
+    75.7,
+    "no_flow"
+   ],
+   [
+    81.4,
+    "no_flow"
+   ],
+   [
+    87.2,
+    "no_flow"
+   ],
+   [
+    244.4,
+    "no_flow"
+   ]
+  ],
+  "restarts": 3,
+  "q_max_after_mLh": 25.815255802468755,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -6.35733937768876,
+  "dm_end_vs_undisturbed_pct": -5.528121197990843,
+  "dv_30min_vs_undisturbed_mL": -6.344616200807195
+ },
+ {
+  "arm": "controller",
+  "disturbance": "room_warms",
+  "variant": "nominal",
+  "v_at_end_mL": 75.6880826814129,
+  "m_frac_at_end": 0.6581572407075792,
+  "v_30min_after_mL": 12.813895970836839,
+  "m_frac_final": 0.8427658520522194,
+  "t_bag_empty_h": 3.8158888888979012,
+  "alarms": [
+   [
+    230.6,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.90336494404255,
+  "q_min_after_mLh": 24.706194964679185,
+  "reflux_max_uL": 0.003190188356734219,
+  "dv_end_vs_undisturbed_mL": -0.18246883473942432,
+  "dm_end_vs_undisturbed_pct": -0.15866855194607288,
+  "dv_30min_vs_undisturbed_mL": 0.12265469398855089
+ },
+ {
+  "arm": "controller",
+  "disturbance": "room_warms",
+  "variant": "low",
+  "v_at_end_mL": 75.79805852419858,
+  "m_frac_at_end": 0.6591135523839589,
+  "v_30min_after_mL": 12.74315914145911,
+  "m_frac_final": 0.842240794151106,
+  "t_bag_empty_h": 3.803083333342299,
+  "alarms": [
+   [
+    229.8,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.76309208998623,
+  "q_min_after_mLh": 24.890070705430674,
+  "reflux_max_uL": 0.0011030646422099666,
+  "dv_end_vs_undisturbed_mL": -0.07249299195373737,
+  "dm_end_vs_undisturbed_pct": -0.06303738430810668,
+  "dv_30min_vs_undisturbed_mL": 0.051917864610821596
+ },
+ {
+  "arm": "controller",
+  "disturbance": "room_warms",
+  "variant": "high",
+  "v_at_end_mL": 75.49861123249502,
+  "m_frac_at_end": 0.656509662890898,
+  "v_30min_after_mL": 12.944295082082512,
+  "m_frac_final": 0.8438161225856262,
+  "t_bag_empty_h": 3.8380833333424262,
+  "alarms": [
+   [
+    232.0,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.22144837863118,
+  "q_min_after_mLh": 24.059099035141855,
+  "reflux_max_uL": 0.006384076713314994,
+  "dv_end_vs_undisturbed_mL": -0.37194028365729537,
+  "dm_end_vs_undisturbed_pct": -0.32342633361419626,
+  "dv_30min_vs_undisturbed_mL": 0.2530538052342237
+ },
+ {
+  "arm": "controller",
+  "disturbance": "infiltration",
+  "variant": "nominal",
+  "v_at_end_mL": 75.75306936922651,
+  "m_frac_at_end": 0.27316387590283764,
+  "v_30min_after_mL": 12.605687311920157,
+  "m_frac_final": 0.27316387590283764,
+  "t_bag_empty_h": 3.8000555555645104,
+  "alarms": [
+   [
+    229.7,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.801342341724478,
+  "q_min_after_mLh": 22.430759618638305,
+  "reflux_max_uL": 6.349751508771653,
+  "dv_end_vs_undisturbed_mL": -0.11748214692580916,
+  "dm_end_vs_undisturbed_pct": -38.65800503242023,
+  "dv_30min_vs_undisturbed_mL": -0.08555396492813117
+ },
+ {
+  "arm": "controller",
+  "disturbance": "infiltration",
+  "variant": "low",
+  "v_at_end_mL": 75.97868976443463,
+  "m_frac_at_end": 0.27316387590283764,
+  "v_30min_after_mL": 12.78684780432603,
+  "m_frac_final": 0.27316387590283764,
+  "t_bag_empty_h": 3.791666666675591,
+  "alarms": [
+   [
+    229.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 29.28549723321069,
+  "q_min_after_mLh": 25.025940136053322,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.10813824828231589,
+  "dm_end_vs_undisturbed_pct": -38.65800503242023,
+  "dv_30min_vs_undisturbed_mL": 0.09560652747774157
+ },
+ {
+  "arm": "controller",
+  "disturbance": "infiltration",
+  "variant": "high",
+  "v_at_end_mL": 75.28631414082288,
+  "m_frac_at_end": 0.27316387590283764,
+  "v_30min_after_mL": 12.209498458929737,
+  "m_frac_final": 0.27316387590283764,
+  "t_bag_empty_h": 3.8188333333423565,
+  "alarms": [
+   [
+    230.9,
+    "no_flow"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.705492999318835,
+  "q_min_after_mLh": 11.83326522092166,
+  "reflux_max_uL": 31.936906024882713,
+  "dv_end_vs_undisturbed_mL": -0.5842373753294368,
+  "dm_end_vs_undisturbed_pct": -38.65800503242023,
+  "dv_30min_vs_undisturbed_mL": -0.4817428179185512
+ },
+ {
+  "arm": "controller",
+  "disturbance": "tube_kinked_upstream",
+  "variant": "nominal",
+  "v_at_end_mL": 73.44197384132076,
+  "m_frac_at_end": 0.638625859489373,
+  "v_30min_after_mL": 10.261354702011502,
+  "m_frac_final": 0.8421627810938267,
+  "t_bag_empty_h": 3.8905000000092835,
+  "alarms": [
+   [
+    75.7,
+    "no_flow"
+   ],
+   [
+    235.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 25.848992844780128,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -2.4285776748315584,
+  "dm_end_vs_undisturbed_pct": -2.111806673766692,
+  "dv_30min_vs_undisturbed_mL": -2.429886574836786
+ },
+ {
+  "arm": "controller",
+  "disturbance": "bad_day",
+  "variant": "nominal",
+  "v_at_end_mL": 70.57740774106954,
+  "m_frac_at_end": 0.6137165890524089,
+  "v_30min_after_mL": 12.185426058630895,
+  "m_frac_final": 0.8418604357607121,
+  "t_bag_empty_h": 4.009527777787494,
+  "alarms": [
+   [
+    70.8,
+    "no_flow"
+   ],
+   [
+    140.9,
+    "no_flow"
+   ],
+   [
+    242.2,
+    "no_flow"
+   ]
+  ],
+  "restarts": 2,
+  "q_max_after_mLh": 34.862693557311246,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 49.46143286853534,
+  "dv_end_vs_undisturbed_mL": -5.2931437750827826,
+  "dm_end_vs_undisturbed_pct": -4.602733717463103,
+  "dv_30min_vs_undisturbed_mL": -0.5058152182173927
+ },
+ {
+  "arm": "pump",
+  "disturbance": "none",
+  "variant": "nominal",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "cough",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15541758791757,
+  "m_frac_at_end": 0.6361340659820138,
+  "v_30min_after_mL": 12.192665063480671,
+  "m_frac_final": 0.8480721499493797,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.54092241516264,
+  "q_min_after_mLh": 23.592660245689387,
+  "reflux_max_uL": 22.848230520048755,
+  "dv_end_vs_undisturbed_mL": -2.681502962786908e-05,
+  "dm_end_vs_undisturbed_pct": -2.331741755234873e-05,
+  "dv_30min_vs_undisturbed_mL": -2.689875657324592e-05
+ },
+ {
+  "arm": "pump",
+  "disturbance": "cough",
+  "variant": "low",
+  "v_at_end_mL": 73.1554353869763,
+  "m_frac_at_end": 0.6361342207564391,
+  "v_30min_after_mL": 12.192682918096136,
+  "m_frac_final": 0.8480722766017454,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.54092241514644,
+  "q_min_after_mLh": 23.592643542175722,
+  "reflux_max_uL": 5.366499858852931,
+  "dv_end_vs_undisturbed_mL": -9.015970903192283e-06,
+  "dm_end_vs_undisturbed_pct": -7.8399750247371e-06,
+  "dv_30min_vs_undisturbed_mL": -9.044141108915937e-06
+ },
+ {
+  "arm": "pump",
+  "disturbance": "cough",
+  "variant": "high",
+  "v_at_end_mL": 73.15537857602371,
+  "m_frac_at_end": 0.6361337267481588,
+  "v_30min_after_mL": 12.192625930045867,
+  "m_frac_final": 0.8480718722571798,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.54092241514047,
+  "q_min_after_mLh": 23.59269680328623,
+  "reflux_max_uL": 62.15557288144084,
+  "dv_end_vs_undisturbed_mL": -6.582692348899855e-05,
+  "dm_end_vs_undisturbed_pct": -5.724080305302692e-05,
+  "dv_30min_vs_undisturbed_mL": -6.603219137701899e-05
+ },
+ {
+  "arm": "pump",
+  "disturbance": "coughing_fit",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15517785835432,
+  "m_frac_at_end": 0.6361319813771149,
+  "v_30min_after_mL": 12.19242459164435,
+  "m_frac_final": 0.848070441546839,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.54103063595241,
+  "q_min_after_mLh": 23.592883708432737,
+  "reflux_max_uL": 27.40499628821326,
+  "dv_end_vs_undisturbed_mL": -0.00026654459287556165,
+  "dm_end_vs_undisturbed_pct": -0.0002317779074445525,
+  "dv_30min_vs_undisturbed_mL": -0.0002673705928941672
+ },
+ {
+  "arm": "pump",
+  "disturbance": "coughing_fit",
+  "variant": "low",
+  "v_at_end_mL": 73.15535471711055,
+  "m_frac_at_end": 0.6361335192793448,
+  "v_30min_after_mL": 12.192601997026873,
+  "m_frac_final": 0.8480717023706092,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540950194135362,
+  "q_min_after_mLh": 23.592719123368227,
+  "reflux_max_uL": 9.24880990520255,
+  "dv_end_vs_undisturbed_mL": -8.968583664170637e-05,
+  "dm_end_vs_undisturbed_pct": -7.798768445477222e-05,
+  "dv_30min_vs_undisturbed_mL": -8.99652103711901e-05
+ },
+ {
+  "arm": "pump",
+  "disturbance": "coughing_fit",
+  "variant": "high",
+  "v_at_end_mL": 73.15479063101009,
+  "m_frac_at_end": 0.6361286141828242,
+  "v_30min_after_mL": 12.192035557098908,
+  "m_frac_final": 0.8480599800167512,
+  "t_bag_empty_h": 3.734250000008715,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.54135764926015,
+  "q_min_after_mLh": 23.592336873022077,
+  "reflux_max_uL": 66.2746379306253,
+  "dv_end_vs_undisturbed_mL": -0.0006537719371095818,
+  "dm_end_vs_undisturbed_pct": -0.0005684973365172041,
+  "dv_30min_vs_undisturbed_mL": -0.0006564051383364244
+ },
+ {
+  "arm": "pump",
+  "disturbance": "crying",
+  "variant": "nominal",
+  "v_at_end_mL": 73.1533483594732,
+  "m_frac_at_end": 0.6361160726912001,
+  "v_30min_after_mL": 12.190577073942247,
+  "m_frac_final": 0.8480706857280639,
+  "t_bag_empty_h": 3.734277777786493,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.39524559658922,
+  "q_min_after_mLh": 23.59285198037213,
+  "reflux_max_uL": 14.255293281531866,
+  "dv_end_vs_undisturbed_mL": -0.002096043473997611,
+  "dm_end_vs_undisturbed_pct": -0.0018226464989279378,
+  "dv_30min_vs_undisturbed_mL": -0.002114888294997286
+ },
+ {
+  "arm": "pump",
+  "disturbance": "crying",
+  "variant": "low",
+  "v_at_end_mL": 73.1547436442188,
+  "m_frac_at_end": 0.6361282056020229,
+  "v_30min_after_mL": 12.191988232035914,
+  "m_frac_final": 0.8480740205585785,
+  "t_bag_empty_h": 3.734250000008715,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.825700083778912,
+  "q_min_after_mLh": 23.592411611570014,
+  "reflux_max_uL": 4.750358704274418,
+  "dv_end_vs_undisturbed_mL": -0.0007007587283993644,
+  "dm_end_vs_undisturbed_pct": -0.0006093554166475279,
+  "dv_30min_vs_undisturbed_mL": -0.0007037302013301883
+ },
+ {
+  "arm": "pump",
+  "disturbance": "crying",
+  "variant": "high",
+  "v_at_end_mL": 73.15199022864611,
+  "m_frac_at_end": 0.6361042628579111,
+  "v_30min_after_mL": 12.189164436592623,
+  "m_frac_final": 0.8480740133008701,
+  "t_bag_empty_h": 3.734333333342049,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.9647790055552,
+  "q_min_after_mLh": 23.59241258437862,
+  "reflux_max_uL": 23.758795973062355,
+  "dv_end_vs_undisturbed_mL": -0.0034541743010834125,
+  "dm_end_vs_undisturbed_pct": -0.00300362982782465,
+  "dv_30min_vs_undisturbed_mL": -0.003527525644621221
+ },
+ {
+  "arm": "pump",
+  "disturbance": "straining",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15508352209739,
+  "m_frac_at_end": 0.6361311610618432,
+  "v_30min_after_mL": 12.192329966271412,
+  "m_frac_final": 0.8480697679607759,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.959691718706992,
+  "q_min_after_mLh": 23.59297086637355,
+  "reflux_max_uL": 2.088429181707882,
+  "dv_end_vs_undisturbed_mL": -0.0003608808498114513,
+  "dm_end_vs_undisturbed_pct": -0.000313809434615564,
+  "dv_30min_vs_undisturbed_mL": -0.00036199596583230687
+ },
+ {
+  "arm": "pump",
+  "disturbance": "straining",
+  "variant": "low",
+  "v_at_end_mL": 73.15519907174227,
+  "m_frac_at_end": 0.6361321658413598,
+  "v_30min_after_mL": 12.19244587029279,
+  "m_frac_final": 0.8480705929131631,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.505681028602893,
+  "q_min_after_mLh": 23.592864048469266,
+  "reflux_max_uL": 1.3724231270398044,
+  "dv_end_vs_undisturbed_mL": -0.0002453312049226497,
+  "dm_end_vs_undisturbed_pct": -0.00021333148295665794,
+  "dv_30min_vs_undisturbed_mL": -0.0002460919444544629
+ },
+ {
+  "arm": "pump",
+  "disturbance": "straining",
+  "variant": "high",
+  "v_at_end_mL": 73.15495345378392,
+  "m_frac_at_end": 0.6361300300330305,
+  "v_30min_after_mL": 12.192199502074235,
+  "m_frac_final": 0.8480689922353991,
+  "t_bag_empty_h": 3.734250000008715,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.470458519753848,
+  "q_min_after_mLh": 23.593180276490102,
+  "reflux_max_uL": 2.892858773904499,
+  "dv_end_vs_undisturbed_mL": -0.0004909491632787422,
+  "dm_end_vs_undisturbed_pct": -0.0004269123158873178,
+  "dv_30min_vs_undisturbed_mL": -0.0004924601630094116
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "nominal",
+  "v_at_end_mL": 73.1540708588651,
+  "m_frac_at_end": 0.6361223552946043,
+  "v_30min_after_mL": 12.19131070854294,
+  "m_frac_final": 0.8480692499217243,
+  "t_bag_empty_h": 3.734277777786493,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 27.511905145552404,
+  "q_min_after_mLh": 23.593066112904637,
+  "reflux_max_uL": 15.345909794928074,
+  "dv_end_vs_undisturbed_mL": -0.0013735440820994427,
+  "dm_end_vs_undisturbed_pct": -0.0011943861585095306,
+  "dv_30min_vs_undisturbed_mL": -0.0013812536943049736
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "low",
+  "v_at_end_mL": 73.15488770317889,
+  "m_frac_at_end": 0.6361294582886391,
+  "v_30min_after_mL": 12.192133331728353,
+  "m_frac_final": 0.8480603510411473,
+  "t_bag_empty_h": 3.734250000008715,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.812135694865646,
+  "q_min_after_mLh": 23.592553262795377,
+  "reflux_max_uL": 1.4893889487345664,
+  "dv_end_vs_undisturbed_mL": -0.0005566997683104091,
+  "dm_end_vs_undisturbed_pct": -0.00048408675502598086,
+  "dv_30min_vs_undisturbed_mL": -0.0005586305088911558
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bp_cuff_same_arm",
+  "variant": "high",
+  "v_at_end_mL": 73.1532456619949,
+  "m_frac_at_end": 0.6361151796696362,
+  "v_30min_after_mL": 12.190472746085891,
+  "m_frac_final": 0.8480699432947341,
+  "t_bag_empty_h": 3.734277777786493,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 29.211409245270232,
+  "q_min_after_mLh": 23.592948231063815,
+  "reflux_max_uL": 35.46193685929734,
+  "dv_end_vs_undisturbed_mL": -0.0021987409522949974,
+  "dm_end_vs_undisturbed_pct": -0.0019119486553198506,
+  "dv_30min_vs_undisturbed_mL": -0.0022192161513530095
+ },
+ {
+  "arm": "pump",
+  "disturbance": "tourniquet",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15193303863008,
+  "m_frac_at_end": 0.636103765553425,
+  "v_30min_after_mL": 12.189102107737515,
+  "m_frac_final": 0.848073572322751,
+  "t_bag_empty_h": 3.734333333342049,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.94745162051987,
+  "q_min_after_mLh": 21.902560406210156,
+  "reflux_max_uL": 30.527676240547496,
+  "dv_end_vs_undisturbed_mL": -0.0035113643171200692,
+  "dm_end_vs_undisturbed_pct": -0.003053360276439321,
+  "dv_30min_vs_undisturbed_mL": -0.0035898544997294835
+ },
+ {
+  "arm": "pump",
+  "disturbance": "tourniquet",
+  "variant": "low",
+  "v_at_end_mL": 73.15357147895094,
+  "m_frac_at_end": 0.6361180128605705,
+  "v_30min_after_mL": 12.190803772293169,
+  "m_frac_final": 0.8480722957465615,
+  "t_bag_empty_h": 3.734277777786493,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.81297247828985,
+  "q_min_after_mLh": 23.13435207200861,
+  "reflux_max_uL": 15.861024431102315,
+  "dv_end_vs_undisturbed_mL": -0.0018729239962596012,
+  "dm_end_vs_undisturbed_pct": -0.001628629561889472,
+  "dv_30min_vs_undisturbed_mL": -0.001888189944075691
+ },
+ {
+  "arm": "pump",
+  "disturbance": "tourniquet",
+  "variant": "high",
+  "v_at_end_mL": 73.15049300032287,
+  "m_frac_at_end": 0.6360912434811895,
+  "v_30min_after_mL": 12.187396628528692,
+  "m_frac_final": 0.8480602294133438,
+  "t_bag_empty_h": 3.734388888897605,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 28.081855323308105,
+  "q_min_after_mLh": 20.670600024792094,
+  "reflux_max_uL": 47.29752561914885,
+  "dv_end_vs_undisturbed_mL": -0.0049514026243286935,
+  "dm_end_vs_undisturbed_pct": -0.004305567499984786,
+  "dv_30min_vs_undisturbed_mL": -0.005295333708552619
+ },
+ {
+  "arm": "pump",
+  "disturbance": "arm_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15469509415061,
+  "m_frac_at_end": 0.6361277834275318,
+  "v_30min_after_mL": 12.19193933335934,
+  "m_frac_final": 0.8480736746303016,
+  "t_bag_empty_h": 3.734250000008715,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.795682363096034,
+  "q_min_after_mLh": 23.5924579026144,
+  "reflux_max_uL": 0.45267358907927063,
+  "dv_end_vs_undisturbed_mL": -0.0007493087965855239,
+  "dm_end_vs_undisturbed_pct": -0.0006515728657507935,
+  "dv_30min_vs_undisturbed_mL": -0.0007526288779047263
+ },
+ {
+  "arm": "pump",
+  "disturbance": "arm_raised",
+  "variant": "low",
+  "v_at_end_mL": 73.1555087342009,
+  "m_frac_at_end": 0.6361348585583949,
+  "v_30min_after_mL": 12.192756494730897,
+  "m_frac_final": 0.8480727982314795,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.71670856897056,
+  "q_min_after_mLh": 23.592574546619574,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 6.43312536965368e-05,
+  "dm_end_vs_undisturbed_pct": 5.594022055577241e-05,
+  "dv_30min_vs_undisturbed_mL": 6.453249365279135e-05
+ },
+ {
+  "arm": "pump",
+  "disturbance": "arm_raised",
+  "variant": "high",
+  "v_at_end_mL": 73.15287529643678,
+  "m_frac_at_end": 0.6361119590995693,
+  "v_30min_after_mL": 12.190091991972583,
+  "m_frac_final": 0.8480739187602505,
+  "t_bag_empty_h": 3.734305555564271,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.555417972034377,
+  "q_min_after_mLh": 23.59242524859752,
+  "reflux_max_uL": 1.0700100402776849,
+  "dv_end_vs_undisturbed_mL": -0.002569106510421193,
+  "dm_end_vs_undisturbed_pct": -0.0022340056620051563,
+  "dv_30min_vs_undisturbed_mL": -0.002599970264661522
+ },
+ {
+  "arm": "pump",
+  "disturbance": "arm_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15528352411293,
+  "m_frac_at_end": 0.636132900209805,
+  "v_30min_after_mL": 12.192530583431225,
+  "m_frac_final": 0.8480711951455164,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.001078937023422,
+  "q_min_after_mLh": 23.59278556135166,
+  "reflux_max_uL": 0.15230610577929293,
+  "dv_end_vs_undisturbed_mL": -0.00016087883426507688,
+  "dm_end_vs_undisturbed_pct": -0.00013989463844010785,
+  "dv_30min_vs_undisturbed_mL": -0.00016137880601974075
+ },
+ {
+  "arm": "pump",
+  "disturbance": "arm_lowered",
+  "variant": "low",
+  "v_at_end_mL": 73.15518696914225,
+  "m_frac_at_end": 0.6361320606013826,
+  "v_30min_after_mL": 12.192433730432665,
+  "m_frac_final": 0.8480705065589256,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.254519975709186,
+  "q_min_after_mLh": 23.59287526790041,
+  "reflux_max_uL": 0.5197899283432649,
+  "dv_end_vs_undisturbed_mL": -0.00025743380494702706,
+  "dm_end_vs_undisturbed_pct": -0.0002238554806743842,
+  "dv_30min_vs_undisturbed_mL": -0.0002582318045796228
+ },
+ {
+  "arm": "pump",
+  "disturbance": "arm_lowered",
+  "variant": "high",
+  "v_at_end_mL": 73.15538005923258,
+  "m_frac_at_end": 0.636133739645622,
+  "v_30min_after_mL": 12.192627417841525,
+  "m_frac_final": 0.8480718828168342,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.73091641985036,
+  "q_min_after_mLh": 23.592695414765785,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -6.434371461239152e-05,
+  "dm_end_vs_undisturbed_pct": -5.5951056732173043e-05,
+  "dv_30min_vs_undisturbed_mL": -6.454439571967896e-05
+ },
+ {
+  "arm": "pump",
+  "disturbance": "patient_sits_up",
+  "variant": "nominal",
+  "v_at_end_mL": 73.14999895664772,
+  "m_frac_at_end": 0.6360869474491978,
+  "v_30min_after_mL": 12.174253783240143,
+  "m_frac_final": 0.8480603274014062,
+  "t_bag_empty_h": 3.734777777786495,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.4,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.228575743667108,
+  "q_min_after_mLh": 23.59253947550428,
+  "reflux_max_uL": 4.201331325172127,
+  "dv_end_vs_undisturbed_mL": -0.00544544629947552,
+  "dm_end_vs_undisturbed_pct": -0.004735170699154967,
+  "dv_30min_vs_undisturbed_mL": -0.018438178997101318
+ },
+ {
+  "arm": "pump",
+  "disturbance": "patient_sits_up",
+  "variant": "low",
+  "v_at_end_mL": 73.14999999807269,
+  "m_frac_at_end": 0.6360869565051315,
+  "v_30min_after_mL": 12.183470775389804,
+  "m_frac_final": 0.8480736728507146,
+  "t_bag_empty_h": 3.7345000000087163,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.3,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.8951708258258,
+  "q_min_after_mLh": 23.59245814027048,
+  "reflux_max_uL": 2.0032501590125396,
+  "dv_end_vs_undisturbed_mL": -0.005444404874509701,
+  "dm_end_vs_undisturbed_pct": -0.004734265105788005,
+  "dv_30min_vs_undisturbed_mL": -0.009221186847440777
+ },
+ {
+  "arm": "pump",
+  "disturbance": "patient_sits_up",
+  "variant": "high",
+  "v_at_end_mL": 73.14721934996973,
+  "m_frac_at_end": 0.6360627769563404,
+  "v_30min_after_mL": 12.168981160347197,
+  "m_frac_final": 0.8480696618293837,
+  "t_bag_empty_h": 3.7350277777864958,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.6,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.535800788094747,
+  "q_min_after_mLh": 23.348998538023267,
+  "reflux_max_uL": 6.254114326320268,
+  "dv_end_vs_undisturbed_mL": -0.008225052977465452,
+  "dm_end_vs_undisturbed_pct": -0.007152219984896124,
+  "dv_30min_vs_undisturbed_mL": -0.02371080189004715
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bed_raised",
+  "variant": "nominal",
+  "v_at_end_mL": 73.11970832091345,
+  "m_frac_at_end": 0.635823550616626,
+  "v_30min_after_mL": 12.145747184322108,
+  "m_frac_final": 0.848060189823645,
+  "t_bag_empty_h": 3.7358611111198323,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    242.0,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.22463986475259,
+  "q_min_after_mLh": 23.47475130986375,
+  "reflux_max_uL": 2.0032501590125396,
+  "dv_end_vs_undisturbed_mL": -0.03573608203375045,
+  "dm_end_vs_undisturbed_pct": -0.03107485395633658,
+  "dv_30min_vs_undisturbed_mL": -0.046944777915136626
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bed_raised",
+  "variant": "low",
+  "v_at_end_mL": 73.138099880866,
+  "m_frac_at_end": 0.6359834772249132,
+  "v_30min_after_mL": 12.16109047749018,
+  "m_frac_final": 0.8480717224654584,
+  "t_bag_empty_h": 3.7353055555642745,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.7,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.007884989649654,
+  "q_min_after_mLh": 23.59271648524981,
+  "reflux_max_uL": 1.3411494469461214,
+  "dv_end_vs_undisturbed_mL": -0.01734452208120274,
+  "dm_end_vs_undisturbed_pct": -0.015082193127613497,
+  "dv_30min_vs_undisturbed_mL": -0.031601484747064035
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bed_raised",
+  "variant": "high",
+  "v_at_end_mL": 73.1014422508036,
+  "m_frac_at_end": 0.6356647152243997,
+  "v_30min_after_mL": 12.124004920565842,
+  "m_frac_final": 0.8480711037585538,
+  "t_bag_empty_h": 3.736388888897612,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    242.3,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.434218327401368,
+  "q_min_after_mLh": 23.307193147937255,
+  "reflux_max_uL": 2.735817617813647,
+  "dv_end_vs_undisturbed_mL": -0.05400215214359605,
+  "dm_end_vs_undisturbed_pct": -0.04695839317896411,
+  "dv_30min_vs_undisturbed_mL": -0.06868704167140294
+ },
+ {
+  "arm": "pump",
+  "disturbance": "elbow_flexed",
+  "variant": "nominal",
+  "v_at_end_mL": 73.14999888639854,
+  "m_frac_at_end": 0.6360869468383763,
+  "v_30min_after_mL": 12.174183346265128,
+  "m_frac_final": 0.8480600593541948,
+  "t_bag_empty_h": 3.734777777786495,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.4,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 49.04149735853629,
+  "q_min_after_mLh": 4.519051799434237e-11,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.005445516548661544,
+  "dm_end_vs_undisturbed_pct": -0.004735231781305416,
+  "dv_30min_vs_undisturbed_mL": -0.018508615972116615
+ },
+ {
+  "arm": "pump",
+  "disturbance": "site_partly_occluded",
+  "variant": "nominal",
+  "v_at_end_mL": 73.03034052996452,
+  "m_frac_at_end": 0.6350464393911069,
+  "v_30min_after_mL": 12.067591785267634,
+  "m_frac_final": 0.8480727157668773,
+  "t_bag_empty_h": 3.7396388888976237,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    243.9,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 37.769673468208964,
+  "q_min_after_mLh": 12.860360291827035,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.12510387298267744,
+  "dm_end_vs_undisturbed_pct": -0.10878597650824107,
+  "dv_30min_vs_undisturbed_mL": -0.1251001769696103
+ },
+ {
+  "arm": "pump",
+  "disturbance": "site_partly_occluded",
+  "variant": "low",
+  "v_at_end_mL": 73.15189837021826,
+  "m_frac_at_end": 0.6361034640889617,
+  "v_30min_after_mL": 12.189064333585744,
+  "m_frac_final": 0.848073304938518,
+  "t_bag_empty_h": 3.734333333342049,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.878959120555635,
+  "q_min_after_mLh": 23.592507217219065,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": -0.0035460327289342786,
+  "dm_end_vs_undisturbed_pct": -0.0030835067227674706,
+  "dv_30min_vs_undisturbed_mL": -0.0036276286515004585
+ },
+ {
+  "arm": "pump",
+  "disturbance": "site_partly_occluded",
+  "variant": "high",
+  "v_at_end_mL": 68.16670626394028,
+  "m_frac_at_end": 0.592753967512738,
+  "v_30min_after_mL": 7.195481331736016,
+  "m_frac_final": 0.8417420210213773,
+  "t_bag_empty_h": 3.9388888888983487,
+  "alarms": [
+   [
+    76.6,
+    "pump_occlusion_downstream"
+   ],
+   [
+    83.2,
+    "pump_occlusion_downstream"
+   ],
+   [
+    250.0,
+    "pump_infusion_complete"
+   ]
+  ],
+  "restarts": 2,
+  "q_max_after_mLh": 24.540922415167756,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 4.522154761878336e-15,
+  "dv_end_vs_undisturbed_mL": -4.988738139006912,
+  "dm_end_vs_undisturbed_pct": -4.338033164345134,
+  "dv_30min_vs_undisturbed_mL": -4.997210630501229
+ },
+ {
+  "arm": "pump",
+  "disturbance": "tube_kinked",
+  "variant": "nominal",
+  "v_at_end_mL": 70.66286057947947,
+  "m_frac_at_end": 0.6144596572130335,
+  "v_30min_after_mL": 9.696298444651159,
+  "m_frac_final": 0.8457578232827213,
+  "t_bag_empty_h": 3.836611111120199,
+  "alarms": [
+   [
+    76.4,
+    "pump_occlusion_downstream"
+   ],
+   [
+    245.0,
+    "pump_infusion_complete"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 24.54092241513024,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 4.522154761878336e-15,
+  "dv_end_vs_undisturbed_mL": -2.492583823467726,
+  "dm_end_vs_undisturbed_pct": -2.1674641943155826,
+  "dv_30min_vs_undisturbed_mL": -2.4963935175860854
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bag_lowered",
+  "variant": "nominal",
+  "v_at_end_mL": 73.14999993851858,
+  "m_frac_at_end": 0.6360869559872426,
+  "v_30min_after_mL": 12.177298061683732,
+  "m_frac_final": 0.8480699285717005,
+  "t_bag_empty_h": 3.7346666666753836,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.4,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.65384393833554,
+  "q_min_after_mLh": 23.224351756257775,
+  "reflux_max_uL": 6.395842080421705,
+  "dv_end_vs_undisturbed_mL": -0.005444464428620677,
+  "dm_end_vs_undisturbed_pct": -0.004734316894672297,
+  "dv_30min_vs_undisturbed_mL": -0.015393900553512196
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bag_lowered",
+  "variant": "low",
+  "v_at_end_mL": 73.1497032193776,
+  "m_frac_at_end": 0.636084375820805,
+  "v_30min_after_mL": 12.16898116056132,
+  "m_frac_final": 0.8480711567084548,
+  "t_bag_empty_h": 3.7349444444531623,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.5,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 26.197213251728755,
+  "q_min_after_mLh": 22.56549953697501,
+  "reflux_max_uL": 10.28029714007043,
+  "dv_end_vs_undisturbed_mL": -0.005741183569597297,
+  "dm_end_vs_undisturbed_pct": -0.0049923335384338685,
+  "dv_30min_vs_undisturbed_mL": -0.023710801675925097
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bag_lowered",
+  "variant": "high",
+  "v_at_end_mL": 73.14999999829283,
+  "m_frac_at_end": 0.6360869565069991,
+  "v_30min_after_mL": 12.18653432230155,
+  "m_frac_final": 0.8480605271708442,
+  "t_bag_empty_h": 3.7344166666753824,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.3,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.0109343980985,
+  "q_min_after_mLh": 23.592655985348188,
+  "reflux_max_uL": 2.5627641550113314,
+  "dv_end_vs_undisturbed_mL": -0.00544440465436935,
+  "dm_end_vs_undisturbed_pct": -0.0047342649190262875,
+  "dv_30min_vs_undisturbed_mL": -0.006157639935693737
+ },
+ {
+  "arm": "pump",
+  "disturbance": "stand_bumped",
+  "variant": "nominal",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "stand_bumped",
+  "variant": "low",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "stand_bumped",
+  "variant": "high",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "chamber_tilted",
+  "variant": "nominal",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "chamber_tilted",
+  "variant": "low",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "chamber_tilted",
+  "variant": "high",
+  "v_at_end_mL": 73.1554444029472,
+  "m_frac_at_end": 0.6361342991561894,
+  "v_30min_after_mL": 12.192691962237244,
+  "m_frac_final": 0.8480723407456021,
+  "t_bag_empty_h": 3.7342222222309376,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.540922415164346,
+  "q_min_after_mLh": 23.59263507529647,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.0,
+  "dm_end_vs_undisturbed_pct": 0.0,
+  "dv_30min_vs_undisturbed_mL": 0.0
+ },
+ {
+  "arm": "pump",
+  "disturbance": "room_warms",
+  "variant": "nominal",
+  "v_at_end_mL": 73.15561617714327,
+  "m_frac_at_end": 0.6361357928451354,
+  "v_30min_after_mL": 12.192812756631465,
+  "m_frac_final": 0.8480598104860471,
+  "t_bag_empty_h": 3.7400277777865143,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.541175530280412,
+  "q_min_after_mLh": 23.591953291105767,
+  "reflux_max_uL": 1.3867414576287645e-05,
+  "dv_end_vs_undisturbed_mL": 0.0001717741960760577,
+  "dm_end_vs_undisturbed_pct": 0.00014936889460859248,
+  "dv_30min_vs_undisturbed_mL": 0.00012079439422052474
+ },
+ {
+  "arm": "pump",
+  "disturbance": "room_warms",
+  "variant": "low",
+  "v_at_end_mL": 73.15552902270711,
+  "m_frac_at_end": 0.6361350349803283,
+  "v_30min_after_mL": 12.192742378457094,
+  "m_frac_final": 0.8480593632275716,
+  "t_bag_empty_h": 3.7363333333420563,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.541035780439273,
+  "q_min_after_mLh": 23.59186642748398,
+  "reflux_max_uL": 3.3233752838311134e-06,
+  "dv_end_vs_undisturbed_mL": 8.461975991735926e-05,
+  "dm_end_vs_undisturbed_pct": 7.358241389532338e-05,
+  "dv_30min_vs_undisturbed_mL": 5.041621984958056e-05
+ },
+ {
+  "arm": "pump",
+  "disturbance": "room_warms",
+  "variant": "high",
+  "v_at_end_mL": 73.15568109946646,
+  "m_frac_at_end": 0.6361363573866515,
+  "v_30min_after_mL": 12.192914897112257,
+  "m_frac_final": 0.8480672014265336,
+  "t_bag_empty_h": 3.746444444453204,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    241.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.5413869035643,
+  "q_min_after_mLh": 23.59398500873425,
+  "reflux_max_uL": 3.9576777939401864e-05,
+  "dv_end_vs_undisturbed_mL": 0.00023669651926638835,
+  "dm_end_vs_undisturbed_pct": 0.0002058230462176347,
+  "dv_30min_vs_undisturbed_mL": 0.00022293487501201525
+ },
+ {
+  "arm": "pump",
+  "disturbance": "infiltration",
+  "variant": "nominal",
+  "v_at_end_mL": 73.10344408854401,
+  "m_frac_at_end": 0.26510142936149195,
+  "v_30min_after_mL": 12.167253093708798,
+  "m_frac_final": 0.26510142936149195,
+  "t_bag_empty_h": 3.7369166666753917,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ],
+   [
+    242.7,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.50412555297774,
+  "q_min_after_mLh": 23.556944810136997,
+  "reflux_max_uL": 3.8065998705457087,
+  "dv_end_vs_undisturbed_mL": -0.05200031440318753,
+  "dm_end_vs_undisturbed_pct": -37.10328697946974,
+  "dv_30min_vs_undisturbed_mL": -0.02543886852844679
+ },
+ {
+  "arm": "pump",
+  "disturbance": "infiltration",
+  "variant": "low",
+  "v_at_end_mL": 73.24749127079352,
+  "m_frac_at_end": 0.26510142936149195,
+  "v_30min_after_mL": 12.22994586956921,
+  "m_frac_final": 0.26510142936149195,
+  "t_bag_empty_h": 3.7300277777864776,
+  "alarms": [
+   [
+    239.9,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 25.228597807564057,
+  "q_min_after_mLh": 23.64837404299493,
+  "reflux_max_uL": 0.0,
+  "dv_end_vs_undisturbed_mL": 0.09204686784632088,
+  "dm_end_vs_undisturbed_pct": -37.10328697946974,
+  "dv_30min_vs_undisturbed_mL": 0.03725390733196576
+ },
+ {
+  "arm": "pump",
+  "disturbance": "infiltration",
+  "variant": "high",
+  "v_at_end_mL": 72.9692116503679,
+  "m_frac_at_end": 0.26510142936149195,
+  "v_30min_after_mL": 12.118112068641867,
+  "m_frac_final": 0.26510142936149195,
+  "t_bag_empty_h": 3.744222222230974,
+  "alarms": [
+   [
+    240.0,
+    "pump_infusion_complete"
+   ]
+  ],
+  "restarts": 0,
+  "q_max_after_mLh": 24.404941555626323,
+  "q_min_after_mLh": 22.823174139044582,
+  "reflux_max_uL": 21.003133386191706,
+  "dv_end_vs_undisturbed_mL": -0.1862327525793006,
+  "dm_end_vs_undisturbed_pct": -37.10328697946974,
+  "dv_30min_vs_undisturbed_mL": -0.0745798935953772
+ },
+ {
+  "arm": "pump",
+  "disturbance": "tube_kinked_upstream",
+  "variant": "nominal",
+  "v_at_end_mL": 71.12886983997836,
+  "m_frac_at_end": 0.6185119116521534,
+  "v_30min_after_mL": 10.166121095573306,
+  "m_frac_final": 0.8480723734617865,
+  "t_bag_empty_h": 3.817583333342352,
+  "alarms": [
+   [
+    75.0,
+    "pump_occlusion_upstream"
+   ],
+   [
+    245.0,
+    "pump_infusion_complete"
+   ],
+   [
+    246.2,
+    "pump_air_in_line"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 24.54092241519504,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 4.522154761878336e-15,
+  "dv_end_vs_undisturbed_mL": -2.0265745629688325,
+  "dm_end_vs_undisturbed_pct": -1.7622387504035997,
+  "dv_30min_vs_undisturbed_mL": -2.0265708666639384
+ },
+ {
+  "arm": "pump",
+  "disturbance": "bad_day",
+  "variant": "nominal",
+  "v_at_end_mL": 70.63743034763789,
+  "m_frac_at_end": 0.614238524762356,
+  "v_30min_after_mL": 12.19081390003737,
+  "m_frac_final": 0.845460461951081,
+  "t_bag_empty_h": 3.837194444453534,
+  "alarms": [
+   [
+    141.4,
+    "pump_occlusion_downstream"
+   ],
+   [
+    245.0,
+    "pump_infusion_complete"
+   ]
+  ],
+  "restarts": 1,
+  "q_max_after_mLh": 48.143710753626934,
+  "q_min_after_mLh": 0.0,
+  "reflux_max_uL": 27.60155337917561,
+  "dv_end_vs_undisturbed_mL": -2.518014055309308,
+  "dm_end_vs_undisturbed_pct": -2.189577439383339,
+  "dv_30min_vs_undisturbed_mL": -0.0018780621998750746
+ }
+]

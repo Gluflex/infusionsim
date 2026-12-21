@@ -1,0 +1,11 @@
+name: pump_case
+# The same bag, dose and cannula, driven by a volumetric pump instead of gravity and a roller clamp.
+# A drop counter and a load cell watch (they command nothing).
+params: [params_base, overlay_pump]
+set: {end_action: clamp}
+monitors:
+  - {type: monitor, name: drop_count}
+  - {type: load_cell_monitor, name: weight}
+events:
+  - {name: arm_raised, t_min: 40}
+  - {name: tube_kinked, t_min: 90}

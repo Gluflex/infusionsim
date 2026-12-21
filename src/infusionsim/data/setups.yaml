@@ -1,0 +1,75 @@
+# What can stand on the line, for "infusionsim view" (the setup list of the 3D view) and "infusionsim setups".
+# Each entry is a scenario without events: parameter files, the device that acts and the monitors that watch.
+# The numbers behind each entry are in the parameter files named here and in dripito_versions.yaml.
+# Research tool. Nothing here is fit for clinical dosing decisions.
+
+setups:
+  roller_clamp:
+    label: "Roller clamp only"
+    about: "Gravity, clamp set by a person and reset at every check (every 60 min in the base file). Nothing measures."
+    params: [params_base]
+    monitors:
+      - {type: monitor, name: ideal_drop_count}
+
+  dripito_v1:
+    label: "Dripito v1 (Rev-A, counts drops)"
+    about: "Gravity and roller clamp. One infrared beam counts drops; volume from the nominal drop size. Misses 1 drop in 1584 (thesis, Appendix B)."
+    params: [params_base]
+    monitors:
+      - {type: dripito_v1, name: dripito_v1}
+      - {type: monitor, name: ideal_drop_count}
+
+  dripito_v2:
+    label: "Dripito v2 (Rev-B, sizes each drop)"
+    about: "Gravity and roller clamp. Two beams; estimates the volume of each drop (0.80 to 1.08 of the true volume, by run), 5.5 stretches per hour without a counted drop (Rev-B bench data)."
+    params: [params_base]
+    monitors:
+      - {type: dripito_v2, name: dripito_v2}
+      - {type: monitor, name: ideal_drop_count}
+
+  dripito_v3:
+    label: "Dripito v3 (holds the drop rate)"
+    about: "Gravity and a motor-driven pinch valve. A controller holds the drop rate. Controller model of the simulator, not the firmware; no hardware measured yet."
+    params: [params_base]
+    device: {type: drop_rate_controller}
+
+  volumetric_pump:
+    label: "Hospital volumetric pump"
+    about: "Peristaltic pump with pressure and air monitoring on a pump set. Values from three operator manuals and one bench study."
+    params: [params_base, overlay_pump]
+    monitors:
+      - {type: monitor, name: ideal_drop_count}
+
+  lowcost_pump:
+    label: "Low-cost pump (all values estimates)"
+    about: "Roller pump on an ordinary gravity set, no pressure sensors. No such pump was measured: every value is an estimate, edit overlay_pump_lowcost.yaml to describe a real design."
+    params: [params_base, overlay_pump, overlay_pump_lowcost]
+    monitors:
+      - {type: monitor, name: ideal_drop_count}
+
+# Disturbances that can be laid over any setup. Names and magnitudes come from disturbances.yaml.
+disturbances:
+  none:
+    label: "None"
+    events: []
+  typical:
+    label: "Six single disturbances"
+    events:
+      - {name: crying, t_min: 20}
+      - {name: arm_raised, t_min: 40}
+      - {name: elbow_flexed, t_min: 70}
+      - {name: bag_lowered, t_min: 100}
+      - {name: chamber_tilted, t_min: 130}
+      - {name: patient_sits_up, t_min: 160}
+  bad_day:
+    label: "Bad day (nine disturbances)"
+    events:
+      - {name: room_warms, t_min: 20}
+      - {name: crying, t_min: 30}
+      - {name: arm_raised, t_min: 50}
+      - {name: elbow_flexed, t_min: 70}
+      - {name: bp_cuff_same_arm, t_min: 90}
+      - {name: coughing_fit, t_min: 100}
+      - {name: patient_sits_up, t_min: 110}
+      - {name: tube_kinked, t_min: 140}
+      - {name: stand_bumped, t_min: 160}

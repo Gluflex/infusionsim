@@ -1,0 +1,438 @@
+# Base parameter set: the Dripito case without a device.
+#
+# 100 mL bag with a drug added, 20 drops/mL gravity set with a roller clamp, 24G cannula, child, 25 mL/h.
+# Research tool. Nothing here is fit for clinical dosing decisions.
+#
+# Every entry: value, unit, label, source, note, dist.
+# Labels: measured, standard, derived, estimate (not verified, wide range), choice (defined by the scenario).
+# File paths in "source" are relative to the repository root.
+# "N:" stands for research/notes/ and "D:" for research/data/.
+
+# ---------------------------------------------------------------- prescription and preparation (scenario)
+dose:
+  value: 200.0
+  unit: mg
+  label: choice
+  source: "Example: quinine loading dose 20 mg/kg for a 10 kg child (WHO Pocket Book 2013 p. 158, N:E1_patient_disturbances.md row 34). Only the fraction of the dose matters for the results."
+rate_mLh:
+  value: 25.0
+  unit: mL/h
+  label: choice
+  source: "Example: 10 mL/kg over 4 h for a 10 kg child, 100 mL over 4 h (WHO Pocket Book 2013 p. 158, N:E1_patient_disturbances.md row 34)."
+bag_nominal_mL:
+  value: 100.0
+  unit: mL
+  label: choice
+  source: "Scenario: 100 mL bag."
+additive_mL:
+  value: 5.0
+  unit: mL
+  label: choice
+  source: "Scenario: volume of drug solution injected into the bag."
+fluid:
+  value: saline_0_9
+  unit: ""
+  label: choice
+  source: "Scenario: carrier fluid, properties in src/infusionsim/fluids.py."
+drop_factor_nominal:
+  value: 20.0
+  unit: drops/mL
+  label: choice
+  source: "Scenario: 20 drops/mL set; the nurse and the device convert mL/h to drops/min with this number."
+
+bag_overfill_mL:
+  value: 10.0
+  unit: mL
+  label: standard
+  source: "Viaflex 100 mL: overfill 10 mL, fill range 105 to 115 mL (CCMB bag volume table, N:E2_hardware_parameters.md, raw text research/downloads/E2_hardware_parameters/ccmb_iv_bag_volume_table.txt checked by the lead)."
+  dist: {type: uniform, low: 5.0, high: 15.0}
+bag_fluid_height_m:
+  value: 0.12
+  unit: m
+  label: estimate
+  note: "Height of the liquid in a full hanging 100 mL bag above its outlet."
+  dist: {type: uniform, low: 0.08, high: 0.16}
+bag_has_air:
+  value: 1
+  unit: "0 or 1"
+  label: estimate
+  note: "1: the bag holds enough air (or is vented) for air to follow the liquid into the chamber when it runs empty. 0: collapsing bag without air, the line stays full."
+  dist: {type: discrete, values: [1, 0], weights: [0.8, 0.2]}
+bag_mix_fraction:
+  value: 1.0
+  unit: fraction
+  label: estimate
+  note: "Fraction of the dose mixed evenly in the bag. Less than 1 is the unmixed-additive scenario (Hoehne 2015 measured 1410 mmol/L against 20 mmol/L target for unmixed KCl, N:B_problem_size.md). How often bags are left unmixed is not known, so it is a scenario and is not sampled."
+bag_layer_mL:
+  value: 10.0
+  unit: mL
+  label: estimate
+  note: "Volume of the bottom layer that holds the unmixed part of the dose."
+
+# ---------------------------------------------------------------- handling practice
+prime_with_drug:
+  value: 1
+  unit: "0 or 1"
+  label: estimate
+  note: "1: the line is primed from the bag after the drug was added. 0: primed with plain carrier, the drug is added afterwards."
+  dist: {type: discrete, values: [1, 0], weights: [0.7, 0.3]}
+prime_waste_mL:
+  value: 1.0
+  unit: mL
+  label: estimate
+  note: "Solution run out of the end of the line during priming."
+  dist: {type: uniform, low: 0.0, high: 5.0}
+set_error:
+  value: 0.0
+  unit: fraction
+  label: estimate
+  note: "Relative error of the drop rate the nurse sets at the start. Context: 55 paramedics on a bench, human inaccuracy -38.8 to +44.1 percent, variation between participants 24.2 to 43.7 percent (Spigner 2026, abstract only, research/downloads/E1_patient_disturbances/pm_42976233.txt). The standard deviation here is a guess below those figures, because the definition of the published numbers is not clear from the abstract."
+  dist: {type: normal, mean: 0.0, sd: 0.20, low: -0.45, high: 0.45}
+check_interval_min:
+  value: 60.0
+  unit: min
+  label: estimate
+  note: "Interval at which the nurse counts the drops and resets the clamp (0 = never). WHO Pocket Book p. 163 says 'Check the IV infusion rate regularly' without an interval (N:E1_sub_prescriptions.md). The three values and their weights are guesses."
+  dist: {type: discrete, values: [60.0, 120.0, 0.0], weights: [0.4, 0.3, 0.3]}
+check_error_sd:
+  value: 0.10
+  unit: fraction
+  label: estimate
+  note: "Standard deviation of the relative drop-rate error left after each check. Same context as set_error."
+  dist: {type: uniform, low: 0.05, high: 0.25}
+end_action:
+  value: clamp
+  unit: ""
+  label: estimate
+  note: "What happens when the bag is empty. clamp: the nurse closes the clamp when she notices. leave: nobody intervenes, the line runs until the liquid column is held. flush: a bag of plain carrier is hung on the same set. Cooper 2018: non-flushing 'exceeded 90%' for gravity infusions, 74 percent over all sets (abstract only, N:B_problem_size.md); the split between clamp and leave is a guess."
+  dist: {type: discrete, values: [clamp, leave, flush], weights: [0.60, 0.30, 0.10]}
+end_delay_min:
+  value: 5.0
+  unit: min
+  label: estimate
+  note: "Time from the bag running empty to the nurse acting."
+  dist: {type: uniform, low: 0.0, high: 30.0}
+flush_mL:
+  value: 25.0
+  unit: mL
+  label: estimate
+  note: "Volume of the flush bag. Ford 2003: flushing 2 to 3 dead volumes delivers more than 95 percent (N:B_problem_size.md)."
+  dist: {type: uniform, low: 10.0, high: 50.0}
+
+# ---------------------------------------------------------------- surroundings and patient
+temp_c:
+  value: 27.0
+  unit: degC
+  label: estimate
+  note: "Range from ward temperatures without air conditioning: 24.9 to 34.4 degC in the rainy season in one ICU, about 20 to 21 degC in the dry season (DR Congo, N:E1_sub_temperature.md). The central value 27 is not from a source."
+  dist: {type: uniform, low: 20.0, high: 34.0}
+z_bag_m:
+  value: 1.71
+  unit: m
+  label: estimate
+  note: "Bag outlet above the floor. With the site at 0.80 m this puts the bag 0.91 m above the site: 'approximately 3 feet above IV insertion site' (nursing text BCcampus 8.6, written for adults, N:E1_patient_disturbances.md row 14). The range is a guess."
+  dist: {type: uniform, low: 1.5, high: 2.0}
+z_site_m:
+  value: 0.80
+  unit: m
+  label: estimate
+  note: "Cannula above the floor (bed height). Only height differences matter."
+z_heart_m:
+  value: 0.85
+  unit: m
+  label: estimate
+  note: "Heart level above the floor. No measured distribution of the hand height of a child was found (N:E1_patient_disturbances.md row 13)."
+  dist: {type: uniform, low: 0.70, high: 1.00}
+pvp_mmHg:
+  value: 13.7
+  unit: mmHg
+  label: measured
+  source: "Peripheral venous pressure in 30 children, hand catheter, supine: mean 13.7, SD 6.3, range 0.0 to 33.0 mmHg (Leipoldt 2006, abstract only, N:E1_patient_disturbances.md row 1)."
+  dist: {type: normal, mean: 13.7, sd: 6.3, low: 0.0, high: 33.0}
+p_collapse_mmHg:
+  value: 0.0
+  unit: mmHg
+  label: estimate
+  note: "Venous pressure cannot fall below this (vein collapses)."
+
+# ---------------------------------------------------------------- spike, drip chamber, drops
+spike_len_m:
+  value: 0.05
+  unit: m
+  label: estimate
+  note: "Bag outlet to drip tip."
+  dist: {type: uniform, low: 0.03, high: 0.07}
+spike_vol_mL:
+  value: 0.4
+  unit: mL
+  label: estimate
+  note: "Liquid volume of the spike and drip tube. Not found in an opened source."
+  dist: {type: uniform, low: 0.2, high: 0.8}
+chamber_len_m:
+  value: 0.0645
+  unit: m
+  label: estimate
+  note: "Drip tip to chamber outlet. A modelling paper states a drip chamber of 64.5 mm length and 12.6 mm inner diameter (Kim, Lee, Han 2024, N:C2_validation_gravity.md line 58); not a measurement by the lead and one set only."
+  dist: {type: uniform, low: 0.045, high: 0.070}
+chamber_vol_mL:
+  value: 8.0
+  unit: mL
+  label: estimate
+  note: "Internal volume of the drip chamber. 64.5 mm x 12.6 mm inner diameter gives 8.0 mL (dimensions stated by Kim, Lee, Han 2024, a modelling paper, N:C2_validation_gravity.md line 58). The Dripito v3 bench uses 10 mL (dripito-v3/bench/params/hydraulics.toml, a bench estimate)."
+  dist: {type: uniform, low: 7.0, high: 12.0}
+pool_vol_mL:
+  value: 3.3
+  unit: mL
+  label: estimate
+  note: "Liquid in the chamber after priming: one third to one half of the 8.0 mL chamber. Lowered from 4.0 mL after validation case 7 (docs/validation.md): with 4.0 mL the primed line held 4 to 6 mL more than the measured set volumes. With 3.3 mL the model line still holds about 19.4 mL against the 16 mL priming volume stated for the same set (Donders 2021 Appendix B); that difference is not resolved."
+  dist: {type: uniform, low: 2.5, high: 4.0}
+r_drip_ref:
+  value: 2.7e9
+  unit: Pa s/m3
+  label: derived
+  source: "Free flow of the Volumed set 18,771 to 19,345 mL/h at 1.87 m head gives 3.47e9 Pa s/m3 in total, minus 7.4e8 for the tube (Donders 2021 Appendix C, D:dropadjust_thesis/README.md). Lumped resistance of spike, drip tube, filter and connectors at 1 mPa s. At free flow the losses are not linear; at drip rates this resistance drops less than 20 Pa."
+  dist: {type: lognormal, median: 2.7e9, gsd: 1.5}
+p_cap_Pa:
+  value: 40.0
+  unit: Pa
+  label: estimate
+  note: "Mean capillary pressure of the pendant drop at the drip tip, about 40 Pa (N:P_physics_check.md; 2 sigma / r for r about 1.6 mm is 90 Pa, falling to about 15 Pa before detachment)."
+p_cap_ripple_Pa:
+  value: 70.0
+  unit: Pa
+  label: estimate
+  note: "Fall of the capillary pressure over one drop cycle."
+  dist: {type: uniform, low: 30.0, high: 100.0}
+drop_vol_uL:
+  value: 51.5
+  unit: uL
+  label: derived
+  source: "Mean and SD of five 20 drops/mL sets with water near 50 mL/h: 48.11 (Horiuchi 2020 Table 2, N:B_problem_size.md), 54.0, 53.2, 50.6 (Leetang 2013, figure reading, D:leetang_2013_imeko_drop_volume/), 51.8 (Rev-B run 05 at 48 mL/h, D:revb_bench/run_summary.csv; the Rev-B runs at 64 and 120 mL/h give 53.0 and 55.8 over the whole run). ISO 8536-4 allows plus or minus 10 percent at its test condition."
+  dist: {type: normal, mean: 51.5, sd: 2.3, low: 45.0, high: 58.0}
+drop_rate_slope:
+  value: 0.003
+  unit: per 100 mL/h
+  label: derived
+  source: "Relative change of drop volume per 100 mL/h: +0.029 (Horiuchi 2020, 25 to 500 mL/h), -0.018, -0.009, +0.010 (Leetang 2013, three sets, 50 to 250 mL/h). Mean 0.003, SD 0.02."
+  dist: {type: normal, mean: 0.003, sd: 0.02}
+drop_cv:
+  value: 0.025
+  unit: fraction
+  label: derived
+  source: "Drop interval CV at a fixed clamp 2.3 to 3.6 percent (Rev-B runs, N:L_local_data.md). Upper bound for the drop-to-drop volume scatter, because the interval scatter also holds flow fluctuations."
+  dist: {type: uniform, low: 0.01, high: 0.035}
+drop_temp_coeff:
+  value: -0.002
+  unit: per K
+  label: estimate
+  note: "Relative change of drop volume per kelvin, from the fall of the surface tension of water with temperature (Tate's law). Textbook value from memory, not checked against an opened source."
+  dist: {type: uniform, low: -0.003, high: -0.001}
+sigma_rel:
+  value: 1.0
+  unit: fraction
+  label: estimate
+  note: "Surface tension of the bag solution relative to water. Drug formulations can lower it and with it the drop volume. No data found for any drug solution (N:E2_hardware_parameters.md)."
+  dist: {type: uniform, low: 0.93, high: 1.0}
+sigma_N_m:
+  value: 0.072
+  unit: N/m
+  label: estimate
+  note: "Surface tension for the air entry pressure of the regulator slit at the end of the bag. Textbook value for water from memory."
+
+# ---------------------------------------------------------------- tubing
+tube_id_mm:
+  value: 2.85
+  unit: mm
+  label: estimate
+  note: "Two statements for the same Volumed set disagree: 'Ø 3x4.1 Tubing DEHP Free PVC - 2200 mm' and 'Priming Volume 16 ml' (Donders 2021 Appendix B, D:dropadjust_thesis/README.md). A 3.0 mm tube alone holds 15.6 mL; with the chamber pool, spike and hub of this file the stated priming volume needs about 2.65 mm. A modelling paper states 2.6 to 2.8 mm for another set (Kim, Lee, Han 2024, N:C2_validation_gravity.md line 58). Measured residual volumes of two other sets match 2.8 to 2.9 mm if they are tube only (docs/validation.md case 7). No measured inner diameter was found. The value is the middle of the range."
+  dist: {type: uniform, low: 2.6, high: 3.1}
+tube_len_m:
+  value: 2.2
+  unit: m
+  label: standard
+  source: "Volumed set 2200 mm tubing, priming volume 16 mL (Donders 2021 Appendix B). Other sets: 180 cm with 11.3 mL and 235 cm with 15.8 mL measured (Bolla 2020, N:B_problem_size.md), BD 42000 264 cm with 17 mL (N:E2_hardware_parameters.md, via fetch summary)."
+  dist: {type: uniform, low: 1.7, high: 2.6}
+reg_pos_m:
+  value: 0.3
+  unit: m
+  label: estimate
+  note: "Distance from the chamber outlet to the roller clamp along the tube."
+  dist: {type: uniform, low: 0.1, high: 0.8}
+tube_compliance_uL_kPa_m:
+  value: 4.6
+  unit: uL/(kPa m)
+  label: estimate
+  note: "Elastic volume of the tube wall per pressure and length. Derived range 2.3 to 9.3 for an unsourced modulus of 5 to 20 MPa (N:P_physics_check.md). No measurement found."
+  dist: {type: lognormal, median: 4.6, gsd: 1.6}
+r_set_extra_ref:
+  value: 0.0
+  unit: Pa s/m3
+  label: estimate
+  note: "Extra linear resistance downstream of the regulator at 1 mPa s (extension set, connectors, filter). An extension set can have several times the resistance of the cannula (N:P_physics_check.md)."
+  dist: {type: uniform, low: 0.0, high: 5.0e10}
+drug_diffusivity_m2s:
+  value: 6.8e-10
+  unit: m2/s
+  label: estimate
+  note: "Molecular diffusion of the drug in water. Reference: glucose 6.05e-10 at 20 degC, 6.76e-10 at 25 degC, 9.97e-10 at 40 degC (Mogi 2007, ThermoML record, N:E2_hardware_parameters.md). No value was found for an antibiotic or for quinine."
+  dist: {type: lognormal, median: 6.8e-10, gsd: 1.5}
+f_mix:
+  value: 1.0
+  unit: factor
+  label: estimate
+  note: "Factor on the diffusivity for cross-stream mixing. Kept at 1; the uncertainty of the transport is expressed by transport_mode."
+transport_mode:
+  value: laminar
+  unit: ""
+  label: estimate
+  note: "laminar: straight tube with parabolic profile and radial diffusion. plug: complete cross-stream mixing (buoyancy between fluids of different density can mix the cross-section far faster than diffusion, N:P_physics_check.md). The two bracket the transport; a dense layer left behind in horizontal runs is not modelled."
+  dist: {type: discrete, values: [laminar, plug], weights: [0.5, 0.5]}
+
+# ---------------------------------------------------------------- regulator: roller clamp
+reg_width_mm:
+  value: 4.7
+  unit: mm
+  label: derived
+  source: "Width of the flattened 3.0 mm lumen, pi d / 2 (dripito-v3/research/hydraulics_findings.md)."
+reg_len_mm:
+  value: 3.0
+  unit: mm
+  label: estimate
+  note: "Length of the squeezed section under the roller. With the flow set to a target it only changes the gap that belongs to it."
+  dist: {type: uniform, low: 1.0, high: 6.0}
+creep_scale:
+  value: 1.0
+  unit: factor
+  label: estimate
+  note: "One factor on all four creep amplitudes, because they were calibrated as one amplitude. The four calibration runs give 0.84 to 1.18 of the fitted amplitude (0.043 to 0.060 against 0.051). The range is widened because the amplitude comes from one set type in one laboratory at 100 mL/h and no data were found for another roller clamp or for 25 mL/h."
+  dist: {type: uniform, low: 0.75, high: 1.25}
+creep_a_1min:
+  value: 0.051
+  unit: fraction of gap
+  label: derived
+  source: "Calibrated: one amplitude for all four decades of time, fitted to the four roller clamp runs at 100 mL/h, minutes 5 to 55 (Donders 2021 Figure 84, D:dropadjust_thesis/creep_timecourses.csv, script validation/creep_calibration.py). Single runs give 0.043 to 0.060. Its uncertainty is carried by creep_scale."
+creep_a_10min:
+  value: 0.051
+  unit: fraction of gap
+  label: derived
+  source: "Same calibration as creep_a_1min."
+creep_a_100min:
+  value: 0.051
+  unit: fraction of gap
+  label: derived
+  source: "Same calibration as creep_a_1min."
+creep_a_1000min:
+  value: 0.051
+  unit: fraction of gap
+  label: derived
+  source: "Same calibration as creep_a_1min (extrapolated: the calibration runs last 60 min)."
+  dist: {type: uniform, low: 0.02, high: 0.08}
+reset_creep_on_check:
+  value: 0.5
+  unit: fraction
+  label: estimate
+  note: "Fraction of the creep so far that is forgotten when the roller is moved. 1: the creep starts afresh (new tube section under the roller). 0: the history is kept. In the one 6 h run with a second setting (Donders 2021 Figure 43) the data lie between the two (docs/validation.md case 2), so the whole range is sampled."
+  dist: {type: uniform, low: 0.0, high: 1.0}
+pinch_c:
+  value: 0.3
+  unit: mm gap per mm travel
+  label: estimate
+  note: "Gap opened per pincher travel. 0.19 in the Dripito v3 notes; about 0.4 from the flow against stage position curve of Donders 2021 Figure 30 (lead's arithmetic)."
+  dist: {type: uniform, low: 0.19, high: 0.45}
+
+# ---------------------------------------------------------------- cannula
+can_id_mm:
+  value: 0.521
+  unit: mm
+  label: standard
+  source: "BD Insyte Autoguard 24G, catheter inner diameter 0.521 mm (BD product page read through a summarising fetch tool, never seen as raw text, N:E2_hardware_parameters.md). Another 24G cannula is listed with 0.47 mm (Terumo, search snippet only)."
+  dist: {type: uniform, low: 0.47, high: 0.53}
+can_len_mm:
+  value: 19.0
+  unit: mm
+  label: standard
+  source: "BD Insyte Autoguard 24G x 0.75 in, 19 mm (same source as can_id_mm)."
+can_k_quad:
+  value: 5.8e16
+  unit: Pa s2/m6
+  label: derived
+  source: "Quadratic loss fitted so that the cannula passes the maker's gravity flow of 20 mL/min (BD page via fetch summary) at a test head of 1000 mm of water at 22 degC, after subtracting the Poiseuille loss of the bore (1.0e10 Pa s/m3). The head is that of ISO 10555-5:1996 Annex B (raw text checked by the lead); BD does not state its test method, so applying it is an assumption. At 25 mL/h the quadratic term is 2.8 Pa and the Poiseuille term 69 Pa."
+  dist: {type: lognormal, median: 5.8e16, gsd: 1.3}
+hub_vol_mL:
+  value: 0.15
+  unit: mL
+  label: estimate
+  note: "Dead volume of the cannula hub and any short extension. No priming volume was found for any cannula (N:E2_hardware_parameters.md)."
+  dist: {type: uniform, low: 0.05, high: 0.6}
+
+# ---------------------------------------------------------------- sensor and valve of a plugged-in device
+sensor_miss_prob:
+  value: 0.0
+  unit: probability per drop
+  label: estimate
+  note: "Probability that the drop sensor misses a drop. Rev-B run 02 shows two intervals of twice the median in 339 drops (N:L_local_data.md)."
+  dist: {type: uniform, low: 0.0, high: 0.01}
+sensor_tilt_limit_deg:
+  value: 20.0
+  unit: degrees
+  label: measured
+  source: "Tilt at which the drop sensor stops counting. Infrared drop counters stopped counting at 10 degrees (one model) or 20 degrees (another) (Sakai 2024, N:E1_patient_disturbances.md row 23). Two devices, so two values with equal weight."
+  dist: {type: discrete, values: [10.0, 20.0], weights: [0.5, 0.5]}
+valve_x_occ_mm:
+  value: 1.1
+  unit: mm
+  label: estimate
+  note: "Pincher position at which the lumen is just closed (dripito-v3/bench/params/valve.toml, a bench estimate). Only differences of position matter."
+valve_speed_mm_s:
+  value: 0.9
+  unit: mm/s
+  label: derived
+  source: "108 rpm at the screw with 0.5 mm lead (dripito-v3/bench/params/valve.toml, no-load)."
+valve_res_um:
+  value: 0.42
+  unit: um
+  label: derived
+  source: "Encoder 12 counts x 298:1 gear on a 0.5 mm lead is 0.14 um per count, servo deadband 3 counts (dripito-v3/bench/params/valve.toml)."
+
+# ---------------------------------------------------------------- device alarm handling, drug properties, numerics
+alarm_response_min:
+  value: 5.0
+  unit: min
+  label: estimate
+  note: "Time until a person answers the alarm of a device that has closed its valve."
+  dist: {type: uniform, low: 1.0, high: 15.0}
+visc_rel:
+  value: 1.0
+  unit: factor
+  label: estimate
+  note: "Viscosity of the bag solution relative to the carrier fluid. 1 for a dilute drug solution."
+wall_k_m_s:
+  value: 0.0
+  unit: m/s
+  label: choice
+  source: "Scenario: a drug that does not sorb to the tubing. Set above 0 (with wall_capacity_ratio) for drugs that do; diazepam and insulin lose a large part to PVC (Tokhadze 2019, N:E2_hardware_parameters.md)."
+dt_s:
+  value: 0.1
+  unit: s
+  label: choice
+  source: "Numerics: time step of the hydraulics."
+dt_transport_s:
+  value: 5.0
+  unit: s
+  label: choice
+  source: "Numerics: interval at which the drug is moved."
+n_r:
+  value: 12
+  unit: ""
+  label: choice
+  source: "Numerics: annuli across the tube (tests/test_transport.py shows the error against the analytic limits)."
+dx_m:
+  value: 0.01
+  unit: m
+  label: choice
+  source: "Numerics: axial cell length of the tube."
+t_max_factor:
+  value: 4.0
+  unit: factor
+  label: choice
+  source: "Numerics: the simulation stops at this multiple of the intended duration if the line is still running."

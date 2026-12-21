@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>infusionsim: view of a run</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1c2530; --muted: #5b6876; --line: #d5dbe2; --panel: rgba(255,255,255,0.93); --drug: #c2185b; --carrier: #9fd0f2; --accent: #0b6bcb; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #eef1f4; }
+  #scene { position: absolute; inset: 0; }
+  canvas { display: block; }
+  .panel { position: absolute; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  #info { left: 12px; top: 12px; width: 352px; max-height: calc(100% - 215px); overflow: auto; }
+  #info h1 { font-size: 15px; margin: 0 0 2px; }
+  #info .sub { color: var(--muted); margin-bottom: 8px; }
+  table.kv { border-collapse: collapse; width: 100%; }
+  table.kv td { padding: 1px 0; vertical-align: top; }
+  table.kv td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 10px 0 4px; }
+  .bar { height: 14px; display: flex; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); }
+  .bar div { height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; color: var(--muted); font-size: 11.5px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+  #setup { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
+  #setup select, #setup input { font: inherit; padding: 3px 5px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
+  #su_setup { width: 100%; font-weight: 600; }
+  #su_about { margin: 4px 0 6px; }
+  .su_row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .su_row > span:first-child { flex: 0 0 96px; }
+  .su_row select { flex: 1; min-width: 0; }
+  .su_row input { width: 80px; }
+  #su_run { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  #su_run:disabled { opacity: .55; cursor: default; }
+  #events { color: #8a4b00; min-height: 18px; }
+  #alarm { color: #b00020; font-weight: 600; min-height: 18px; }
+  #views { right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; width: 250px; max-height: calc(100% - 215px); overflow: auto; }
+  #views .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { font: inherit; padding: 4px 9px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #scope { width: 100%; height: 92px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  .note { color: var(--muted); font-size: 11.5px; }
+  #bottom { left: 12px; right: 12px; bottom: 12px; padding: 8px 12px 10px; }
+  #controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #controls .time { font-variant-numeric: tabular-nums; min-width: 152px; font-weight: 600; }
+  #chart { width: 100%; height: 96px; margin-top: 6px; cursor: pointer; }
+  #strip { width: 100%; height: 34px; margin-top: 4px; }
+  .lbl { position: absolute; pointer-events: none; background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; font-size: 11.5px; white-space: nowrap; transform: translate(10px, -50%); }
+  #err { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 40px; text-align: center; font-size: 15px; background: #eef1f4; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="scene"></div>
+<div id="labels"></div>
+
+<div class="panel" id="info">
+  <h1 id="title">Run</h1>
+  <div class="sub" id="subtitle"></div>
+  <div id="setup" style="display:none">
+    <h2 style="margin-top:0">What stands on the line</h2>
+    <select id="su_setup"></select>
+    <div class="note" id="su_about"></div>
+    <div class="su_row"><span>Disturbances</span><select id="su_dist"></select></div>
+    <div class="su_row"><span>Rate, mL/h</span><input id="su_rate" type="number" min="1" max="500" step="1"></div>
+    <div class="su_row"><button id="su_run">Run simulation</button><span class="note" id="su_status"></span></div>
+  </div>
+  <table class="kv">
+    <tr><td>Flow at the cannula</td><td id="k_q"></td></tr>
+    <tr><td>Drop rate at the chamber</td><td id="k_dpm"></td></tr>
+    <tr><td>Drops fallen / detected</td><td id="k_drops"></td></tr>
+    <tr><td>Volume in the vein / intended</td><td id="k_v"></td></tr>
+    <tr><td>Dose in the vein / intended</td><td id="k_m"></td></tr>
+    <tr><td id="k_reg_label">Regulator</td><td id="k_reg"></td></tr>
+    <tr><td>Venous pressure at the site</td><td id="k_pv"></td></tr>
+    <tr><td>Bag above the site</td><td id="k_h"></td></tr>
+    <tr><td>Temperature</td><td id="k_temp"></td></tr>
+  </table>
+  <div id="row_est" style="display:none"><h2>Volume infused according to each device</h2><table class="kv" id="k_est"></table></div>
+  <h2>Where the drug is (share of the dose)</h2>
+  <div class="bar" id="balbar"></div>
+  <div class="legend" id="ballegend"></div>
+  <h2>Disturbances and alarms</h2>
+  <div id="events"></div>
+  <div id="alarm"></div>
+  <div class="note" style="margin-top:8px">Model output of infusionsim, played back. Research tool, not for clinical dosing decisions.</div>
+</div>
+
+<div class="panel" id="views">
+  <div class="row">
+    <button data-view="whole" class="on">Whole line</button>
+    <button data-view="chamber">Drip chamber</button>
+    <button data-view="drop" title="Close to the drip tip, for the slow motion of a drop">Drop</button>
+    <button data-view="reg">Regulator</button>
+    <button data-view="arm">Cannula</button>
+  </div>
+  <div class="row">
+    <button id="tint" class="on" title="Tint the liquid by the drug concentration of the model. Off: clear liquid.">Drug colour</button>
+    <button id="lblbtn" class="on">Labels</button>
+  </div>
+  <h2 style="margin:4px 0 0">Light planes of the drop sensor</h2>
+  <canvas id="scope" width="480" height="184"></canvas>
+  <div class="note">Share of each light plane that is not shadowed by liquid, last 150 ms: the drop, then the small dip of the satellite drop. A plane above the detachment point would also see the hanging drop, the neck and the thread. Geometric shadow of the displayed shapes only; the full height of a trace is the shadow of 1.3 drop radii. Refraction, the chamber wall and the photodiode are in the Dripito v3 bench optics model, not here.</div>
+  <div class="note">Display only: the neck, the thread, the satellite drop, the drop shape while falling (free fall, mode-2 oscillation) and the splash on the pool. The sequence at detachment and the oscillation follow Zhang et al. 2019; the size of the satellite drop and every dimension of the splash are estimates. Drop times and volumes come from the line model, and the mean pool level is the model's level.</div>
+  <div class="note">All parts are drawn at true size. Shapes, materials, the path of the tube and the pose of the patient are display only. The model supplies heights, volumes, drop times, concentrations and device states. The tint of the liquid shows the drug concentration; real solutions are mostly clear.</div>
+</div>
+
+<div class="panel" id="bottom">
+  <div id="controls">
+    <button id="play">Pause</button>
+    <span class="time" id="clock"></span>
+    <span>Speed</span>
+    <span id="speeds"></span>
+    <button id="slowdrop">Next drop in slow motion</button>
+    <span class="note" id="hint"></span>
+  </div>
+  <canvas id="chart"></canvas>
+  <canvas id="strip"></canvas>
+</div>
+<div id="err"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { MAT, setupLook, buildRoom, buildPole, buildScale, buildBag, buildChamber, buildRegulator, buildPump, buildPatient, catenaryPoints } from './models.js';
+
+const $ = (id) => document.getElementById(id);
+const G = 9.80665;
+const css = getComputedStyle(document.documentElement);
+const COL_DRUG = new THREE.Color(css.getPropertyValue('--drug').trim());
+const COL_CARRIER = new THREE.Color(css.getPropertyValue('--carrier').trim());
+const BAL = [
+  ['delivered', 'in the vein', '#2e7d32'], ['infiltrated_into_tissue', 'in the tissue', '#e65100'],
+  ['bag', 'bag', '#c2185b'], ['spike_and_drip_tube', 'spike', '#8e24aa'], ['chamber_pool', 'chamber', '#5e35b1'],
+  ['tubing', 'tubing', '#1565c0'], ['hub_and_cannula', 'hub, cannula', '#00838f'],
+  ['sorbed_to_wall', 'in the tube wall', '#6d4c41'], ['priming_waste', 'priming waste', '#9e9e9e'],
+];
+
+// Which run to show: trace.json, or a run made with the setup list (index.html?trace=traces/<name>.json).
+const QUERY = new URLSearchParams(location.search);
+const TRACE_URL = /^traces\/[\w.-]+\.json$/.test(QUERY.get('trace') || '') ? QUERY.get('trace') : 'trace.json';
+let T;
+try {
+  const r = await fetch(TRACE_URL);
+  if (!r.ok) throw new Error(TRACE_URL + ': HTTP ' + r.status);
+  T = await r.json();
+} catch (e) {
+  const el = $('err');
+  el.style.display = 'flex';
+  el.textContent = 'Could not load ' + TRACE_URL + ' (' + e.message + '). Open this page through "infusionsim view", which serves the folder over http.';
+  throw e;
+}
+
+// Setup list: shown only when "infusionsim view" serves the page, because a new run needs the simulator.
+// The page asks for a run and loads its trace; it computes nothing itself.
+(async () => {
+  let cat;
+  try {
+    const r = await fetch('api/setups');
+    if (!r.ok) return;
+    cat = await r.json();
+  } catch (e) { return; }
+  const now = T.setup || {};
+  const fill = (sel, items, cur) => {
+    items.forEach((it) => { const o = document.createElement('option'); o.value = it.key; o.textContent = it.label; sel.appendChild(o); });
+    if (!T.setup) { const o = document.createElement('option'); o.value = ''; o.textContent = '(scenario file: ' + T.name + ')'; sel.prepend(o); sel.value = ''; }
+    if (cur) sel.value = cur;
+  };
+  fill($('su_setup'), cat.setups, now.key);
+  cat.disturbances.forEach((it) => { const o = document.createElement('option'); o.value = it.key; o.textContent = it.label; $('su_dist').appendChild(o); });
+  $('su_dist').value = now.disturbances || cat.disturbances[0].key;
+  $('su_rate').value = T.rate_mLh;
+  const about = () => { const s = cat.setups.find((x) => x.key === $('su_setup').value); $('su_about').textContent = s ? s.about : ''; $('su_run').disabled = !s; };
+  $('su_setup').onchange = about;
+  about();
+  $('su_run').onclick = async () => {
+    const q = new URLSearchParams({ setup: $('su_setup').value, disturbances: $('su_dist').value, rate: $('su_rate').value, seed: String(now.seed || 0) });
+    $('su_run').disabled = true;
+    const t0 = performance.now();
+    const tick = setInterval(() => { $('su_status').textContent = 'simulating, ' + Math.round((performance.now() - t0) / 1000) + ' s'; }, 500);
+    try {
+      const r = await fetch('api/run?' + q.toString());
+      const j = await r.json();
+      if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+      location.href = 'index.html?trace=' + encodeURIComponent(j.trace);
+    } catch (e) {
+      clearInterval(tick);
+      $('su_status').textContent = 'failed: ' + e.message;
+      $('su_run').disabled = false;
+    }
+  };
+  $('setup').style.display = '';
+})();
+
+const F = T.frames, D = T.drops, GEO = T.geom, DD = T.drop_display;
+const tEnd = F[F.length - 1].t;
+const isPump = T.source === 'pump';
+const hasDevice = !T.device.startsWith('none') && !isPump;
+const vBag0 = F[0].v_bag;
+$('title').textContent = T.name;
+$('subtitle').textContent = `${T.bag_nominal_mL} mL bag, ${T.rate_mLh} mL/h, ${T.drop_factor} drops/mL.` + (T.setup ? '' : ` Device: ${T.device}.`);
+
+// ------------------------------------------------------------------ renderer and scene
+// Shapes and materials are in models.js. All parts are drawn at true size.
+const host = $('scene');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 0.005, 40);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.53;
+setupLook(renderer, scene);
+const X_SITE = 0.62;
+buildRoom(scene, X_SITE);
+
+let drugColour = true;
+const CLEAR = new THREE.Color('#eef6fb');
+const mixCol = (c) => COL_CARRIER.clone().lerp(COL_DRUG, Math.max(0, Math.min(1, c)));
+const WHITE = new THREE.Color('#ffffff');
+// tint of the liquid in the scene: the colours of the 2D strip, lightened so that the liquid stays see-through
+const liqCol = (c) => (drugColour ? mixCol(c).lerp(WHITE, 0.3) : CLEAR.clone());
+
+const pole = buildPole();
+const bag = buildBag(vBag0, T.bag_nominal_mL), bagGroup = bag.group;
+pole.group.position.set(bag.hangX - pole.HOOK_DX, 0, 0);
+const hasScale = F.some((f) => f.hook_g !== null && f.hook_g !== undefined);
+const scale = hasScale ? buildScale() : null;
+const ch = buildChamber(GEO, DD), chamberGroup = ch.group;
+chamberGroup.position.y = -GEO.spike_len_m;             // origin of chamberGroup: the drip tip
+bagGroup.add(chamberGroup);
+const RCH = GEO.chamber_radius_m, HCH = GEO.chamber_len_m;
+const { pool, ripple, pendant, falling, dropMat, planes } = ch;
+const reg = isPump ? buildPump() : buildRegulator(hasDevice ? 'valve' : 'roller'), regGroup = reg.group;
+const pat = buildPatient(GEO);
+scene.add(pole.group, bagGroup, regGroup, pat.group, pat.base);
+if (scale) scene.add(scale.group);
+if (isPump) document.getElementById('k_reg_label').textContent = 'Pump';
+
+// The model has one number for the patient side: the height of the cannula site. While a disturbance that moves
+// the arm is active, the view raises the arm by the change; any other change moves the bed.
+const siteEvents = T.events.filter((e) => e.kind === 'site_height');
+const armLift = (() => {
+  let base = F[0].z_site;
+  return F.map((f) => {
+    const act = siteEvents.some((e) => f.t >= e.t0 - 1 && f.t <= e.t1 + 1);
+    if (!act) base = f.z_site;
+    return act ? Math.max(0, Math.min(pat.MAX_LIFT, f.z_site - base)) : 0;
+  });
+})();
+
+// 3D labels
+const labels = [
+  { text: 'Bag', get: () => bagGroup.localToWorld(new THREE.Vector3(bag.hangX + bag.W / 2 + 0.004, 0.024 + bag.H * 0.7, 0)) },
+  { text: 'Drip chamber', get: () => chamberGroup.localToWorld(new THREE.Vector3(RCH + 0.014, -HCH * 0.8, 0)) },
+  { text: isPump ? (T.setup && T.setup.key === 'lowcost_pump' ? 'Low-cost pump (drawn as the hospital pump)' : 'Volumetric pump') : (hasDevice ? 'Pinch valve' : 'Roller clamp'), get: () => regGroup.localToWorld(reg.labelOffset.clone()) },
+  { text: 'Cannula in the vein', get: () => pat.site() },
+].concat(scale ? [{ text: 'Load cell', get: () => scale.group.localToWorld(new THREE.Vector3(0.026, 0.05, 0)) }] : [])
+  .map((l) => { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = l.text; $('labels').appendChild(el); return { ...l, el }; });
+$('lblbtn').addEventListener('click', () => { const on = $('lblbtn').classList.toggle('on'); $('labels').style.display = on ? '' : 'none'; });
+$('tint').addEventListener('click', () => { drugColour = $('tint').classList.toggle('on'); });
+
+// ------------------------------------------------------------------ helpers on the trace
+function frameAt(t) {
+  let lo = 0, hi = F.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (F[m].t <= t) lo = m; else hi = m; }
+  const a = F[lo], b = F[Math.min(lo + 1, F.length - 1)];
+  const w = b.t > a.t ? Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t))) : 0;
+  const L = (k) => a[k] + (b[k] - a[k]) * w;
+  return { a, b, w, L, i: lo };
+}
+function dropsBefore(t) {            // number of drops with detach time <= t
+  let lo = 0, hi = D.t.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (D.t[m] <= t) lo = m + 1; else hi = m; }
+  return lo;
+}
+const dropR = (j) => Math.cbrt(3 * D.v_uL[j] * 1e-9 / (4 * Math.PI));
+// ---- drop display. Display only: the line model gives each drop a time and a volume, and nothing below feeds
+// back into it. Constants are in DD (DROP_DISPLAY in view.py) with their sources or the label estimate.
+const clampN = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const smax = (a, b) => {             // maximum of two radii with a rounded transition
+  const k = Math.min(2.5e-4, a, b);
+  if (k <= 0) return Math.max(a, b);
+  const h = Math.max(k - Math.abs(a - b), 0) / k;
+  return Math.max(a, b) + h * h * k * 0.25;
+};
+const EPS0 = DD.osc_amplitude * Math.cos(2 * Math.PI * DD.osc_phase_turns);      // elongation of the drop at pinch-off
+const CAPIL = Math.cbrt(T.sigma / T.rho);
+const RIPPLE_C = Math.sqrt(G * DD.ripple_wavelength_m / (2 * Math.PI) + 2 * Math.PI * T.sigma / (T.rho * DD.ripple_wavelength_m));
+const SPLASH_S = DD.crater_time_s + DD.column_time_s + 3 * DD.ripple_fade_s;
+let poolDepthNow = HCH, slowDet = null, tipOnNow = true;
+const tipR = (j) => Math.min(DD.tip_radius_m, 0.8 * dropR(j));
+const capH = (j) => DD.tip_cap_height_ratio * tipR(j);
+// centre depth of drop j at pinch-off: its bottom is the detachment length below the tip
+function detachY(j) {
+  const R = dropR(j), L = Math.min(DD.detach_length_offset_m + DD.detach_length_m_per_uL * D.v_uL[j], DD.detach_length_max_m);
+  return Math.max(L - R * (1 + EPS0), capH(j) + R * (1 + EPS0));
+}
+// satellite drop of drop j: what is left of the thread, free from the tip after the recoil time, starts at rest
+function satState(j, t, poolDepth) {
+  const tau = t - D.t[j] - DD.thread_recoil_s;
+  if (tau < 0) return null;
+  const R = dropR(j), r = DD.satellite_radius_ratio * R;
+  const len = detachY(j) - R * (1 + EPS0);                                       // length of the thread at pinch-off
+  const y = Math.max(len * (1 - DD.thread_recoil_fraction) - r, capH(j) + r) + 0.5 * G * tau * tau;
+  if (y + r > poolDepth) return null;
+  return { y, r };
+}
+// liquid on the tip at time t: the cap, the hanging drop k with its neck or thread, and the recoiling thread of
+// drop k - 1. Returns the radius over the depth below the tip and the lowest point. quasi: growth only, without
+// the fast part around detachment (used above 10x).
+function tipShape(t, quasi) {
+  const k = dropsBefore(t);
+  let bulb = null, thr = null, rec = null, bottom = 0, rt = DD.tip_radius_m, hc = 0;
+  if (k < D.t.length) {
+    const R1 = dropR(k);
+    rt = tipR(k); hc = capH(k);
+    const tPrev = k > 0 ? D.t[k - 1] : Math.max(0, D.t[0] - 3600 / (T.rate_mLh * T.drop_factor));
+    const dtk = Math.max(D.t[k] - tPrev, 1e-6);
+    const f = clampN((t - tPrev) / dtk, 0.02, 1);
+    const Rf = R1 * Math.cbrt(f), el0 = 1 + 0.35 * f * f;
+    const Ts = Math.min(DD.stretch_s, 0.5 * dtk), tp = Math.max(D.t[k] - t, 0);
+    const u = quasi ? 0 : clampN(1 - tp / Ts, 0, 1);                             // stretch before pinch-off
+    const el = el0 + (1 + EPS0 - el0) * u;
+    const yc0 = 0.85 * Rf * el0, yc1 = detachY(k);
+    const n = clampN(DD.v0_m_s * Ts / Math.max(yc1 - yc0, 1e-6), 1.2, 4);        // the drop leaves at speed v0
+    const yc = yc0 + (yc1 - yc0) * Math.pow(u, n);
+    bulb = { y: yc, a: Rf / Math.sqrt(el), b: Rf * el };
+    const top = yc - bulb.b;
+    if (top > 0) thr = { end: top, to: yc, rmax: 0.95 * rt, rn: DD.neck_prefactor * CAPIL * Math.pow(tp, 2 / 3) };
+    bottom = yc + bulb.b;
+  }
+  if (k > 0 && !quasi) {
+    const j = k - 1, q = (t - D.t[j]) / DD.thread_recoil_s;
+    if (q < 1) {
+      const R = dropR(j), len = detachY(j) - R * (1 + EPS0);
+      const end = len * (1 - DD.thread_recoil_fraction * q), rb = DD.satellite_radius_ratio * R * Math.cbrt(Math.max(q, 0.02));
+      if (len > 0) { rec = { len, end, rb, thin: Math.pow(1 - q, 2 / 3) }; bottom = Math.max(bottom, end); }
+      if (k >= D.t.length) { rt = tipR(j); hc = capH(j); }
+    }
+  }
+  const rOf = (s) => {
+    let r = s < hc ? rt * Math.sqrt(1 - (s / hc) ** 2) : 0;
+    if (thr && s <= thr.to) r = smax(r, Math.min(thr.rmax, thr.rn + DD.thread_radius_m * Math.max(0, 1 - s / thr.end)));
+    if (bulb) { const q = (s - bulb.y) / bulb.b; if (Math.abs(q) < 1) r = smax(r, bulb.a * Math.sqrt(1 - q * q)); }
+    if (rec && s <= rec.end) {
+      r = smax(r, DD.thread_radius_m * Math.max(0, 1 - s / rec.len) * rec.thin);
+      const q = (s - (rec.end - rec.rb)) / rec.rb;
+      if (Math.abs(q) < 1) r = smax(r, rec.rb * Math.sqrt(1 - q * q));
+    }
+    return r;
+  };
+  return { rOf, bottom, any: !!(bulb || rec) };
+}
+// pool surface after an impact: crater with rim, rebound column, ripples that run outward and fade.
+// imp: { ts: time since impact, R: drop radius, v: impact speed }. Heights are relative to the mean level.
+function splashField(imp, poolH) {
+  const dia = 2 * imp.R, sc = Math.min(1.3, Math.sqrt(imp.v / DD.splash_ref_speed_m_s));
+  const open = imp.ts < DD.crater_time_s ? Math.sin(Math.PI * imp.ts / DD.crater_time_s) : 0;
+  const dc = Math.min(DD.crater_depth_ratio * dia * sc, 0.8 * poolH) * open;
+  const rc = Math.min(DD.crater_radius_ratio * dia * sc, 0.8 * RCH) * (0.6 + 0.4 * open);
+  const tj = imp.ts - DD.crater_time_s;
+  const hj = tj > 0 && tj < DD.column_time_s ? DD.column_height_ratio * dia * sc * Math.sin(Math.PI * tj / DD.column_time_s) : 0;
+  const rj = DD.column_radius_ratio * dia, lam = DD.ripple_wavelength_m, front = RIPPLE_C * imp.ts;
+  const amp = DD.ripple_amplitude_m * sc * Math.exp(-imp.ts / DD.ripple_fade_s);
+  const hOf = (r) => {
+    let h = 0;
+    if (dc > 0) h += 0.25 * dc * Math.exp(-(((r - 1.2 * rc) / (0.3 * rc)) ** 2)) - dc * Math.max(0, 1 - (r / rc) ** 2);
+    if (hj > 0) h += hj * Math.exp(-((r / rj) ** 3));
+    if (r < front) h += amp * Math.sin(2 * Math.PI * (front - r) / lam) * Math.min(1, (front - r) / lam);
+    return h;
+  };
+  return { hOf, dc, rc };
+}
+// state of drop j at time t: centre depth below the tip (m), half height and half width, null if not falling
+function dropState(j, t, poolDepth) {
+  const tau = t - D.t[j];
+  if (tau < 0) return null;
+  const R = dropR(j);
+  const y = detachY(j) + DD.v0_m_s * tau + 0.5 * G * tau * tau;
+  if (y + R > poolDepth) return null;
+  const om = Math.sqrt(8 * T.sigma / (T.rho * R * R * R));
+  const beta = DD.osc_damping_1_s * Math.pow(DD.osc_damping_ref_radius_m / R, 2);
+  const eps = DD.osc_amplitude * Math.exp(-beta * tau) * Math.cos(om * tau + 2 * Math.PI * DD.osc_phase_turns);
+  const b = R * (1 + eps), a = R / Math.sqrt(1 + eps);
+  return { y, a, b, R, tau };
+}
+function fallTime(j, poolDepth) {
+  const h = fallHeight(j, poolDepth);
+  const v0 = DD.v0_m_s;
+  return (-v0 + Math.sqrt(v0 * v0 + 2 * G * h)) / G;
+}
+function fallHeight(j, poolDepth) { return Math.max(poolDepth - dropR(j) - detachY(j), 0); }
+// share of plane p (0 or 1) that is lit at time t: geometric shadow of the falling drops, the satellite drops and,
+// where a plane is high enough to reach it, the liquid on the tip (hanging drop, neck, thread), averaged over the
+// thickness of the plane
+function planeSignal(p, t, poolDepth, blind, tipOn) {
+  if (blind) return 1;
+  const k = dropsBefore(t), d = DD.ir_plane_depth_m[p], th = DD.ir_plane_thickness_m;
+  const els = [];                    // spheroids that cross the plane: centre depth, half width, half height
+  for (let j = k - 1; j >= Math.max(0, k - 3); j--) {
+    const st = dropState(j, t, poolDepth);
+    if (st && Math.abs(st.y - d) < st.b + th / 2) els.push([st.y, st.a, st.b]);
+    const sa = satState(j, t, poolDepth);
+    if (sa && Math.abs(sa.y - d) < sa.r + th / 2) els.push([sa.y, sa.r, sa.r]);
+  }
+  const tip = tipOn ? tipShape(t, false) : null;
+  const tipIn = !!tip && tip.any && tip.bottom > d - th / 2;
+  if (!els.length && !tipIn) return 1;
+  const NQ = 7;
+  let sum = 0;
+  for (let i = 0; i < NQ; i++) {
+    const s = d + th * ((i + 0.5) / NQ - 0.5);
+    let r = tipIn && s < tip.bottom ? tip.rOf(s) : 0;
+    for (const [y, a, b] of els) { const q = (s - y) / b; if (Math.abs(q) < 1) r = Math.max(r, a * Math.sqrt(1 - q * q)); }
+    sum += r;
+  }
+  return 1 - Math.min(1, sum / NQ / RCH);
+}
+
+// ------------------------------------------------------------------ tube geometry
+// The tube hangs as a line of its own length between the chamber and the edge of the bed (a catenary), then lies
+// on the bed and on the arm. The path is display; the model has lengths and heights only.
+const tubeWallM = MAT.film();
+tubeWallM.opacity = 0.3;
+const tubeCoreM = new THREE.MeshPhysicalMaterial({ vertexColors: true, transmission: 1, thickness: 0.003, ior: 1.33, roughness: 0.05 });
+let tubeCore = null, tubeWall = null, tubeCurve = null, tubeKey = '';
+const TUBE_SEG = 560, TUBE_RAD = 8;
+function buildTube(outlet, below, key) {
+  if (key === tubeKey) return;
+  tubeKey = key;
+  const r = GEO.tube_od_m / 2, arm = pat.tubePoints();
+  const pts = [outlet.clone(), below.clone()];
+  let a0 = below, used = arm.len + outlet.distanceTo(below);
+  if (isPump) {
+    const yp = outlet.y - GEO.reg_pos_m;
+    pts.push(new THREE.Vector3(0, outlet.y - 0.12, 0), new THREE.Vector3(0, yp + 0.1, 0), new THREE.Vector3(0, yp, 0), new THREE.Vector3(0, yp - 0.1, 0));
+    a0 = new THREE.Vector3(0, yp - 0.125, 0);
+    pts.push(a0);
+    used = arm.len + GEO.reg_pos_m + 0.125;
+  }
+  pts.push(...catenaryPoints(a0, arm.edge, GEO.tube_len_m - used, 30, r + 0.0015).slice(1), ...arm.pts);
+  tubeCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  tubeCurve.arcLengthDivisions = 1500;
+  const gw = new THREE.TubeGeometry(tubeCurve, TUBE_SEG, r, TUBE_RAD, false);
+  const gc = new THREE.TubeGeometry(tubeCurve, TUBE_SEG, GEO.tube_id_m / 2 * 0.97, TUBE_RAD, false);
+  gc.setAttribute('color', new THREE.BufferAttribute(new Float32Array(gc.attributes.position.count * 3), 3));
+  if (tubeCore) { tubeCore.geometry.dispose(); tubeCore.geometry = gc; tubeWall.geometry.dispose(); tubeWall.geometry = gw; }
+  else {
+    tubeCore = new THREE.Mesh(gc, tubeCoreM);
+    tubeCore.castShadow = true;
+    tubeWall = new THREE.Mesh(gw, tubeWallM);
+    tubeWall.renderOrder = 3;
+    scene.add(tubeCore, tubeWall);
+  }
+}
+function colourTube(fr) {
+  const col = tubeCore.geometry.attributes.color, n = fr.a.c_tube.length;
+  const sAir = fr.a.s_air + (fr.b.s_air - fr.a.s_air) * fr.w;
+  const c0 = liqCol(0), c1 = liqCol(1);
+  for (let i = 0; i <= TUBE_SEG; i++) {
+    const k = Math.min(n - 1, Math.floor(i / TUBE_SEG * n));
+    const c = Math.max(0, Math.min(1, fr.a.c_tube[k] + (fr.b.c_tube[k] - fr.a.c_tube[k]) * fr.w));
+    const cr = c0.r + (c1.r - c0.r) * c, cg = c0.g + (c1.g - c0.g) * c, cb = c0.b + (c1.b - c0.b) * c;
+    for (let q = 0; q <= TUBE_RAD; q++) col.setXYZ(i * (TUBE_RAD + 1) + q, cr, cg, cb);
+  }
+  col.needsUpdate = true;
+  const first = Math.min(TUBE_SEG, Math.max(0, Math.floor(sAir / GEO.tube_len_m * TUBE_SEG)));
+  tubeCore.geometry.setDrawRange(first * TUBE_RAD * 6, Infinity);
+}
+
+// ------------------------------------------------------------------ camera views
+const views = {
+  whole: () => { const top = F[0].z_bag + (scale ? 0.42 : 0.3), d = 1.75 * top + 0.75; return { pos: [0.45 - 0.42 * d, 0.62 * top + 0.15 * d, -0.1 + 0.9 * d], tgt: [0.45, 0.5 * top + 0.05, -0.1] }; },
+  chamber: () => { const p = chamberGroup.localToWorld(new THREE.Vector3(0, -HCH * 0.5, 0)); return { pos: [p.x + 0.05, p.y + 0.02, p.z + 0.2], tgt: [p.x, p.y, p.z] }; },
+  drop: () => { const p = chamberGroup.localToWorld(new THREE.Vector3(0, -0.013, 0)); return { pos: [p.x + 0.022, p.y + 0.004, p.z + 0.07], tgt: [p.x, p.y, p.z] }; },
+  reg: () => { const p = regGroup.position, d = isPump ? 0.55 : 0.2; return { pos: [p.x + 0.3 * d, p.y + 0.12 * d, p.z + d], tgt: [p.x - (isPump ? 0.04 : 0), p.y, p.z] }; },
+  arm: () => { const p = pat.site(); return { pos: [p.x - 0.2, p.y + 0.21, p.z + 0.25], tgt: [p.x, p.y - 0.015, p.z - 0.03] }; },
+};
+function setView(name) {
+  const v = views[name]();
+  camera.position.set(...v.pos);
+  controls.target.set(...v.tgt);
+  controls.update();
+  document.querySelectorAll('#views button[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === name));
+}
+document.querySelectorAll('#views button[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+
+// ------------------------------------------------------------------ time control
+let tSim = 0, playing = true, speed = 60, lastWall = performance.now(), slowUntil = null, speedBefore = 60;
+const SPEEDS = [0.02, 0.1, 1, 10, 60, 600];
+const speedLabel = (s) => (s < 1 ? '1/' + Math.round(1 / s) : String(s)) + 'x';
+SPEEDS.forEach((s) => {
+  const b = document.createElement('button');
+  b.textContent = speedLabel(s);
+  b.dataset.speed = s;
+  b.addEventListener('click', () => { slowUntil = null; setSpeed(s); });
+  $('speeds').appendChild(b);
+  $('speeds').append(' ');
+});
+function setSpeed(s) {
+  speed = s;
+  document.querySelectorAll('#speeds button').forEach((b) => b.classList.toggle('on', Number(b.dataset.speed) === s));
+  $('hint').textContent = s <= 0.1 ? 'Slow motion: single drops are shown. "Next drop in slow motion" slows to 1/500x around pinch-off.' : (s >= 10 ? 'Above 10x single drops are too fast to see; the pendant drop and the levels still follow the model.' : '');
+}
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; });
+$('slowdrop').addEventListener('click', () => {
+  setView('drop');
+  const k = dropsBefore(tSim + 0.001);
+  if (k >= D.t.length) return;
+  if (slowUntil === null) speedBefore = speed;
+  tSim = D.t[k] - 0.04;
+  slowDet = D.t[k];
+  slowUntil = D.t[k] + fallTime(k, poolDepthNow) + 0.10;      // until the crater and the rebound column are over
+  setSpeed(0.02);
+  playing = true;
+  $('play').textContent = 'Pause';
+});
+window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); $('play').click(); } });
+const fmtT = (t) => { const s = Math.max(0, t); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return `${h}:${String(m).padStart(2, '0')}:${x.toFixed(speed < 1 ? 2 : 0).padStart(speed < 1 ? 5 : 2, '0')}`; };
+
+// ------------------------------------------------------------------ 2D panels
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio, 2);
+  if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+  const c = cv.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0);
+  return { c, w: r.width, h: r.height };
+}
+const chart = $('chart');
+function drawChart() {
+  const { c, w, h } = fit(chart);
+  const x0 = 34, x1 = w - 8, y0 = 6, y1 = h - 16;
+  const X = (t) => x0 + (x1 - x0) * t / tEnd, Y = (f) => y1 - (y1 - y0) * f;
+  c.clearRect(0, 0, w, h);
+  c.font = '11px "Segoe UI", sans-serif';
+  c.strokeStyle = '#d5dbe2'; c.fillStyle = '#5b6876'; c.lineWidth = 1;
+  [0, 0.5, 1].forEach((f) => { c.beginPath(); c.moveTo(x0, Y(f)); c.lineTo(x1, Y(f)); c.stroke(); c.fillText(`${f * 100} %`, 2, Y(f) + 4); });
+  for (let hh = 0; hh * 3600 <= tEnd; hh++) c.fillText(`${hh} h`, X(hh * 3600) - 6, h - 3);
+  T.events.forEach((e) => { c.fillStyle = 'rgba(230,140,0,0.16)'; c.fillRect(X(e.t0), y0, Math.max(2, X(Math.min(e.t1, tEnd)) - X(e.t0)), y1 - y0); });
+  T.alarms.forEach((a) => { c.strokeStyle = '#b00020'; c.beginPath(); c.moveTo(X(a.t), y0); c.lineTo(X(a.t), y1); c.stroke(); });
+  c.strokeStyle = '#1c2530'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(Math.min(T.t_intended_s, tEnd)), Y(Math.min(1, tEnd / T.t_intended_s))); c.lineTo(x1, Y(1)); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = '#2e7d32'; c.lineWidth = 2; c.beginPath();
+  F.forEach((f, i) => { if (i) c.lineTo(X(f.t), Y(f.m_del)); else c.moveTo(X(f.t), Y(f.m_del)); });
+  c.stroke();
+  c.strokeStyle = '#0b6bcb'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(tSim), y0); c.lineTo(X(tSim), y1); c.stroke();
+  c.fillStyle = '#5b6876';
+  c.fillText('Dose in the vein (green), intended (dashed), disturbances (orange), alarms (red). Click to jump.', x0 + 6, y0 + 10);
+}
+chart.addEventListener('click', (e) => {
+  const r = chart.getBoundingClientRect();
+  tSim = Math.max(0, Math.min(tEnd, (e.clientX - r.left - 34) / (r.width - 42) * tEnd));
+  slowUntil = null;
+});
+const strip = $('strip');
+function drawStrip(fr) {
+  const { c, w, h } = fit(strip);
+  c.clearRect(0, 0, w, h);
+  c.font = '11px "Segoe UI", sans-serif';
+  const parts = [['Bag', 0.10, [fr.L('c_bag')]], ['Chamber', 0.07, [fr.L('c_ch')]], ['Tubing, chamber to cannula', 0.76, fr.a.c_tube.map((v, i) => v + (fr.b.c_tube[i] - v) * fr.w)], ['Hub', 0.07, [fr.L('c_hub')]]];
+  const sAir = fr.L('s_air') / GEO.tube_len_m;
+  let x = 0;
+  parts.forEach(([name, share, cs], pi) => {
+    const pw = w * share - 3;
+    cs.forEach((v, i) => {
+      const air = pi === 2 && (i + 0.5) / cs.length < sAir;
+      c.fillStyle = air ? '#f3f4f5' : '#' + mixCol(v).getHexString();
+      c.fillRect(x + pw * i / cs.length, 14, pw / cs.length + 0.6, h - 15);
+    });
+    c.strokeStyle = '#d5dbe2'; c.strokeRect(x + 0.5, 14.5, pw, h - 16);
+    c.fillStyle = '#5b6876'; c.fillText(name, x + 2, 10);
+    x += w * share;
+  });
+  const rx = w * 0.17 + (w * 0.76 - 3) * GEO.reg_pos_m / GEO.tube_len_m;
+  c.strokeStyle = '#1c2530'; c.beginPath(); c.moveTo(rx, 12); c.lineTo(rx, h); c.stroke();
+  c.fillStyle = '#5b6876';
+  c.fillText('Drug concentration along the line: carrier (blue) to bag concentration (magenta), air (white)', w * 0.42, 10);
+}
+const scope = $('scope');
+function drawScope(poolDepth, blind) {
+  const { c, w, h } = fit(scope);
+  c.clearRect(0, 0, w, h);
+  c.font = '11px "Segoe UI", sans-serif';
+  const WIN = 0.15, N = 300;
+  // vertical scale: the bottom line is the shadow of about 1.3 drop radii, so the small dip of a satellite drop stays visible
+  const full = D.v_uL.length ? Math.min(1, 1.3 * dropR(0) / RCH) : 1;
+  [0, 1].forEach((p) => {
+    const yb = (p + 1) * h / 2 - 6, amp = h / 2 - 18;
+    c.strokeStyle = '#e3e7eb'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, yb); c.lineTo(w, yb); c.stroke();
+    c.strokeStyle = p ? '#c2185b' : '#0b6bcb'; c.lineWidth = 1.6; c.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const t = tSim - WIN + WIN * i / N;
+      const y = yb - amp * Math.max(0, 1 - (1 - planeSignal(p, t, poolDepth, blind, tipOnNow)) / full);
+      if (i) c.lineTo(w * i / N, y); else c.moveTo(0, y);
+    }
+    c.stroke();
+    c.fillStyle = '#5b6876';
+    c.fillText(`Plane ${p + 1}, ${(DD.ir_plane_depth_m[p] * 1000).toFixed(1)} mm below the tip`, 4, yb - amp - 3);
+  });
+  if (blind) { c.fillStyle = '#b00020'; c.fillText('Chamber tilted beyond the sensor limit: no drops detected', 4, h - 4); }
+}
+$('ballegend').innerHTML = BAL.map(([k, name, col]) => `<span data-k="${k}"><i style="background:${col}"></i>${name} <b></b></span>`).join('');
+$('balbar').innerHTML = BAL.map(([k, , col]) => `<div data-k="${k}" style="background:${col}"></div>`).join('');
+
+// ------------------------------------------------------------------ frame update
+const v3 = new THREE.Vector3(), DOWN = new THREE.Vector3(0, -1, 0);
+function update() {
+  const fr = frameAt(tSim), a = fr.a;
+  const zBag = fr.L('z_bag'), zSite = fr.L('z_site'), tilt = fr.L('tilt');
+  // bag, pole, load cell
+  bagGroup.position.set(0, zBag, 0);
+  bag.update(Math.max(0, Math.min(1, fr.L('v_bag') / vBag0)), liqCol(fr.L('c_bag')));
+  const yHang = zBag + bag.hangY;
+  if (scale) { scale.group.position.set(bag.hangX, yHang, 0); scale.setReading(a.hook_g); }
+  pole.setHook(yHang + (scale ? scale.height : 0));
+  // chamber
+  chamberGroup.rotation.z = THREE.MathUtils.degToRad(tilt);
+  const vCh = Math.max(0, fr.L('v_ch'));
+  const poolH = Math.min(HCH, vCh * 1e-6 / (Math.PI * RCH * RCH));
+  pool.scale.y = Math.max(poolH, 1e-5);
+  pool.position.y = -HCH + poolH / 2;
+  pool.visible = poolH > 1e-4;
+  ch.taper.visible = vCh > 0.02;
+  ch.poolM.color.copy(liqCol(fr.L('c_ch')));
+  const poolDepth = HCH - poolH;
+  dropMat.color.copy(liqCol(fr.L('c_bag') > 0 || a.v_bag > 0 ? fr.L('c_bag') : fr.L('c_ch')));
+  // drops
+  const k = dropsBefore(tSim);
+  poolDepthNow = poolDepth;
+  const tipOn = a.mode !== 'drain' && a.mode !== 'held';
+  tipOnNow = tipOn;
+  const single = speed <= 10;        // above 10x single drops, the detachment and the splash are not drawn
+  // liquid on the tip: cap, hanging drop, neck and thread (display only)
+  const tip = tipOn ? tipShape(tSim, !single) : null;
+  pendant.visible = false;
+  ch.tipLiquid.visible = !!tip && tip.any;
+  if (ch.tipLiquid.visible) ch.setTip(tip.rOf, tip.bottom);
+  // falling drops, satellite drops and the latest impact on the pool
+  let imp = null;
+  falling.forEach((m, i) => {
+    const j = k - 1 - i;
+    const st = single && j >= 0 ? dropState(j, tSim, poolDepth) : null;
+    m.visible = !!st;
+    if (st) { m.scale.set(st.a, st.b, st.a); m.position.y = -st.y; }
+    else if (single && j >= 0) {
+      const ts = tSim - D.t[j] - fallTime(j, poolDepth);
+      if (ts >= 0 && ts < SPLASH_S && (!imp || ts < imp.ts)) imp = { ts, R: dropR(j), v: Math.sqrt(DD.v0_m_s ** 2 + 2 * G * fallHeight(j, poolDepth)) };
+    }
+    const sa = single && j >= 0 ? satState(j, tSim, poolDepth) : null;
+    ch.sats[i].visible = !!sa;
+    if (sa) { ch.sats[i].scale.setScalar(sa.r); ch.sats[i].position.y = -sa.y; }
+  });
+  ripple.visible = false;
+  ch.surface.visible = pool.visible;
+  ch.surface.position.y = -poolDepth;
+  ch.crater.visible = false;
+  if (imp && pool.visible) {
+    const sp = splashField(imp, poolH), mean = ch.setSurface(sp.hOf);
+    if (sp.dc > 2e-5) { ch.crater.visible = true; ch.crater.scale.set(sp.rc, sp.dc, sp.rc); ch.crater.position.y = -poolDepth - mean - 3e-5; }
+  } else ch.setSurface(null);
+  const blind = Math.abs(tilt) >= T.sensor_tilt_limit_deg;
+  planes.forEach((p, i) => { const s = planeSignal(i, tSim, poolDepth, blind, tipOn); p.sheet.material.opacity = 0.14 + 0.5 * (1 - s); p.det.material.emissiveIntensity = blind ? 0 : 1.5 * (1 - s); });
+  // patient, tube, regulator
+  const i1 = Math.min(fr.i + 1, F.length - 1);
+  const lift = armLift[fr.i] + (armLift[i1] - armLift[fr.i]) * fr.w;
+  pat.setHeight(zSite - lift, X_SITE);
+  pat.setLift(lift);
+  bagGroup.updateMatrixWorld(true);
+  const outlet = chamberGroup.localToWorld(v3.set(0, ch.outletY + 0.004, 0)).clone();
+  const below = chamberGroup.localToWorld(v3.set(0, ch.outletY - 0.02, 0)).clone();
+  buildTube(outlet, below, `${outlet.x.toFixed(3)}|${outlet.y.toFixed(3)}|${zSite.toFixed(3)}|${lift.toFixed(3)}`);
+  colourTube(fr);
+  if (isPump) {
+    regGroup.position.set(0, outlet.y - GEO.reg_pos_m, 0);
+    reg.lamp.material.color.set(a.pump === 'stopped' ? 0xb00020 : (a.pump === 'kvo' ? 0xe68a00 : 0x2e7d32));
+    reg.setScreen(a.pump || 'run', T.rate_mLh, a.est && a.est.pump_display ? a.est.pump_display[0] : null);
+  } else {
+    const u = Math.min(0.999, GEO.reg_pos_m / GEO.tube_len_m);
+    tubeCurve.getPointAt(u, v3);
+    regGroup.position.copy(v3);
+    regGroup.quaternion.setFromUnitVectors(DOWN, tubeCurve.getTangentAt(u, v3));
+    reg.lamp.material.color.set(a.closed ? 0xb00020 : (a.occl ? 0xe68a00 : 0x2e7d32));
+  }
+  pat.swell.visible = a.tissue;
+  // text
+  const dpm = k >= 2 ? 60 / Math.max(D.t[k - 1] - D.t[k - 2], 1e-6) : 0;
+  const recent = k >= 1 && tSim - D.t[k - 1] < 4 * 3600 / (T.rate_mLh * T.drop_factor);
+  const vInt = T.rate_mLh * Math.min(tSim, T.t_intended_s) / 3600, mInt = Math.min(1, tSim / T.t_intended_s);
+  $('k_q').textContent = `${fr.L('q_can').toFixed(1)} mL/h`;
+  $('k_dpm').textContent = recent ? `${dpm.toFixed(1)} /min` : 'no drops';
+  $('k_drops').textContent = `${k} / ${a.n_detected}`;
+  $('k_v').textContent = `${fr.L('v_del').toFixed(1)} / ${vInt.toFixed(1)} mL`;
+  $('k_m').textContent = `${(100 * fr.L('m_del')).toFixed(1)} / ${(100 * mInt).toFixed(1)} %`;
+  if (isPump) $('k_reg').textContent = a.pump === 'run' ? `running, set to ${T.rate_mLh} mL/h` : (a.pump === 'kvo' ? 'keep vein open rate' : 'stopped');
+  else $('k_reg').textContent = a.closed ? 'closed' : (a.valve_mm !== null ? `valve ${a.valve_mm.toFixed(3)} mm, gap ${fr.L('gap_um').toFixed(1)} µm` : `gap ${fr.L('gap_um').toFixed(1)} µm`);
+  const est = a.est || {};
+  if (Object.keys(est).length) {
+    $('row_est').style.display = '';
+    $('k_est').innerHTML = Object.entries(est).map(([k, v]) => `<tr><td>${k.replace(/_/g, ' ')}</td><td>${v[0].toFixed(1)} mL</td></tr>`).join('') + `<tr><td>true volume through the cannula</td><td>${fr.L('v_del').toFixed(1)} mL</td></tr>`;
+  }
+  $('k_pv').textContent = `${fr.L('p_ven').toFixed(1)} mmHg`;
+  $('k_h').textContent = `${(zBag - zSite).toFixed(2)} m`;
+  $('k_temp').textContent = `${fr.L('temp').toFixed(1)} °C`;
+  BAL.forEach(([key]) => {
+    const v = (a.bal[key] || 0) + ((fr.b.bal[key] || 0) - (a.bal[key] || 0)) * fr.w;
+    document.querySelector(`#balbar div[data-k="${key}"]`).style.width = `${100 * v}%`;
+    const sp = document.querySelector(`#ballegend span[data-k="${key}"]`);
+    sp.style.display = v > 0.0005 ? '' : 'none';
+    sp.querySelector('b').textContent = `${(100 * v).toFixed(1)} %`;
+  });
+  const act = T.events.filter((e) => tSim >= e.t0 && tSim <= e.t1).map((e) => `${e.name.replaceAll('_', ' ')} (${e.label})`);
+  $('events').textContent = act.length ? 'Now: ' + act.join(', ') : (T.events.length ? 'No disturbance at this moment.' : 'This scenario has no disturbances.');
+  const al = T.alarms.filter((x) => x.t <= tSim).pop();
+  const mode = { run: '', vented: 'Bag empty, chamber draining. ', drain: 'Air front in the tube. ', held: 'Line has stopped. ' }[a.mode] || '';
+  $('alarm').textContent = mode + (al && tSim - al.t < 600 ? `Device alarm "${al.name}" at ${fmtT(al.t)}.` : '');
+  $('clock').textContent = `${fmtT(tSim)} of ${fmtT(tEnd)}`;
+  drawChart(); drawStrip(fr); drawScope(poolDepth, blind);
+  return poolDepth;
+}
+
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  // the panel at the bottom covers part of the picture: move the picture up by half its height
+  camera.setViewOffset(w, h, 0, ($('bottom').offsetHeight + 12) / 2, w, h);
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+setSpeed(60);
+update();
+setView('whole');
+
+// state for tests and screenshots
+window.viewState = () => ({ t: tSim, speed, playing, frames: F.length, drops: D.t.length });
+window.viewSeek = (t, s) => { tSim = t; if (s !== undefined) setSpeed(s); slowUntil = null; };
+window.viewPause = (p) => { playing = !p; $('play').textContent = playing ? 'Pause' : 'Play'; };
+window.viewSet = setView;
+window.viewCam = (pos, tgt) => { camera.position.set(...pos); controls.target.set(...tgt); controls.update(); };
+
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), dt = Math.min(0.1, (now - lastWall) / 1000);
+  lastWall = now;
+  if (playing) {
+    // "Next drop in slow motion" runs ten times slower again (1/500x) from 8 ms before to 2.5 ms after pinch-off
+    tSim += dt * speed * (slowUntil !== null && slowDet !== null && tSim > slowDet - 0.008 && tSim < slowDet + 0.0025 ? 0.1 : 1);
+    if (slowUntil !== null && tSim >= slowUntil) { slowUntil = null; setSpeed(speedBefore >= 10 ? 1 : speedBefore); }
+    if (tSim >= tEnd) { tSim = tEnd; playing = false; $('play').textContent = 'Play'; }
+  }
+  update();
+  controls.update();
+  labels.forEach((l) => {
+    const p = l.get().project(camera);
+    const on = p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
+    l.el.style.display = on ? '' : 'none';
+    if (on) { l.el.style.left = `${(p.x + 1) / 2 * host.clientWidth}px`; l.el.style.top = `${(1 - p.y) / 2 * host.clientHeight}px`; }
+  });
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

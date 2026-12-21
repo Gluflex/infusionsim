@@ -1,0 +1,4 @@
+name: dripito_case_flush
+# Roller clamp, hourly check, and a 25 mL flush bag hung when the drug bag is empty.
+params: [params_base]
+set: {end_action: flush, flush_mL: 25, check_interval_min: 60, end_delay_min: 2}

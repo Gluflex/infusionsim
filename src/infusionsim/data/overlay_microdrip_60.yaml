@@ -1,0 +1,55 @@
+# Second configuration: a 60 drops/mL (microdrip) set with a 50 mL bag at 10 mL/h, as used for small children.
+# Loaded on top of params_base.yaml. Only the entries that differ are listed. The tubing, the regulator and its
+# creep law are taken over from the base file (a 20 drops/mL set), because no data for a microdrip set was found.
+# Source paths as in params_base.yaml (N: research/notes/, D: research/data/).
+
+drop_factor_nominal:
+  value: 60.0
+  unit: drops/mL
+  label: choice
+  source: "Scenario: 60 drops/mL set."
+rate_mLh:
+  value: 10.0
+  unit: mL/h
+  label: choice
+  source: "Scenario: 50 mL over 5 h."
+bag_nominal_mL:
+  value: 50.0
+  unit: mL
+  label: choice
+  source: "Scenario: 50 mL bag."
+additive_mL:
+  value: 2.0
+  unit: mL
+  label: choice
+  source: "Scenario: volume of drug solution injected into the bag."
+bag_overfill_mL:
+  value: 8.0
+  unit: mL
+  label: standard
+  source: "Viaflex 50 mL: overfill 8 mL, fill range 53 to 63 mL (CCMB bag volume table, N:E2_hardware_parameters.md line 63)."
+  dist: {type: uniform, low: 3.0, high: 13.0}
+drop_vol_uL:
+  value: 17.5
+  unit: uL
+  label: derived
+  source: "Mean and SD of three 60 drops/mL sets with water, gravimetric: 16.9, 18.9, 16.8 (Leetang 2013 Table 3, D:leetang_2013_imeko_drop_volume/table2_table3_mean_drop_volume.csv). Three sets only; one of them is 13 percent above nominal."
+  dist: {type: normal, mean: 17.5, sd: 1.2, low: 15.0, high: 20.0}
+drop_rate_slope:
+  value: -0.004
+  unit: per 100 mL/h
+  label: derived
+  source: "Relative change of drop volume per 100 mL/h between 10 and 120 mL/h: -0.016, 0.000, +0.005 (Leetang 2013, figure reading, D:leetang_2013_imeko_drop_volume/fig3_fig4_drop_volume_vs_flow_read_by_eye.csv). Mean -0.004, SD 0.011."
+  dist: {type: normal, mean: -0.004, sd: 0.011}
+r_drip_ref:
+  value: 5.0e9
+  unit: Pa s/m3
+  label: estimate
+  note: "Resistance of spike and the thin drip needle of a microdrip set. No dimension or measurement found; the physics check brackets it between 2e9 and 1e10 (N:P_physics_check.md section 1.1)."
+  dist: {type: lognormal, median: 5.0e9, gsd: 1.8}
+p_cap_Pa:
+  value: 85.0
+  unit: Pa
+  label: estimate
+  note: "Mean capillary pressure of the pendant drop at a microdrip tip, about 85 Pa (derived in N:P_physics_check.md section 1.5, not measured)."
+  dist: {type: uniform, low: 60.0, high: 110.0}

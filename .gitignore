@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+# Downloaded third-party papers and pages: untrusted, often copyrighted. Not committed.
+research/downloads/
+research/scratch/
+# Local agent settings
+.claude/
+# Run outputs that can be regenerated
+out/
+# Working papers of the build (handover, status, internal reviews). Kept locally, not published.
+private/
+# Curves extracted point by point from a thesis without an open licence (Donders 2021). Kept locally until the
+# author agrees to their publication; see research/data/dropadjust_thesis/README.md.
+research/data/dropadjust_thesis/creep_timecourses.csv
+research/data/dropadjust_thesis/flow_vs_pinch_position.csv
+research/data/donders_2021_tudelft/fig43_21mLh_6h_digitised.csv

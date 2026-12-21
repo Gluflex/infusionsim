@@ -1,0 +1,5 @@
+name: microdrip_60_controller
+# The same with a closed-loop drop-rate controller on a pinch valve.
+params: [params_base, overlay_microdrip_60]
+set: {end_action: clamp}
+device: {type: drop_rate_controller}

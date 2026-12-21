@@ -1,0 +1,4 @@
+name: microdrip_60
+# Second configuration: 60 drops/mL set, 50 mL bag, 10 mL/h, roller clamp checked every hour.
+params: [params_base, overlay_microdrip_60]
+set: {end_action: clamp, check_interval_min: 60}

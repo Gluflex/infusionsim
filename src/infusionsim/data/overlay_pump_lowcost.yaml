@@ -1,0 +1,93 @@
+# Overlay: a low-cost peristaltic pump on an ordinary gravity set.
+# Use after the pump overlay:   params: [params_base, overlay_pump, overlay_pump_lowcost]
+#
+# What is meant: a stepper motor with a roller head that works on the tube of a standard gravity set, set to a
+# rate once, with no pressure sensor before or after the rollers. No such pump was measured and no bench data
+# for one was found (one web search on 21.12.2026 returned laboratory microfluidic pumps only), so EVERY value
+# below is an estimate with a wide range. Change them to describe a real design.
+# Model: src/infusionsim/pump.py. Nothing here is fit for clinical dosing decisions.
+
+# ---- the set: the ordinary gravity set of params_base.yaml again, not the long set of a hospital pump
+tube_len_m:
+  value: 2.2
+  unit: m
+  label: standard
+  source: "As tube_len_m in params_base.yaml (the pump overlay had replaced it by a pump set)."
+  dist: {type: uniform, low: 1.7, high: 2.6}
+tube_id_mm:
+  value: 2.85
+  unit: mm
+  label: estimate
+  source: "As tube_id_mm in params_base.yaml."
+  dist: {type: uniform, low: 2.6, high: 3.1}
+reg_pos_m:
+  value: 0.3
+  unit: m
+  label: estimate
+  note: "Distance from the drip chamber to the rollers. As reg_pos_m in params_base.yaml."
+  dist: {type: uniform, low: 0.1, high: 0.8}
+tube_compliance_uL_kPa_m:
+  value: 4.6
+  unit: uL/(kPa m)
+  label: estimate
+  source: "As tube_compliance_uL_kPa_m in params_base.yaml."
+  dist: {type: lognormal, median: 4.6, gsd: 1.6}
+
+# ---- mean rate
+pump_bias:
+  value: 0.0
+  unit: fraction
+  label: estimate
+  note: "Rate error after one calibration of the design with one set. The spread stands for the tube bore of the set in use, which a pump without a dedicated pump segment cannot control."
+  dist: {type: normal, mean: 0.0, sd: 0.06, low: -0.15, high: 0.15}
+pump_inlet_coeff_per_kPa:
+  value: 0.012
+  unit: per kPa
+  label: estimate
+  note: "Loss of rate per kPa of inlet pressure below the reference (the tube refills less completely). Taken larger than for a hospital pump (0.007)."
+  dist: {type: uniform, low: 0.005, high: 0.02}
+pump_outlet_coeff_per_kPa:
+  value: 0.004
+  unit: per kPa
+  label: estimate
+  note: "Loss of rate per kPa of back pressure (liquid slips back under rollers that do not close the tube fully). 0.004 means no flow at 250 kPa. Hospital pump: 0.0011."
+  dist: {type: uniform, low: 0.0015, high: 0.008}
+pump_wear_per_h:
+  value: -0.001
+  unit: per h
+  label: estimate
+  note: "Drift of the rate as the PVC tube of an ordinary set flattens under the rollers. Hospital pump sets have a segment made for this."
+  dist: {type: uniform, low: -0.003, high: 0.0}
+
+# ---- flow within a pump cycle
+pump_cycle_uL:
+  value: 140.0
+  unit: uL
+  label: estimate
+  note: "Volume between two rollers: bore area of a 2.85 mm tube (6.4 mm2) times an assumed roller spacing of 22 mm."
+pump_cycle_pause_frac:
+  value: 0.2
+  unit: fraction
+  label: estimate
+  dist: {type: uniform, low: 0.1, high: 0.4}
+
+# ---- monitoring: none for pressure
+pump_downstream_sensor:
+  value: 0
+  unit: 0 or 1
+  label: choice
+  note: "0: the pump does not notice a blocked line after it and keeps turning. The pressure then rises until the rollers slip (pump_outlet_coeff_per_kPa), and the stored liquid is released as a bolus when the block opens."
+pump_upstream_sensor:
+  value: 0
+  unit: 0 or 1
+  label: choice
+  note: "0: the pump does not notice a blocked line before it. The tube collapses and the flow falls as in the hospital pump model, but nothing stops and nothing alarms."
+pump_kvo_mLh:
+  value: 0.0
+  unit: mL/h
+  label: choice
+  note: "No keep-vein-open rate: the pump stops when the programmed volume is reached."
+
+# Air: the model keeps the air stop of the pump (it stops when air reaches the rollers), because what follows
+# when a pump drives air toward the patient is not modelled. A design without any air or empty-bag detection
+# would be unsafe, and this file does not describe one.

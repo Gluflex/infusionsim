@@ -1,0 +1,21 @@
+InfusionSim
+Research simulator of an intravenous infusion line. Not for clinical use.
+
+Source code: Apache License 2.0 (see LICENSE).
+Documentation (README.md, docs/, research/ as far as written for this project): CC BY 4.0 (see LICENSE-docs.md).
+
+Third-party software included in this repository
+------------------------------------------------
+
+three.js 0.188.0, Copyright 2010-2026 three.js authors, MIT License.
+  Files: src/infusionsim/viewer/vendor/three.core.js, three.module.js, OrbitControls.js, RoomEnvironment.js,
+  RoundedBoxGeometry.js, MarchingCubes.js
+  Licence text: src/infusionsim/viewer/vendor/LICENSE-three.txt
+  Source: https://github.com/mrdoob/three.js
+
+Third-party data
+----------------
+
+The folders under research/data/ hold numbers extracted from the publications named in the README of each folder.
+They remain under the terms of their sources. research/data/revb_bench/ is derived from the Dripito Rev-B
+repository (https://github.com/Gluflex/dripito, data under CC BY 4.0).

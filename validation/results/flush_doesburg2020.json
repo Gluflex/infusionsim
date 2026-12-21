@@ -1,0 +1,60 @@
+{
+  "case": "flush_doesburg2020",
+  "kind": "VALIDATION",
+  "data_file": "research/data/separator_fluid_2020/table1_flush_volume_part1.csv",
+  "inner_radius_mm": 0.5641895835477562,
+  "mixed_volume_mL": 0.52,
+  "model_volumes_mL": {
+    "laminar_D4.0e-10_50mLh": 4.836915452205461,
+    "laminar_D4.0e-10_100mLh": 5.321954858881902,
+    "laminar_D4.0e-10_200mLh": 5.932733445898479,
+    "laminar_D5.5e-10_50mLh": 4.659858273353621,
+    "laminar_D5.5e-10_100mLh": 5.082595279930258,
+    "laminar_D5.5e-10_200mLh": 5.637589401649847,
+    "laminar_D7.0e-10_50mLh": 4.5456436269730744,
+    "laminar_D7.0e-10_100mLh": 4.919888723777345,
+    "laminar_D7.0e-10_200mLh": 5.430332785826201,
+    "plug_D4.0e-10_50mLh": 4.053798402190567,
+    "plug_D4.0e-10_100mLh": 4.05379840219057,
+    "plug_D4.0e-10_200mLh": 4.053798402190563,
+    "plug_D5.5e-10_50mLh": 4.053798402190382,
+    "plug_D5.5e-10_100mLh": 4.053798402190442,
+    "plug_D5.5e-10_200mLh": 4.053798402190451,
+    "plug_D7.0e-10_50mLh": 4.053798402190549,
+    "plug_D7.0e-10_100mLh": 4.053798402190547,
+    "plug_D7.0e-10_200mLh": 4.053798402190548
+  },
+  "variants_at_100mlh_D5.5e-10": {
+    "laminar_n_x200_n_r24": 5.082712166505221,
+    "laminar_n_x800_n_r24": 5.0825686208321565,
+    "laminar_n_x400_n_r12": 5.080158546528362,
+    "laminar_mixed_volume_at_outlet": 5.082634712687729,
+    "plug_n_x200_n_r24": 4.053839968832344,
+    "plug_n_x800_n_r24": 4.053793079193796,
+    "plug_n_x400_n_r12": 4.053798402190417,
+    "plug_mixed_volume_at_outlet": 4.053985086022479
+  },
+  "analytic_plug_mL": 4.034251962822637,
+  "data_ns_ns_mL": [
+    3.8,
+    3.93,
+    3.93
+  ],
+  "data_range_mL": [
+    3.57,
+    3.93
+  ],
+  "verdicts": {
+    "laminar": {
+      "value": "fails",
+      "rate_independence": "fails",
+      "overall": "fails"
+    },
+    "plug": {
+      "value": "agrees",
+      "rate_independence": "agrees",
+      "overall": "agrees"
+    }
+  },
+  "criteria": "value within 10 % (agrees) / 25 % (partly) of 3.89 mL; V200/V50 within 5 % / 15 %"
+}

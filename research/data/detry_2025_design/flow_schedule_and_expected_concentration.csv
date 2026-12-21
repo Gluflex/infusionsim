@@ -1,0 +1,6 @@
+experiment,t_start_min,t_end_min,saline_mL_per_h,erioglaucine_mL_per_h,tartrazine_mL_per_h,expected_norm_conc_EG,expected_norm_conc_TZ
+a,0,60,1.5,0.5,1,0.167,0.33
+b,0,15,7,3,3,0.23,0.23
+b,15,35,3,7,3,0.54,0.23
+c,0,15,7,3,3,0.23,0.23
+c,15,35,3,3,7,0.23,0.54

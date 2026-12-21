@@ -1,0 +1,130 @@
+# Overlay: a large-volume volumetric (peristaltic) infusion pump drives the line instead of gravity and a clamp.
+# Use with params_base.yaml:   params: [params_base, overlay_pump]
+# The values describe a generic pump of this class. They come from the operator manuals of three pumps and one
+# independent bench study (research/notes/F_pump.md, files in research/downloads/F_pump/). The manuals are older
+# or mirrored editions in two cases (stated in the note), so no value here describes a current product.
+# Model: src/infusionsim/pump.py. File paths in "source" are relative to the repository root.
+# D: = research/downloads/F_pump/
+
+source:
+  value: pump
+  label: choice
+  note: "gravity (roller clamp or pinch valve) or pump."
+
+# ---- the pump set (replaces the gravity set of params_base.yaml)
+tube_len_m:
+  value: 2.7
+  unit: m
+  label: standard
+  source: "Length of the pump set used for the occlusion data of one manual: 'Infusionsset: VLST00, Länge des Infusionssets: 270 cm' (D:fk_ifu_agilia_vp_4_3_de.pdf p. 95). Another manual tests with a 260 cm set (D:alaris_gp_user_manual_shopify.pdf, DFU p. 36)."
+  dist: {type: uniform, low: 2.5, high: 2.8}
+tube_id_mm:
+  value: 3.0
+  unit: mm
+  label: estimate
+  note: "Bore of the pump set. Not stated in any manual opened. With 2.7 m it gives 19 mL of tube, which with chamber and spike is near the stated filling volume of the set, 'ca. 26 mL' (D:fk_ifu_agilia_vp_4_3_de.pdf p. 42) and '~ 25 ml' (D:agilia_volumat_mc_shopify.pdf p. 13)."
+  dist: {type: uniform, low: 2.7, high: 3.2}
+reg_pos_m:
+  value: 0.4
+  unit: m
+  label: estimate
+  note: "Tube length between the drip chamber and the pump. With spike, chamber and bag this puts the liquid surface about 0.5 to 0.6 m above the pump, near the test condition of the manuals (container height 50 cm, D:fk_ifu_agilia_vp_4_3_de.pdf p. 95; head height +300 mm, D:alaris_gp_user_manual_shopify.pdf DFU p. 36)."
+  dist: {type: uniform, low: 0.3, high: 0.6}
+tube_compliance_uL_kPa_m:
+  value: 3.1
+  unit: uL/(kPa m)
+  label: derived
+  source: "Calibrated on the downstream occlusion alarm times of one manual: 0:33, 1:14, 2:06 min at 25 mL/h for alarm pressures of typically 226, 563, 900 mmHg (D:bbraun_space_ifu_shopify.pdf p. 69). Volume pumped until the alarm over the alarm pressure gives 1.01, 0.91, 0.97 uL/mmHg, mean 0.96 uL/mmHg = 7.2 uL/kPa for the whole line below the pump, divided by 2.3 m. The same table at 1 and 100 mL/h gives 0.67 to 0.87 uL/mmHg, a second manual 0.97 to 1.42 (D:agilia_volumat_mc_shopify.pdf p. 53). Includes the pump segment and the pressure sensor, which the model does not separate from the tube."
+  dist: {type: uniform, low: 2.2, high: 4.2}
+
+# ---- mean rate
+pump_bias:
+  value: -0.026
+  unit: fraction
+  label: derived
+  source: "Mean rate error of a pump and set at 25 mL/h. Claimed: within 5 percent (three manuals, for example 'Accuracy of set delivery rate +- 5 % according to IEC/EN 60601-2-24', D:bbraun_space_ifu_shopify.pdf p. 68). Found: +0.6 % (printed overall mean error, D:alaris_gp_user_manual_shopify.pdf DFU p. 37), about 0 % (figure reading, D:bbraun_space_ifu_shopify.pdf p. 66), about -4.5 % in the first two hours (printed trumpet values, D:fk_ifu_agilia_vp_4_3_de.pdf p. 110), -6.0, -6.5, -6.8 % for three pumps of one unnamed model on a balance (Rosa 2026, D:globalce_2026_346.pdf Table 2). Mean and SD of the four pump models, the three pumps of the bench study counted as one."
+  dist: {type: normal, mean: -0.026, sd: 0.034, low: -0.09, high: 0.05}
+pump_inlet_coeff_per_kPa:
+  value: 0.007
+  unit: per kPa
+  label: derived
+  source: "Loss of rate per kPa of inlet pressure below the reference. -3.4 % with the container 0.5 m below the pump instead of 0.3 m above it (0.8 m, 7.8 kPa: 0.0043 per kPa) and 0.0 % at +0.5 m (D:alaris_gp_user_manual_shopify.pdf DFU p. 36); -10 % at -0.5 m instead of +0.5 m (9.8 kPa: 0.010 per kPa) and within 3 % from +0.2 to +0.8 m (D:fk_ifu_agilia_vp_4_3_de.pdf p. 95)."
+  dist: {type: uniform, low: 0.0043, high: 0.010}
+pump_inlet_ref_kPa:
+  value: 4.0
+  unit: kPa
+  label: estimate
+  source: "Inlet pressure of the test condition: container 0.3 m (D:alaris_gp_user_manual_shopify.pdf DFU p. 36) or 0.5 m (D:fk_ifu_agilia_vp_4_3_de.pdf p. 95) above the pump, 2.9 to 4.9 kPa of water."
+pump_outlet_coeff_per_kPa:
+  value: 0.0011
+  unit: per kPa
+  label: derived
+  source: "Loss of rate per kPa of back pressure. -13.4 % at +800 mmHg (0.00126 per kPa) and +2.0 % at -100 mmHg (0.0015 per kPa) (D:alaris_gp_user_manual_shopify.pdf DFU p. 36); about -3 % at +39.9 kPa (0.00075 per kPa) and 1.5 % at 13.33 kPa (0.0011 per kPa) (D:fk_ifu_agilia_vp_4_3_de.pdf p. 95). The one bench study with pressure on the balance chamber did not show this trend (Rosa 2026, D:globalce_2026_346.pdf Table 2)."
+  dist: {type: uniform, low: 0.00075, high: 0.0015}
+pump_outlet_ref_kPa:
+  value: 0.0
+  unit: kPa
+  label: standard
+  source: "Back pressure of the test condition: 0 mmHg (D:alaris_gp_user_manual_shopify.pdf DFU p. 36, D:fk_ifu_agilia_vp_4_3_de.pdf p. 95)."
+pump_wear_per_h:
+  value: 0.0
+  unit: per h
+  label: estimate
+  source: "Change of the rate with the hours a set has run. -1.1 % over 24 h (D:alaris_gp_user_manual_shopify.pdf DFU p. 36: -0.00046 per h); about +3.5 % between the first and the last two hours of 96 h (printed trumpet values, D:fk_ifu_agilia_vp_4_3_de.pdf p. 110: +0.00036 per h)."
+  dist: {type: uniform, low: -0.00046, high: 0.00036}
+
+# ---- flow within a pump cycle
+pump_cycle_uL:
+  value: 50.0
+  unit: uL
+  label: estimate
+  note: "Volume of one pump cycle. No manual or paper opened states a stroke volume (research/notes/F_pump.md section 5). Only the product with pump_cycle_pause_frac is tied to data. Not sampled: only the product with pump_cycle_pause_frac is tied to data, and the range of pump_cycle_pause_frac at 50 uL covers the three manuals (2 min half spread at 1 mL/h of about 9 to 36 %). (Changed after the review of 21.12.2026, research/notes/R2_review.md.)"
+pump_cycle_pause_frac:
+  value: 0.28
+  unit: fraction
+  label: derived
+  source: "Share of the cycle without forward flow. Calibrated with pump_cycle_uL = 50 on the 2 min window of the trumpet curves of three manuals: half the spread between the largest and smallest error is 35.3, 10.3 and 34.2 % at 1 mL/h and 2.0, 0.8 and 1.9 % at 25 mL/h (D:bbraun_space_ifu_shopify.pdf p. 66 and D:alaris_gp_user_manual_shopify.pdf DFU p. 37, figure readings; D:fk_ifu_agilia_vp_4_3_de.pdf pp. 108 to 110, printed); the model gives 25.5 and 1.2 % (validation/pump_manuals.py). The balance and the outlet needle of those tests add scatter of their own, so this is an upper bound for the pump."
+  dist: {type: uniform, low: 0.1, high: 0.4}
+
+# ---- pressure and air monitoring
+pump_occl_alarm_kPa:
+  value: 75.0
+  unit: kPa
+  label: standard
+  source: "Downstream occlusion alarm pressure, selectable. 9 levels from 225 to 900 mmHg, typical 226, 563, 900 mmHg for levels 1, 5, 9 (D:bbraun_space_ifu_shopify.pdf p. 69); about 230, 460, 725 mmHg for levels 2, 5, 8 (D:alaris_gp_user_manual_shopify.pdf DFU p. 36); 50 to 750 mmHg (D:fk_ifu_agilia_vp_4_3_de.pdf p. 93). Value: 563 mmHg. Which level a ward selects for a child was not found."
+  dist: {type: discrete, values: [30.1, 75.0, 120.0]}
+pump_occl_confirm_s:
+  value: 0.0
+  unit: s
+  label: estimate
+  note: "Time the pressure must stay beyond a limit before the alarm. Not stated in the manuals. Zero, because the alarm times of the manuals that tube_compliance_uL_kPa_m was calibrated on contain whatever delay the pump has; a value above zero here would count it twice. (Was 2 s until the review of 21.12.2026, research/notes/R2_review.md.)"
+pump_occl_relief_frac:
+  value: 0.8
+  unit: fraction
+  label: derived
+  source: "Share of the stored volume that the pump takes back after a downstream occlusion alarm. 'Post occlusion bolus reduction is automatically initiated by the pump' with a largest bolus of 0.0347, 0.0987, 0.1787 mL where rate x alarm time at 25 mL/h is 0.229, 0.514, 0.875 mL: 0.85, 0.81, 0.80 (D:bbraun_space_ifu_shopify.pdf pp. 52 and 69). Another pump runs backwards and states -0.05 to 0.35 mL (D:fk_ifu_agilia_vp_4_3_de.pdf p. 96). A third states only upper limits of 0.45 and 0.95 mL at the lowest and highest alarm pressure (D:alaris_gp_user_manual_shopify.pdf DFU p. 36), which is no reduction. The manual prints one bolus column for all rates; taken against the alarm volumes at 1 or 100 mL/h the share is 0.73 to 0.82. (Changed after the review of 21.12.2026, research/notes/R2_review.md.)"
+  dist: {type: uniform, low: 0.0, high: 0.85}
+pump_upstream_alarm_kPa:
+  value: -16.7
+  unit: kPa
+  label: standard
+  source: "Upstream occlusion alarm: '9 levels from -90 mmHg to -160 mmHg' (D:bbraun_space_ifu_shopify.pdf p. 69). Value: the middle, -125 mmHg."
+  dist: {type: uniform, low: -21.3, high: -12.0}
+pump_fill_range_kPa:
+  value: 10.0
+  unit: kPa
+  label: estimate
+  note: "Below the upstream alarm pressure the pumped flow falls to zero over this range (the tube no longer refills). Numerical closure; the pump has alarmed before it matters."
+
+# ---- end of the programmed volume
+pump_kvo_mLh:
+  value: 3.0
+  unit: mL/h
+  label: standard
+  source: "Keep-vein-open rate after the volume to be infused is reached: 3 mL/h for delivery rates of 10 mL/h and more (D:bbraun_space_ifu_shopify.pdf p. 68), 5 mL/h (D:alaris_gp_user_manual_shopify.pdf DFU p. 16), 1 mL/h by default (D:fk_ifu_agilia_vp_4_3_de.pdf p. 92). Never above the set rate."
+  dist: {type: discrete, values: [1.0, 3.0, 5.0]}
+pump_vtbi_rule:
+  value: nominal
+  label: estimate
+  note: "What the person programs as volume to be infused. nominal: the volume printed on the bag. until_empty: no volume limit, the pump runs until the bag is empty and alarms. No survey of this practice was found; a pump study reports about 15 percent of the bag volume not infused before staff were trained (research/prior_art.md, RIPE study 2023)."
+  dist: {type: discrete, values: [nominal, until_empty]}

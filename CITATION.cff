@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "InfusionSim: a research simulator of an intravenous infusion line"
+abstract: >-
+  A simulator of an intravenous infusion from the bag to the cannula tip, by gravity or with a volumetric pump:
+  hydraulics, drops, tube creep,
+  drug transport, a virtual patient with disturbances, a plug-in point for drip monitors and controllers, and an
+  uncertainty band from sourced parameters. Research tool. Nothing it produces is fit for clinical dosing
+  decisions.
+type: software
+version: "0.1.0"
+date-released: "2026-12-21"
+license: Apache-2.0
+repository-code: "https://github.com/Gluflex/infusionsim"
+authors:
+  - family-names: Catarci
+    given-names: Leandro
+    affiliation: "ETH Zürich"
+keywords:
+  - intravenous infusion
+  - gravity infusion
+  - drip chamber
+  - drug delivery
+  - uncertainty quantification
+  - simulation
+references:
+  - type: software
+    title: "Dripito: Open-Source IV Drip Flow Monitor (Rev-B)"
+    authors:
+      - family-names: Catarci
+        given-names: Leandro
+    year: 2026
+    doi: 10.5281/zenodo.20199232
+    repository-code: "https://github.com/Gluflex/dripito"
+  - type: thesis
+    title: "Development of Pediatric Intravenous Flow Rate Monitor for Humanitarian Settings"
+    authors:
+      - family-names: Catarci
+        given-names: Leandro
+    year: 2025
+    institution:
+      name: "ETH Zürich"
+    thesis-type: "Bachelor thesis"
+    doi: 10.3929/ethz-c-000782953

@@ -1,0 +1,4 @@
+name: dripito_case
+# 100 mL bag with a drug, 20 drops/mL set with a roller clamp, 24G cannula, 25 mL/h, no device.
+params: [params_base]
+set: {end_action: clamp, check_interval_min: 60}

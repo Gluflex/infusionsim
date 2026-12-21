@@ -1,0 +1,115 @@
+# TEMPLATE. This file holds NO measurement.
+#
+# Setup description of ONE tracer run on a gravity line, for validation/tracer_timecourse.py.
+# Protocol: docs/bench_protocol_tracer.md. Research tool. Nothing here is fit for clinical dosing decisions.
+#
+# How to use: copy this file to your own data folder (not into this folder), name it <run_id>.yaml, fill it in and
+# set is_template to false. One file per run. Leave a field empty (null) if you did not measure it: the script then
+# uses the model default for it and says so in its output. Do not type in a guess.
+# Units are in the key names. Heights are above the floor. Dates as DD.MM.YYYY.
+
+is_template: true             # set to false in your copy; the script refuses a file that still says true
+run_id: null                  # for example A_025_1: experiment letter, target rate in mL/h, repeat number
+date: null                    # DD.MM.YYYY
+operator: null
+
+experiment:
+  kind: null                  # step_in (line holds carrier, bag holds tracer) or washout (line holds tracer, bag holds carrier)
+  rate_target_mLh: null       # 10, 25 or 100
+  start_clock_time: null      # HH:MM:SS of t_s = 0 in the run file (the moment the clamp was opened)
+  end: drained                # drained: bag ran empty and the line was left open; clamped: the clamp was closed at the end
+  air_front_stop_note: null   # where the air stopped when the line drained (for example "at the roller clamp")
+  notes: null                 # anything that happened: bubbles, a touched tube, a missed fraction
+
+set:
+  type: null                  # maker and product name as printed on the package
+  lot: null                   # lot number as printed on the package
+  expiry: null
+  drop_factor_per_mL: null    # drops/mL printed on the package (20 or 60)
+  priming_volume_mL: null     # liquid in the primed set from spike to outlet tip: (mass primed - mass dry) / density
+  priming_volume_method: null # for example "set weighed dry and primed, same lot, 21 degC"
+
+tube:
+  length_m: null              # chamber outlet to the end of the tube (the connector to the cannula), tape measure
+  inner_diameter_mm: null     # from the mass of water per metre: d = sqrt(4 m / (pi rho L))
+  water_mass_per_metre_g: null    # the raw number behind inner_diameter_mm
+  inner_diameter_method: null     # for example "1.000 m piece of a set of the same lot, filled with water, weighed"
+  regulator_position_m: null  # chamber outlet to the regulator, along the tube
+  lowest_point_height_m: null # height of the lowest point of the tube loop above the floor
+  path_note: null             # how the tube runs: free hanging loop, coiled, lying on a table over x m
+
+chamber:
+  volume_mL: null             # internal volume of the drip chamber, by mass of water on a spare set
+  length_m: null              # drip tip to chamber outlet
+  fill_level_mm: null         # height of the liquid in the chamber above the chamber outlet, at the start
+  pool_volume_mL: null        # liquid in the chamber at that level, by mass on a spare set; if empty it is derived from the three fields above
+
+spike:
+  length_m: null              # bag outlet to drip tip
+  volume_mL: null             # liquid volume of spike and drip tube
+
+bag:
+  nominal_mL: null            # printed size
+  liquid_volume_mL: null      # liquid in the bag that hangs during the run, when the run starts: (mass full - mass empty) / density
+  mass_full_g: null           # bag with liquid, before spiking
+  mass_empty_g: null          # the same bag after the run, with what is left in it
+  liquid_height_m: null       # liquid surface above the bag outlet when the run starts
+  has_air: null               # true if air can follow the liquid into the chamber when the bag is empty
+
+heights:
+  bag_outlet_m: null          # bag outlet (where the spike enters) above the floor
+  outlet_m: null              # tip of the cannula (or the open tube end) above the floor
+
+cannula:
+  present: true               # false if the tube end is open
+  gauge: null                 # as printed, for example 24G
+  type_and_lot: null
+  length_mm: null             # as printed, or measured with a caliper
+  inner_diameter_mm: null     # from the data sheet of the maker; leave empty if not stated
+  hub_and_extension_volume_mL: null   # liquid volume of hub, connector and any extension piece, by mass
+
+regulator:
+  type: null                  # roller_clamp, pinch_valve, or a description
+  settings:                   # every time the regulator was set or touched, with the time in the run
+    - {t_s: 0, action: null}  # for example {t_s: 0, action: "set to 8.3 drops/min by drop count, done at 95 s"}
+
+room:
+  temperature_C_start: null
+  temperature_C_end: null
+  fluid_temperature_C: null   # temperature of the bag liquid, if measured
+
+fluid:
+  carrier: null               # water, saline_0_9, dextrose_5 or dextrose_10 (names of src/infusionsim/fluids.py)
+  carrier_batch_note: null    # one batch for the whole day: where it came from
+  carrier_density_g_mL: null  # mass of a known volume; used to turn outlet mass into volume
+  tracer_solution_density_g_mL: null   # the same for the tracer solution; the difference drives buoyancy
+
+tracer:
+  kind: null                  # for example "NaCl, table salt without additives", or the dye with its E number and maker
+  bag_concentration_g_L: null # from the masses weighed in
+  diffusivity_m2s: null       # molecular diffusivity of the tracer in water at the run temperature, FROM A SOURCE; leave empty if not looked up
+  diffusivity_source: null    # the source and what you read there
+
+measurement:
+  method: null                # inline (a reading at the outlet volume of each row) or fractions (each row is the mean of one collected fraction)
+  instrument: null            # maker, model, serial number
+  reading_unit: null          # unit of the tracer_reading column, for example mS/cm or absorbance
+  temperature_compensation: null   # setting of the meter: off, or the coefficient and reference temperature
+  detector_holdup_mL: null    # inline only: liquid volume between the outlet tip and the sensing point
+  dilution_note: null         # fractions only: how each fraction was diluted before reading
+  calibration_file: null      # file with the calibration mixtures and their readings
+  reading_carrier: null       # reading of plain carrier (c_rel = 0), before and after the run
+  reading_bag: null           # reading of a sample taken from the bag (c_rel = 1), before and after the run
+  u_c_rel_method: null        # how the uncertainty column of the run file was obtained
+  scale_model: null
+  scale_resolution_g: null
+  scale_check_note: null      # reference weight used, repeatability found
+  evaporation_g_per_h: null   # blank test of the collecting vessel
+  drop_counter: null          # true if drop times were recorded
+
+files:                        # names of the raw files of this run, in the same folder
+  run_csv: null
+  scale_log: null             # one reading per second
+  drop_times: null
+  fraction_table: null        # tube number, swap time, tare, gross mass, reading
+  photos_or_video: null

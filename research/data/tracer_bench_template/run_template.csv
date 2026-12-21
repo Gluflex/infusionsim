@@ -1,0 +1,23 @@
+# TEMPLATE. This file holds NO measurement.
+# Run file of ONE tracer run, for validation/tracer_timecourse.py. Protocol: docs/bench_protocol_tracer.md.
+# Copy it to your own data folder (not into this folder), name it <run_id>.csv and replace the placeholder rows.
+# Lines that start with # are skipped by the script. Decimal point, comma as separator, no thousands separator.
+#
+# Columns:
+#   t_s             time since the start of the run in seconds. t_s = 0 is the moment the clamp was opened.
+#   outlet_mass_g   mass that has left the outlet since t_s = 0, in grams (cumulative, never falls).
+#   tracer_reading  raw reading of the instrument, in the unit named in the setup file (measurement.reading_unit).
+#   c_rel           calibrated concentration divided by the reference concentration, 0 to 1.
+#                   step_in: reference = a sample from the tracer bag. washout: reference = the tracer solution that filled the line.
+#   u_c_rel         standard uncertainty of c_rel on the same scale. Must be above zero in every row.
+#   note            optional, free text without commas.
+#
+# measurement.method inline:    each row is a reading at that moment; outlet_mass_g is the scale reading at that moment.
+# measurement.method fractions: each row is one fraction. t_s and outlet_mass_g are the values at the END of the fraction.
+#                               c_rel is the mean of the fraction. The first fraction starts at t_s = 0 and mass 0;
+#                               every other fraction starts where the row before it ends. Do not leave a fraction out.
+#
+# The two rows below show the format only. They are placeholders, not measurements, and the script skips them.
+t_s,outlet_mass_g,tracer_reading,c_rel,u_c_rel,note
+# PLACEHOLDER, NOT A MEASUREMENT: 10.0,1.000,0.000,0.000,0.010,replace this row
+# PLACEHOLDER, NOT A MEASUREMENT: 20.0,2.000,0.000,0.000,0.010,replace this row

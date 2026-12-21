@@ -1,0 +1,330 @@
+# Component library: named sets, cannulas, bags, fluids and extension elements.
+#
+# A scenario can describe the line by name instead of by numbers:
+#
+#   line: {set: bd_42000_20gtt, cannula: bd_insyte_24g, bag: viaflex_100, fluid: saline_0_9}
+#
+# A component is a group of parameter entries that is laid over the base parameter file. Every entry has the
+# same fields as in params_base.yaml: value, unit, label (measured, standard, derived, estimate, choice), source,
+# note, dist. "include" takes entries unchanged from another parameter file of this folder, so that a number is
+# written down in one place only.
+#
+# Read levels: several values come from manufacturer pages that were read through a summarising fetch tool or
+# only as a search snippet. The source text of each entry says so. Such a value is not verified.
+# N: stands for research/notes/ and D: for research/data/.
+# Research tool. Nothing here is fit for clinical dosing decisions.
+
+set:
+  volumed_20gtt:
+    title: "Volumed gravity set with roller clamp, 2200 mm tubing"
+    about: "The set of the Donders 2021 bench, on which the creep law of this model was calibrated. This is the set the base parameter file describes."
+    use: "Gravity infusion. The creep data were taken at 21 and 100 mL/h."
+    params:
+      tube_len_m:
+        value: 2.2
+        unit: m
+        label: standard
+        source: "'Ø 3x4.1 Tubing DEHP Free PVC - 2200 mm' (Donders 2021 Appendix B, D:dropadjust_thesis/README.md)."
+      tube_id_mm:
+        value: 2.85
+        unit: mm
+        label: estimate
+        note: "The set states a 3.0 mm bore ('Ø 3x4.1') and a priming volume of 16 mL; a 3.0 mm tube of 2200 mm alone holds 15.6 mL. Same value and range as in params_base.yaml, where the disagreement is described."
+        dist: {type: uniform, low: 2.6, high: 3.1}
+  bd_42000_20gtt:
+    title: "BD 42000 gravity set, 20 drops/mL, 264 cm, roller clamp, no filter"
+    about: "Length and priming volume from the manufacturer page. The bore is not stated; it is derived here from the priming volume."
+    use: "Gravity infusion, adults and children. Drop volume, creep and chamber values are those of the base file, not of this set."
+    params:
+      drop_factor_nominal:
+        value: 20.0
+        unit: drops/mL
+        label: standard
+        source: "BD product page 42000: 'Drop factor': '20' (read through a fetch summary, not checked on raw text, N:E2_hardware_parameters.md section 3.2)."
+      tube_len_m:
+        value: 2.64
+        unit: m
+        label: standard
+        source: "BD product page 42000: 'Approximate length': '264 cm' (read through a fetch summary, not checked on raw text, N:E2_hardware_parameters.md section 3.2)."
+      tube_id_mm:
+        value: 2.65
+        unit: mm
+        label: estimate
+        note: "Derived from 'Approximate priming volume': '17 mL' over 264 cm. If the 17 mL are the tube alone the bore is 2.86 mm; if they include the spike, the chamber pool and the hub of this model it is 2.44 mm (docs/validation.md case 7). No source says which. The value is the middle and the range covers both readings."
+        dist: {type: uniform, low: 2.4, high: 2.9}
+  intrafix_safeset_180:
+    title: "B. Braun Intrafix Safeset, 180 cm gravity set"
+    about: "The gravity set of Bolla 2020, where the liquid left in the set after an infusion was measured as 11.33 mL (10.82 to 12.11 mL). Length from that paper; the bore is derived from the measured volume."
+    use: "Gravity infusion on adult wards in the source. The drop factor is not stated in the source that was read; the base value of 20 drops/mL is kept."
+    params:
+      tube_len_m:
+        value: 1.80
+        unit: m
+        label: standard
+        source: "'This is a gravity drip infusion set, manufactured by B. Braun Medical Ltd, which is 180 cm long' (Bolla 2020, full text, N:B_problem_size.md)."
+      tube_id_mm:
+        value: 2.6
+        unit: mm
+        label: estimate
+        note: "Derived from the residual volume measured by Bolla 2020, 11.33 mL (range 10.82 to 12.11). If that volume is the tube alone the bore is 2.83 mm; if it includes the spike, the chamber pool and the hub of this model it is 2.19 mm at the old pool volume of 4.0 mL (docs/validation.md case 7). The authors say the residual volume depends on technique. The range covers both readings."
+        dist: {type: uniform, low: 2.2, high: 2.9}
+  generic_60gtt:
+    title: "Microdrip set, 60 drops/mL (three sets of Leetang 2013)"
+    about: "Drop volume and its rate dependence from three 60 drops/mL sets. Tubing, regulator and creep are those of the base file, because no data for a microdrip set were found."
+    use: "Small children and low rates. Drop volume data: 10 to 120 mL/h, water."
+    include: {file: overlay_microdrip_60, keys: [drop_factor_nominal, drop_vol_uL, drop_rate_slope, r_drip_ref, p_cap_Pa]}
+  bd_42434e_60gtt:
+    title: "BD 42434E gravity set, 60 drops/mL, 264 cm, three Y-sites"
+    about: "Length from the manufacturer page. Its stated priming volume of 23 mL is more than a tube of this length holds at any plausible bore; the three Y-sites and the chamber are not modelled as volumes. Drop values as for generic_60gtt."
+    use: "Small children and low rates. The dose left in this set is understated by the model, because the Y-site volumes are missing."
+    include: {file: overlay_microdrip_60, keys: [drop_factor_nominal, drop_vol_uL, drop_rate_slope, r_drip_ref, p_cap_Pa]}
+    params:
+      tube_len_m:
+        value: 2.64
+        unit: m
+        label: standard
+        source: "BD product page 42434E: 'Approximate length': '264 cm'; 'Approximate priming volume': '23 mL'; 'Number of Y-sites': '3' (read through a fetch summary, not checked on raw text, N:E2_hardware_parameters.md section 3.2)."
+  revb_bench_20gtt:
+    title: "The 20 drops/mL set of the Dripito Rev-B bench (drop volume measured)"
+    about: "Drop volume and its rate dependence from 16 gravimetric runs with water on one set. Tubing was not recorded; base values are kept."
+    use: "Use when the question is about that one set. It says nothing about another set type or lot."
+    include: {file: overlay_revb_set, keys: [drop_vol_uL, drop_rate_slope]}
+
+cannula:
+  bd_insyte_24g:
+    title: "BD Insyte Autoguard 24G x 0.75 in (19 mm)"
+    about: "The cannula of the base parameter file."
+    use: "Infants and children; small or fragile veins."
+    include: {file: params_base, keys: [can_id_mm, can_len_mm, can_k_quad]}
+  bd_insyte_22g:
+    title: "BD Insyte Autoguard 22G x 1.00 in (25 mm)"
+    about: "All three values rest on a search snippet of the manufacturer page; the page itself was not opened."
+    use: "Children and adults."
+    params:
+      can_id_mm:
+        value: 0.648
+        unit: mm
+        label: estimate
+        note: "BD product page 381423, 'Catheter Inner Diameter (I.D.) Size 0.648 mm' (search snippet only, page not opened, N:E2_hardware_parameters.md section 3.3). Not verified."
+        dist: {type: uniform, low: 0.60, high: 0.67}
+      can_len_mm:
+        value: 25.4
+        unit: mm
+        label: estimate
+        note: "1.00 in by the product name (search snippet only, N:E2_hardware_parameters.md section 3.3). Not verified."
+      can_k_quad:
+        value: 1.9e16
+        unit: Pa s2/m6
+        label: estimate
+        note: "Quadratic loss fitted like the 24G value in params_base.yaml: the cannula passes the stated gravity flow of 35 mL/min (search snippet only) at a head of 1000 mm of water at 22 degC (ISO 10555-5:1996 Annex B; BD does not state its test method), after subtracting the Poiseuille loss of the bore (5.5e9 Pa s/m3). Inputs not verified."
+        dist: {type: lognormal, median: 1.9e16, gsd: 1.5}
+  terumo_surflo_24g:
+    title: "Terumo Surflo 24G x 19 mm"
+    about: "All values rest on search snippets of listings; no manufacturer table was opened. Its bore differs from the BD 24G (0.47 against 0.521 mm)."
+    use: "Infants and children."
+    params:
+      can_id_mm:
+        value: 0.47
+        unit: mm
+        label: estimate
+        note: "Listings of Terumo Surflo 24G: inner diameter 0.47 mm (search snippet paraphrase only, N:E2_hardware_parameters.md section 3.3). Not verified."
+        dist: {type: uniform, low: 0.44, high: 0.50}
+      can_len_mm:
+        value: 19.0
+        unit: mm
+        label: estimate
+        note: "Same listings: length 19 mm (search snippet only). Not verified."
+      can_k_quad:
+        value: 9.6e16
+        unit: Pa s2/m6
+        label: estimate
+        note: "Quadratic loss fitted like the 24G value in params_base.yaml, to the listed flow of 15 mL/min (search snippet only) at a head of 1000 mm of water at 22 degC, after subtracting the Poiseuille loss of the bore (1.5e10 Pa s/m3). Inputs not verified, test method of the maker not known."
+        dist: {type: lognormal, median: 9.6e16, gsd: 1.5}
+
+bag:
+  viaflex_50:
+    title: "Baxter Viaflex bag, labelled 50 mL"
+    use: "Small volumes for children."
+    params:
+      bag_nominal_mL: {value: 50.0, unit: mL, label: choice, source: "Component: 50 mL bag."}
+      bag_overfill_mL:
+        value: 8.0
+        unit: mL
+        label: standard
+        source: "Viaflex 50 mL: overfill 8 mL, fill range 53 to 63 mL (CCMB bag volume table, which cites a Baxter document that was not opened; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 3.0, high: 13.0}
+      bag_fluid_height_m:
+        value: 0.09
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.06, high: 0.12}
+  viaflex_100:
+    title: "Baxter Viaflex bag, labelled 100 mL"
+    about: "The bag of the base parameter file."
+    use: "Intermittent infusions."
+    include: {file: params_base, keys: [bag_nominal_mL, bag_overfill_mL, bag_fluid_height_m]}
+  viaflex_250:
+    title: "Baxter Viaflex bag, labelled 250 mL"
+    use: "Intermittent infusions and maintenance fluid."
+    params:
+      bag_nominal_mL: {value: 250.0, unit: mL, label: choice, source: "Component: 250 mL bag."}
+      bag_overfill_mL:
+        value: 25.0
+        unit: mL
+        label: standard
+        source: "Viaflex 250 mL: overfill 25 mL, fill range 265 to 285 mL (CCMB bag volume table, which cites a Baxter document that was not opened; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 15.0, high: 35.0}
+      bag_fluid_height_m:
+        value: 0.15
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.10, high: 0.20}
+  viaflex_500:
+    title: "Baxter Viaflex bag, labelled 500 mL"
+    use: "Maintenance fluid, adults and children."
+    params:
+      bag_nominal_mL: {value: 500.0, unit: mL, label: choice, source: "Component: 500 mL bag."}
+      bag_overfill_mL:
+        value: 48.0
+        unit: mL
+        label: standard
+        source: "Viaflex 500 mL: overfill 48 mL, fill range 530 to 565 mL (CCMB bag volume table, which cites a Baxter document that was not opened; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 30.0, high: 65.0}
+      bag_fluid_height_m:
+        value: 0.20
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.14, high: 0.26}
+  viaflex_1000:
+    title: "Baxter Viaflex bag, labelled 1000 mL"
+    use: "Maintenance fluid, adults."
+    params:
+      bag_nominal_mL: {value: 1000.0, unit: mL, label: choice, source: "Component: 1000 mL bag."}
+      bag_overfill_mL:
+        value: 50.0
+        unit: mL
+        label: standard
+        source: "Viaflex 1000 mL: overfill 50 mL, fill range 1030 to 1070 mL (CCMB bag volume table, which cites a Baxter document that was not opened; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 30.0, high: 70.0}
+      bag_fluid_height_m:
+        value: 0.26
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.18, high: 0.34}
+  freeflex_100:
+    title: "Fresenius Kabi freeflex+ bag, labelled 100 mL"
+    use: "Intermittent infusions."
+    params:
+      bag_nominal_mL: {value: 100.0, unit: mL, label: choice, source: "Component: 100 mL bag."}
+      bag_overfill_mL:
+        value: 9.0
+        unit: mL
+        label: standard
+        source: "freeflex+ 100 mL: overfill 9 mL, fill range 104 to 114 mL (CCMB bag volume table, which cites the manufacturer website; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 4.0, high: 14.0}
+  freeflex_250:
+    title: "Fresenius Kabi freeflex+ bag, labelled 250 mL"
+    use: "Intermittent infusions and maintenance fluid."
+    params:
+      bag_nominal_mL: {value: 250.0, unit: mL, label: choice, source: "Component: 250 mL bag."}
+      bag_overfill_mL:
+        value: 16.0
+        unit: mL
+        label: standard
+        source: "freeflex+ 250 mL: overfill 16 mL, fill range 261 to 271 mL (CCMB bag volume table, which cites the manufacturer website; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 11.0, high: 21.0}
+      bag_fluid_height_m:
+        value: 0.15
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.10, high: 0.20}
+  freeflex_500:
+    title: "Fresenius Kabi freeflex+ bag, labelled 500 mL"
+    use: "Maintenance fluid, adults and children."
+    params:
+      bag_nominal_mL: {value: 500.0, unit: mL, label: choice, source: "Component: 500 mL bag."}
+      bag_overfill_mL:
+        value: 28.0
+        unit: mL
+        label: standard
+        source: "freeflex+ 500 mL: overfill 28 mL, fill range 520 to 535 mL (CCMB bag volume table, which cites the manufacturer website; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 20.0, high: 35.0}
+      bag_fluid_height_m:
+        value: 0.20
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.14, high: 0.26}
+  freeflex_1000:
+    title: "Fresenius Kabi freeflex+ bag, labelled 1000 mL"
+    use: "Maintenance fluid, adults."
+    params:
+      bag_nominal_mL: {value: 1000.0, unit: mL, label: choice, source: "Component: 1000 mL bag."}
+      bag_overfill_mL:
+        value: 42.0
+        unit: mL
+        label: standard
+        source: "freeflex+ 1000 mL: overfill 42 mL, fill range 1032 to 1053 mL (CCMB bag volume table, which cites the manufacturer website; raw text of the table read, N:E2_hardware_parameters.md section 3.1)."
+        dist: {type: uniform, low: 32.0, high: 53.0}
+      bag_fluid_height_m:
+        value: 0.26
+        unit: m
+        label: estimate
+        note: "Height of the liquid in the full hanging bag above its outlet. No bag dimension was found in any source; a guess."
+        dist: {type: uniform, low: 0.18, high: 0.34}
+
+# Fluids: density and viscosity against temperature are in src/infusionsim/fluids.py (water: Kestin 1978
+# Table 2; saline and dextrose: derived from Comesana 2003, see the docstring there). A fluid component only
+# selects one of them by name.
+fluid:
+  water:
+    title: "Water"
+    use: "Bench experiments."
+    params:
+      fluid: {value: water, unit: "", label: choice, source: "Component: carrier fluid, properties in src/infusionsim/fluids.py."}
+  saline_0_9:
+    title: "Sodium chloride 0.9 %"
+    use: "Carrier fluid of the base parameter file."
+    params:
+      fluid: {value: saline_0_9, unit: "", label: choice, source: "Component: carrier fluid, properties in src/infusionsim/fluids.py."}
+  dextrose_5:
+    title: "Dextrose (glucose) 5 %"
+    use: "Carrier fluid. 15 % more viscous than water at 20 degC by the table in fluids.py."
+    params:
+      fluid: {value: dextrose_5, unit: "", label: choice, source: "Component: carrier fluid, properties in src/infusionsim/fluids.py."}
+  dextrose_10:
+    title: "Dextrose (glucose) 10 %"
+    use: "Carrier fluid. 33 % more viscous than water at 20 degC by the table in fluids.py."
+    params:
+      fluid: {value: dextrose_10, unit: "", label: choice, source: "Component: carrier fluid, properties in src/infusionsim/fluids.py."}
+
+# Extension elements sit in series between the tube of the set and the hub of the cannula. Each has a liquid
+# volume, a flow resistance at 1 mPa s and a mixing type (plug: first in, first out; mixed: well mixed).
+# Only one element with a sourced volume was found. No volume was found for an in-line filter or a needle-free
+# connector (N:E2_hardware_parameters.md section 3.4); define your own element in the scenario file and label
+# its numbers (docs/components.md).
+extension:
+  pe_line_100cm:
+    title: "PE extension line, 100 cm, bore 1.0 mm (Vygon Lectro-cath 1155.10)"
+    use: "Any line that needs reach. Its narrow bore adds more resistance than a 24G cannula."
+    element:
+      vol_mL:
+        value: 1.1
+        unit: mL
+        label: standard
+        source: "'extension lines in PE (Lectro-cath, réf. 1155.10, Vygon, L. 100 cm, Ø 1.0 x 2.0 mm, Vol. 1.1 mL)' (Maiguy-Foinard 2016, PLoS One 11:e0154917, full text, N:E2_hardware_parameters.md section 3.4)."
+      r_ref:
+        value: 4.07e10
+        unit: Pa s/m3
+        label: derived
+        source: "Poiseuille resistance of a 1.0 mm bore over 100 cm at 1 mPa s, 8 mu L / (pi a^4). Bore and length from the same source as the volume. Connectors not included."
+      mixing:
+        value: plug
+        unit: ""
+        label: estimate
+        note: "A narrow tube is treated as plug flow. Doesburg 2020 found a 1.13 mm line closer to plug flow than to laminar flow with molecular diffusion (docs/validation.md case 6)."

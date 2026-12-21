@@ -1,0 +1,47 @@
+figure,printed_page,pdf_page,experiment,device,window,run_or_hour,mean_flow_rate_accuracy_error_pct,how_read
+Figure 28,20,27,material,plastic wheel 14 mm,50 min,1,52,bar label read from rendered page
+Figure 28,20,27,material,plastic wheel 14 mm,50 min,2,59.5,bar label read from rendered page
+Figure 28,20,27,material,plastic wheel 14 mm,50 min,3,60.9,bar label read from rendered page
+Figure 28,20,27,material,plastic wheel 14 mm,50 min,4,56.3,bar label read from rendered page
+Figure 28,20,27,material,steel wheel 14 mm,50 min,1,45.1,bar label read from rendered page
+Figure 28,20,27,material,steel wheel 14 mm,50 min,2,40.7,bar label read from rendered page
+Figure 28,20,27,material,steel wheel 14 mm,50 min,3,47.4,bar label read from rendered page
+Figure 28,20,27,material,steel wheel 14 mm,50 min,4,47,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 14 mm,50 min,1,45.1,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 14 mm,50 min,2,40.7,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 14 mm,50 min,3,47.4,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 14 mm,50 min,4,47,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 44 mm,50 min,1,36.5,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 44 mm,50 min,2,51.7,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 44 mm,50 min,3,44,bar label read from rendered page
+Figure 31,22,29,shape2,steel pincher 44 mm,50 min,4,47,bar label read from rendered page
+Figure 32,22,29,contact_area,plastic wheel 14 mm,50 min,1,52,bar label read from rendered page
+Figure 32,22,29,contact_area,plastic wheel 14 mm,50 min,2,59.5,bar label read from rendered page
+Figure 32,22,29,contact_area,plastic wheel 14 mm,50 min,3,60.9,bar label read from rendered page
+Figure 32,22,29,contact_area,plastic wheel 14 mm,50 min,4,56.3,bar label read from rendered page
+Figure 32,22,29,contact_area,roller clamp (plastic wheel with tapered groove housing),50 min,1,38.4,bar label read from rendered page
+Figure 32,22,29,contact_area,roller clamp (plastic wheel with tapered groove housing),50 min,2,33.7,bar label read from rendered page
+Figure 32,22,29,contact_area,roller clamp (plastic wheel with tapered groove housing),50 min,3,34.1,bar label read from rendered page
+Figure 32,22,29,contact_area,roller clamp (plastic wheel with tapered groove housing),50 min,4,34.2,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,roller clamp,60 min,1,27.3,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,roller clamp,60 min,2,21.8,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,roller clamp,60 min,3,22.7,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,roller clamp,60 min,4,22.2,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,DropAdjust prototype,60 min,1,4.9,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,DropAdjust prototype,60 min,2,3,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,DropAdjust prototype,60 min,3,1.9,bar label read from rendered page
+Figure 42,30,37,dropadjust_short,DropAdjust prototype,60 min,4,8.1,bar label read from rendered page
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,hour 1,1,15.2,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,hour 2,2,22.7,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,hour 3,3,22.7,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,hour 4,4,25.9,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,hour 5,5,25.9,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,hour 6,6,27,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,roller clamp,overall 6 h,overall,23.2,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,hour 1,1,10.9,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,hour 2,2,6.1,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,hour 3,3,5.2,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,hour 4,4,4.7,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,hour 5,5,4.2,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,hour 6,6,3.7,bar label read from rendered page and text layer
+Figure 44,31,38,dropadjust_long_21mlh,DropAdjust prototype,overall 6 h,overall,5.8,bar label read from rendered page and text layer
