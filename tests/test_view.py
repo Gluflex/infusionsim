@@ -40,5 +40,7 @@ def test_trace_carries_the_run(tmp_path):
     index = write_view(tr, tmp_path / "view")
     assert index.is_file()
     assert (index.parent / "vendor" / "three.module.js").is_file()
+    head = (index.parent / "assets" / "patient_head.glb").read_bytes()
+    assert head[:4] == b"glTF" and int.from_bytes(head[8:12], "little") == len(head)
     back = json.loads((index.parent / "trace.json").read_text(encoding="utf-8"))
     assert len(back["frames"]) == len(tr["frames"])

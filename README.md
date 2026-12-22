@@ -153,9 +153,12 @@ infusionsim view --list-setups
 ```
 
 The view adds no physics. Shapes, the path of the tube, the patient and how a falling drop looks are display only
-and are labelled so in the view; the constants of the drop display, each with its source or the word estimate, are
+and are labelled so in the view (the list is in `docs/limitations.md`; the head of the patient is generated from
+CC0 material of the MakeHuman project, see `NOTICE`); the constants of the drop display, each with its source or the word estimate, are
 in `DROP_DISPLAY` in `src/infusionsim/view.py`. The setups (roller clamp, Dripito v1 to v3, hospital pump, a
-low-cost pump that was never measured: 9 of its 13 values are estimates) are defined in `src/infusionsim/data/setups.yaml`. The 3D
+low-cost pump that was never measured: 9 of its 13 values are estimates) are defined in `src/infusionsim/data/setups.yaml`. One
+more setup, `dripito_v3_firmware`, shows the real v3 firmware driving the valve; it needs a local Dripito v3 bench
+checkout, which is not published, and says so when the bench is absent (`docs/dripito_adapter.md`, section 7.5). The 3D
 library three.js (MIT licence) is included, so the view works without an internet connection.
 
 ## Reproduce the results

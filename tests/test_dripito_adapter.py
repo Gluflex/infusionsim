@@ -107,6 +107,31 @@ def _snapshot(root):
 
 
 @needs_bench
+def test_firmware_trace_for_the_view(tmp_path):
+    from infusionsim.view import record_setup, write_view
+    before = _snapshot(BENCH)
+    try:
+        tr = record_setup("dripito_v3_firmware", "none", seed=3, frame_s=10.0, duration_s=120.0, out_dir=tmp_path / "fw")
+    except A.AdapterUnavailable as e:
+        pytest.skip(f"no usable firmware DLL: {e}")
+    f = tr["frames"]
+    assert tr["device"] == "dripito_v3_firmware" and tr["source"] == "gravity" and tr["setup"]["key"] == "dripito_v3_firmware"
+    # the first frame when the firmware enters RUN (1 s after time 0), then every 10 s, then the last record
+    assert 12 <= len(f) <= 14 and 0.9 < f[0]["t"] < 1.2 and f[-1]["t"] > 118.0
+    assert all(b["t"] > a["t"] for a, b in zip(f, f[1:]))
+    # drops are counted from the origin, by the line and by the firmware
+    n = len(tr["drops"]["t"])
+    assert n >= 10 and min(tr["drops"]["t"]) >= 0.0 and f[-1]["n_drops"] == n
+    assert 0.9 * n <= f[-1]["n_detected"] <= n + 1
+    v_fw, rate_fw = f[-1]["est"]["dripito_v3_firmware"]
+    assert 0.3 < v_fw < 2.0 and f[0]["est"]["dripito_v3_firmware"][0] <= v_fw
+    assert tr["firmware"]["start_up_s"] > 30.0 and tr["firmware"]["drops_before_origin"] >= 0
+    assert 1.0 < f[-1]["valve_mm"] < 1.5                                            # pincher distance of the bench valve
+    assert (write_view(tr, tmp_path / "view")).exists()
+    assert _snapshot(BENCH) == before, "a file in the bench folder changed"
+
+
+@needs_bench
 def test_firmware_runs_against_gravityline(tmp_path):
     before = _snapshot(BENCH)
     p = _params()

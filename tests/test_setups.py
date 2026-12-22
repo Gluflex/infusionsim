@@ -10,18 +10,22 @@ from infusionsim.adapters.dripito_versions import DripitoV1, DripitoV2, load_val
 from infusionsim.devices import DEVICES, Device, Observation
 from infusionsim.patient import load_disturbances, make_event
 from infusionsim.sim import run
-from infusionsim.view import load_setups, record_setup, serve, setup_scenario
+from infusionsim.view import _api, load_setups, record_setup, serve, setup_scenario
 
 
 def test_catalogue_is_complete():
     cat = load_setups()
-    assert list(cat["setups"]) == ["roller_clamp", "dripito_v1", "dripito_v2", "dripito_v3", "volumetric_pump",
-                                   "lowcost_pump"]
+    assert list(cat["setups"]) == ["roller_clamp", "dripito_v1", "dripito_v2", "dripito_v3", "dripito_v3_firmware",
+                                   "volumetric_pump", "lowcost_pump"]
     lib = load_disturbances()
     for d in cat["disturbances"].values():
         for e in d["events"]:
             assert e["name"] in lib
-    for key in cat["setups"]:
+    for key, s in cat["setups"].items():
+        if s.get("needs"):                         # not run by the simulator alone, see the test below
+            with pytest.raises(ValueError, match="not run by the simulator alone"):
+                setup_scenario(key, "bad_day")
+            continue
         sc = setup_scenario(key, "bad_day")
         assert sc.params.nominal()["rate_mLh"] > 0
         for m in sc.monitors:
@@ -111,6 +115,29 @@ def test_pump_without_pressure_sensor_keeps_turning():
     b = run(without, events=list(kink), t_max_s=1500.0)
     assert any("occlusion_downstream" in name for _, name in a.alarms)
     assert not any("occlusion" in name for _, name in b.alarms)
+
+
+def test_firmware_setup_says_what_it_needs_when_the_bench_is_absent(tmp_path, monkeypatch):
+    from infusionsim.adapters import dripito_v3 as A
+    listed = {s["key"]: s for s in _api(str(tmp_path), "/api/setups", {})["setups"]}
+    assert listed["dripito_v3_firmware"]["needs"] == "dripito_v3_bench" and listed["roller_clamp"]["needs"] is None
+    assert "DRIPITO_V3_BENCH" in listed["dripito_v3_firmware"]["about"]
+    # with no bench the run stops before anything is loaded, with a message a person can act on
+    monkeypatch.delenv("DRIPITO_V3_BENCH", raising=False)
+    monkeypatch.setattr(A, "DEFAULT_BENCH", tmp_path / "no_bench_here")
+    with pytest.raises(A.AdapterUnavailable, match="DRIPITO_V3_BENCH") as e:
+        record_setup("dripito_v3_firmware", "none", out_dir=tmp_path / "fw")
+    assert "not published" in str(e.value) and not (tmp_path / "fw").exists()
+    # the view server hands that text to the page
+    httpd, url = serve(tmp_path, port=0, open_browser=False, block=False)
+    try:
+        with pytest.raises(urllib.error.HTTPError) as he:
+            urllib.request.urlopen(url.rsplit("/", 1)[0] + "/api/run?setup=dripito_v3_firmware", timeout=30)
+        body = json.load(he.value)
+        assert he.value.code == 400 and body["error"].startswith("AdapterUnavailable") and "DRIPITO_V3_BENCH" in body["error"]
+    finally:
+        threading.Thread(target=httpd.shutdown).start()
+        httpd.server_close()
 
 
 def test_view_server_runs_a_setup(tmp_path):

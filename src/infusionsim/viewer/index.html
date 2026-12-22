@@ -123,7 +123,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
-import { MAT, setupLook, buildRoom, buildPole, buildScale, buildBag, buildChamber, buildRegulator, buildPump, buildPatient, catenaryPoints } from './models.js';
+import { MAT, setupLook, buildRoom, buildPole, buildScale, buildBag, buildChamber, buildRegulator, buildPump, buildLowcostPump, buildPatient, loadHeadModel, catenaryPoints } from './models.js';
 
 const $ = (id) => document.getElementById(id);
 const G = 9.80665;
@@ -196,6 +196,8 @@ try {
 const F = T.frames, D = T.drops, GEO = T.geom, DD = T.drop_display;
 const tEnd = F[F.length - 1].t;
 const isPump = T.source === 'pump';
+// The low-cost pump of the setup list is drawn as a roller head on the gravity set (display only, see models.js).
+const isLowcost = isPump && !!T.setup && T.setup.key === 'lowcost_pump';
 const hasDevice = !T.device.startsWith('none') && !isPump;
 const vBag0 = F[0].v_bag;
 $('title').textContent = T.name;
@@ -228,13 +230,21 @@ const bag = buildBag(vBag0, T.bag_nominal_mL), bagGroup = bag.group;
 pole.group.position.set(bag.hangX - pole.HOOK_DX, 0, 0);
 const hasScale = F.some((f) => f.hook_g !== null && f.hook_g !== undefined);
 const scale = hasScale ? buildScale() : null;
-const ch = buildChamber(GEO, DD), chamberGroup = ch.group;
+// a set of 60 drops/mL or more drips from a thin needle; its radius is an estimate (DROP_DISPLAY in view.py)
+const NEEDLE = T.drop_factor >= 60;
+const TIP_R = NEEDLE ? (DD.microdrip_needle_radius_m || 0.6e-3) : DD.tip_radius_m;
+const ch = buildChamber(GEO, DD, NEEDLE), chamberGroup = ch.group;
 chamberGroup.position.y = -GEO.spike_len_m;             // origin of chamberGroup: the drip tip
 bagGroup.add(chamberGroup);
 const RCH = GEO.chamber_radius_m, HCH = GEO.chamber_len_m;
 const { pool, ripple, pendant, falling, dropMat, planes } = ch;
-const reg = isPump ? buildPump() : buildRegulator(hasDevice ? 'valve' : 'roller'), regGroup = reg.group;
-const pat = buildPatient(GEO);
+const reg = isPump ? (isLowcost ? buildLowcostPump(GEO) : buildPump()) : buildRegulator(hasDevice ? 'valve' : 'roller'), regGroup = reg.group;
+// height of the pump on the tube line: the model's distance from the chamber to the pump, along the tube
+const pumpY = (outletY) => outletY - GEO.reg_pos_m + (isLowcost ? reg.halfLen - reg.reach : 0);
+// ?head=code draws the head that is built in code (also used when the file is missing)
+const headModel = QUERY.get('head') === 'code' ? null : await loadHeadModel('assets/patient_head.glb');
+const pat = buildPatient(GEO, headModel);
+const ARM_REST = { site: pat.site().clone(), matrix: pat.foreMatrix().clone() };      // arm at rest, for the Cannula view
 scene.add(pole.group, bagGroup, regGroup, pat.group, pat.base);
 if (scale) scene.add(scale.group);
 if (isPump) document.getElementById('k_reg_label').textContent = 'Pump';
@@ -255,7 +265,7 @@ const armLift = (() => {
 const labels = [
   { text: 'Bag', get: () => bagGroup.localToWorld(new THREE.Vector3(bag.hangX + bag.W / 2 + 0.004, 0.024 + bag.H * 0.7, 0)) },
   { text: 'Drip chamber', get: () => chamberGroup.localToWorld(new THREE.Vector3(RCH + 0.014, -HCH * 0.8, 0)) },
-  { text: isPump ? (T.setup && T.setup.key === 'lowcost_pump' ? 'Low-cost pump (drawn as the hospital pump)' : 'Volumetric pump') : (hasDevice ? 'Pinch valve' : 'Roller clamp'), get: () => regGroup.localToWorld(reg.labelOffset.clone()) },
+  { text: isPump ? (isLowcost ? 'Low-cost roller pump (shape: display only)' : 'Volumetric pump') : (hasDevice ? 'Pinch valve' : 'Roller clamp'), get: () => regGroup.localToWorld(reg.labelOffset.clone()) },
   { text: 'Cannula in the vein', get: () => pat.site() },
 ].concat(scale ? [{ text: 'Load cell', get: () => scale.group.localToWorld(new THREE.Vector3(0.026, 0.05, 0)) }] : [])
   .map((l) => { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = l.text; $('labels').appendChild(el); return { ...l, el }; });
@@ -291,7 +301,7 @@ const CAPIL = Math.cbrt(T.sigma / T.rho);
 const RIPPLE_C = Math.sqrt(G * DD.ripple_wavelength_m / (2 * Math.PI) + 2 * Math.PI * T.sigma / (T.rho * DD.ripple_wavelength_m));
 const SPLASH_S = DD.crater_time_s + DD.column_time_s + 3 * DD.ripple_fade_s;
 let poolDepthNow = HCH, slowDet = null, tipOnNow = true;
-const tipR = (j) => Math.min(DD.tip_radius_m, 0.8 * dropR(j));
+const tipR = (j) => Math.min(TIP_R, 0.8 * dropR(j));
 const capH = (j) => DD.tip_cap_height_ratio * tipR(j);
 // centre depth of drop j at pinch-off: its bottom is the detachment length below the tip
 function detachY(j) {
@@ -313,7 +323,7 @@ function satState(j, t, poolDepth) {
 // the fast part around detachment (used above 10x).
 function tipShape(t, quasi) {
   const k = dropsBefore(t);
-  let bulb = null, thr = null, rec = null, bottom = 0, rt = DD.tip_radius_m, hc = 0;
+  let bulb = null, thr = null, rec = null, bottom = 0, rt = TIP_R, hc = 0;
   if (k < D.t.length) {
     const R1 = dropR(k);
     rt = tipR(k); hc = capH(k);
@@ -434,7 +444,15 @@ function buildTube(outlet, below, key) {
   const r = GEO.tube_od_m / 2, arm = pat.tubePoints();
   const pts = [outlet.clone(), below.clone()];
   let a0 = below, used = arm.len + outlet.distanceTo(below);
-  if (isPump) {
+  if (isLowcost) {
+    const yp = pumpY(outlet.y), top = yp + reg.reach;
+    if (outlet.y - 0.12 > top + 0.03) pts.push(new THREE.Vector3(0, outlet.y - 0.12, 0));
+    if (below.y > top + 0.05) pts.push(new THREE.Vector3(0, top + 0.025, 0));
+    pts.push(...reg.tubePath(yp));
+    a0 = new THREE.Vector3(0, yp - reg.reach - 0.03, 0);
+    pts.push(a0);
+    used = arm.len + GEO.reg_pos_m + reg.halfLen + 0.03;
+  } else if (isPump) {
     const yp = outlet.y - GEO.reg_pos_m;
     pts.push(new THREE.Vector3(0, outlet.y - 0.12, 0), new THREE.Vector3(0, yp + 0.1, 0), new THREE.Vector3(0, yp, 0), new THREE.Vector3(0, yp - 0.1, 0));
     a0 = new THREE.Vector3(0, yp - 0.125, 0);
@@ -476,11 +494,20 @@ const views = {
   whole: () => { const top = F[0].z_bag + (scale ? 0.42 : 0.3), d = 1.75 * top + 0.75; return { pos: [0.45 - 0.42 * d, 0.62 * top + 0.15 * d, -0.1 + 0.9 * d], tgt: [0.45, 0.5 * top + 0.05, -0.1] }; },
   chamber: () => { const p = chamberGroup.localToWorld(new THREE.Vector3(0, -HCH * 0.5, 0)); return { pos: [p.x + 0.05, p.y + 0.02, p.z + 0.2], tgt: [p.x, p.y, p.z] }; },
   drop: () => { const p = chamberGroup.localToWorld(new THREE.Vector3(0, -0.013, 0)); return { pos: [p.x + 0.022, p.y + 0.004, p.z + 0.07], tgt: [p.x, p.y, p.z] }; },
-  reg: () => { const p = regGroup.position, d = isPump ? 0.55 : 0.2; return { pos: [p.x + 0.3 * d, p.y + 0.12 * d, p.z + d], tgt: [p.x - (isPump ? 0.04 : 0), p.y, p.z] }; },
-  arm: () => { const p = pat.site(); return { pos: [p.x - 0.2, p.y + 0.21, p.z + 0.25], tgt: [p.x, p.y - 0.015, p.z - 0.03] }; },
+  reg: () => { const p = regGroup.position, d = isLowcost ? 0.42 : (isPump ? 0.55 : 0.2); return { pos: [p.x + 0.3 * d, p.y + 0.12 * d, p.z + d], tgt: [p.x - (isPump ? 0.04 : 0), p.y - (isLowcost ? 0.025 : 0), p.z] }; },
+  // defined for the arm at rest and carried along with the forearm, so that it shows the cannula in any pose
+  arm: () => {
+    const p = ARM_REST.site, step = new THREE.Matrix4().copy(ARM_REST.matrix).invert().premultiply(pat.foreMatrix());
+    const pos = new THREE.Vector3(p.x - 0.2, p.y + 0.21, p.z + 0.25).applyMatrix4(step), tgt = new THREE.Vector3(p.x, p.y - 0.015, p.z - 0.03).applyMatrix4(step);
+    return { pos: pos.toArray(), tgt: tgt.toArray() };
+  },
 };
+let viewName = 'whole';
+const foreSeen = new THREE.Matrix4(), foreStep = new THREE.Matrix4();
 function setView(name) {
   const v = views[name]();
+  viewName = name;
+  foreSeen.copy(pat.foreMatrix());
   camera.position.set(...v.pos);
   controls.target.set(...v.tgt);
   controls.update();
@@ -667,13 +694,25 @@ function update() {
   const lift = armLift[fr.i] + (armLift[i1] - armLift[fr.i]) * fr.w;
   pat.setHeight(zSite - lift, X_SITE);
   pat.setLift(lift);
+  // the Cannula view stays with the forearm, so the cannula is in the picture when the arm or the bed moves
+  if (viewName === 'arm') {
+    const m = pat.foreMatrix();
+    if (!m.equals(foreSeen)) {
+      foreStep.copy(foreSeen).invert().premultiply(m);
+      camera.position.applyMatrix4(foreStep);
+      controls.target.applyMatrix4(foreStep);
+      foreSeen.copy(m);
+    }
+  }
   bagGroup.updateMatrixWorld(true);
   const outlet = chamberGroup.localToWorld(v3.set(0, ch.outletY + 0.004, 0)).clone();
   const below = chamberGroup.localToWorld(v3.set(0, ch.outletY - 0.02, 0)).clone();
   buildTube(outlet, below, `${outlet.x.toFixed(3)}|${outlet.y.toFixed(3)}|${zSite.toFixed(3)}|${lift.toFixed(3)}`);
   colourTube(fr);
   if (isPump) {
-    regGroup.position.set(0, outlet.y - GEO.reg_pos_m, 0);
+    regGroup.position.set(0, pumpY(outlet.y), 0);
+    // display only: the model has no rotor; the drawn one turns with the delivered volume
+    if (isLowcost) reg.setRotor(2 * Math.PI * fr.L('v_del') * 1e-6 / reg.volPerTurn);
     reg.lamp.material.color.set(a.pump === 'stopped' ? 0xb00020 : (a.pump === 'kvo' ? 0xe68a00 : 0x2e7d32));
     reg.setScreen(a.pump || 'run', T.rate_mLh, a.est && a.est.pump_display ? a.est.pump_display[0] : null);
   } else {

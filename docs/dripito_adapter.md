@@ -272,6 +272,52 @@ Set in the adapter's own process, nothing written to v3:
   run (the copy is removed when the run closes the DLL).
 - No DLL is built: `runner.run` gets the DLL path, so `build.ensure_built()` is never called.
 
+### 7.5 The firmware run in the 3D view
+
+Added 22.12.2026. The setup `dripito_v3_firmware` of `src/infusionsim/data/setups.yaml` shows a firmware run in the
+3D view. The setup `dripito_v3` next to it still shows the controller model of the simulator.
+
+```
+set DRIPITO_V3_BENCH=<bench folder of a v3 checkout>
+infusionsim view --setup dripito_v3_firmware --disturbances typical
+```
+
+or from Python: `infusionsim.view.record_setup("dripito_v3_firmware", "typical")`, which calls
+`record_firmware`. The run can also be started from the setup list of the page. Without the bench the command stops
+with exit code 2 and the page shows `failed:` followed by the same text, which names the environment variable.
+
+How it is made: `run_firmware` and `LineHydraulics` take an optional `on_output(t, line, env, state)`, called at each
+record point (every `dt_out`, 2 s) once the bench has set its origin. `record_firmware` builds a frame of the
+trace there with the same code as for a simulator run and keeps one frame per `frame_s` (20 s) plus the last
+record. The callback only reads. Checked on 22.12.2026: a 120 s run with seed 3 gives the same 16 result arrays
+with the changed adapter as before the change, and the traces of three other setups are unchanged apart from the
+drop display constants, which were edited in the same work.
+
+What the view shows for this setup, and what to keep in mind:
+
+- Time 0 is the scenario origin of the bench, 1 s before the firmware enters RUN. The start-up before it (93 s in
+  the run below) is not shown, and the first frame is at 1.0 s, because the bench sets its origin when the firmware
+  enters RUN.
+- Volumes and the drug balance are the totals of the line and include the start-up (0.10 mL had passed the
+  cannula at time 0 in the run below). Drops are counted from time 0, by the line and by the firmware. The
+  firmware volume is its own total and includes the one drop it counted before time 0. `trace["firmware"]` holds
+  these amounts.
+- The valve number in the readout is the pincher-to-anvil distance of the bench valve model (section 4.1), not
+  the valve position of the controller model.
+- The firmware's drop count, its volume and rate and its alarms are read from the firmware log after the run and
+  laid onto the frames by time.
+- By default the view shows 30 min after the start-up (`duration_min` of the setup; `record_setup(...,
+  duration_s=...)` or `duration_min=` in the address `/api/run` changes it). The disturbances of a set that start
+  later are left out of the trace.
+
+Measured on 22.12.2026 (seed 1, disturbance set `typical`, one laptop): 89.6 s of wall time for the 30 min, the
+bench ran 21.2 times faster than real time (17.8 times in a 300 s run made earlier the same night). The trace
+has 91 frames and 248 drops; the firmware counted 248 drops from time 0, its volume at the end was 12.49 mL, and
+12.67 mL had passed the cannula. One run, no statement about the firmware beyond section 8.
+
+Tests: `tests/test_setups.py::test_firmware_setup_says_what_it_needs_when_the_bench_is_absent` (runs everywhere) and
+`tests/test_dripito_adapter.py::test_firmware_trace_for_the_view` (needs the bench, skipped without it).
+
 ## 8. What was verified (21.12.2026, seed 1 unless stated)
 
 Parameter set: `make_params(device={"type": "drop_rate_controller"})` as of 21.12.2026 01:53 (the full set is stored in
@@ -374,6 +420,7 @@ The example was run twice with unchanged parameters: both firmware runs gave the
 read from `runner.py` and `ui_operator.py`, the write guard, a short firmware run with RUN reached, firmware drop
 count at least 90 % of the line's, 0.2 to 2.0 mL in 120 s, and no file in the bench folder changed). With
 `DRIPITO_V3_BENCH` pointing to a folder that does not exist: 2 passed, 3 skipped with the missing paths named.
+Since 22.12.2026 the file has a sixth test, which also needs the bench (section 7.5).
 
 ### 8.6 The Dripito folder
 

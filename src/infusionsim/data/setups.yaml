@@ -33,6 +33,16 @@ setups:
     params: [params_base]
     device: {type: drop_rate_controller}
 
+  # Not run by the simulator alone: the real firmware (PC build) runs in the Dripito v3 bench loop against the
+  # line model (src/infusionsim/adapters/dripito_v3.py). `needs` marks such an entry; scripts that run every setup
+  # with sim.run leave it out. `duration_min` is the simulated time shown after the start-up of the firmware.
+  dripito_v3_firmware:
+    label: "Dripito v3 (real firmware in the bench loop)"
+    about: "The v3 firmware itself drives the pinch valve of the bench model on this line, in place of the controller model. Needs a local Dripito v3 bench checkout (environment variable DRIPITO_V3_BENCH), which is not published; without it the run fails with a message that says so. Shows the first 30 min after the start-up of the firmware and takes about 1.5 to 2 min to compute (measured on one laptop on 22.12.2026: 90 s, 18 to 21 times faster than real time)."
+    params: [params_base]
+    needs: dripito_v3_bench
+    duration_min: 30
+
   volumetric_pump:
     label: "Hospital volumetric pump"
     about: "Peristaltic pump with pressure and air monitoring on a pump set. Values from three operator manuals and one bench study."

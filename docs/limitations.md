@@ -95,9 +95,20 @@ No data were found for these parts, so nothing tests them:
 ## About the 3D view
 
 The view plays back numbers the model produced. Shapes, the path of the tube, the patient and the details of a
-falling drop are display only and are labelled so in the view. Nothing in the view is evidence. Known display
-defects: with the arm raised the "Cannula" camera shows the blanket; the 60 drops/mL chamber is drawn with the
-20 drops/mL tip; the low-cost pump is drawn as the hospital pump.
+falling drop are display only and are labelled so in the view. Nothing in the view is evidence.
+
+What is drawn without a number of the model behind it:
+
+- The low-cost pump is drawn as a roller head on the set. Its shape and every dimension are choices for the
+  drawing; no such pump was measured. The rotor turns with the delivered volume of the model, the model itself
+  has no rotor.
+- The 60 drops/mL chamber is drawn with a steel needle of 0.6 mm outer radius. No dimension was found in a
+  source; the value is the estimate of `research/notes/P_physics_check.md`, section 1.6.
+- The head of the patient is a file generated from CC0 material of the MakeHuman project
+  (`src/infusionsim/viewer/assets/README.md`). Age, face, hair and skin tone are choices for the drawing. The
+  arm, the hand and the body are built in code.
+- With the setup `dripito_v3_firmware` the first frame lies about 1 s after the start, because the bench sets
+  its time origin when the firmware enters RUN.
 
 ## Ranges of use
 

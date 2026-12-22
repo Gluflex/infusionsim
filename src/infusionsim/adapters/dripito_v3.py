@@ -222,7 +222,8 @@ class LineHydraulics:
     """
 
     def __init__(self, line: GravityLine, patient: Patient, *, p_occ_mm: float, p_contact_mm: float,
-                 pinch_c: float, roller_closed_at_start: bool = True, couple_tilt: bool = False, dt_out: float = 2.0):
+                 pinch_c: float, roller_closed_at_start: bool = True, couple_tilt: bool = False, dt_out: float = 2.0,
+                 on_output=None):
         self.line = line
         self.patient = patient
         self.cfg = SimpleNamespace(p_occ_mm=float(p_occ_mm), p_contact_mm=float(p_contact_mm), roller_clamp="open")
@@ -244,6 +245,11 @@ class LineHydraulics:
         self._next_rec = 0.0
         self._origin_rec = False
         self.rec: list[tuple] = []
+        # on_output(t, line, env, state): called at every record point once the bench has set its origin, with t
+        # in scenario time, as sim.run calls its on_output. The bench sets the origin when the firmware enters
+        # RUN, 1 s after time 0, so the first call is at about t = 1 s. It only reads; a run with it gives the
+        # same Result.
+        self.on_output = on_output
 
     # ---- read-only views in the bench's units (SI)
     @property
@@ -370,6 +376,12 @@ class LineHydraulics:
             self.rec.append((t_b, ln.v_del, ln.m_del, ln.v_dripped, len(ln.drop_times), ln.q_can, ln.q_in,
                              self._env.p_ven, p_mm, ln.reg.gap(), v.x if v else math.nan,
                              float(v.position) if v else math.nan, ln.v_liq, ln.p_b))
+            if self.on_output is not None and w is not None and w.origin_set:
+                # valve_x is the pincher-to-anvil distance of the bench valve model (mm). What only the firmware
+                # log holds (its drop count, its volume, its alarms) is not known here and is left empty.
+                self.on_output(t_b - w.t_origin, ln, self._env,
+                               {"valve_x": p_mm, "n_detected": None, "alarm_closed": bool(self.shut), "pump": None,
+                                "hook_g": None, "est": {}})
 
 
 # ------------------------------------------------------------------------------------------------ world
@@ -434,7 +446,7 @@ def run_firmware(p: dict, events: Iterable[Event] = (), seed: int = 0, duration_
                  dll: str | os.PathLike | None = None, fw_cfg: str | dict | None = "spring85",
                  pinch_c: float | None = None, bench_events: Iterable[dict] = (), world: dict | None = None,
                  roller_closed_at_start: bool = True, dt_out: float = 2.0, name: str | None = None,
-                 write_outputs: bool = True, verbose: bool = False) -> Result:
+                 write_outputs: bool = True, verbose: bool = False, on_output=None) -> Result:
     """Run the v3 firmware in the v3 bench loop with GravityLine and Patient as the line. Returns a sim.Result.
 
     p               infusionsim parameter values (scenario.make_params(...).nominal()); rate_mLh and
@@ -455,6 +467,12 @@ def run_firmware(p: dict, events: Iterable[Event] = (), seed: int = 0, duration_
     world           extra bench [world] keys (runner.World.DEFAULTS)
     roller_closed_at_start  True: no flow until the bench operator loads the tube (LOAD); False: the bench's
                     behaviour (roller clamp open from power-on, the tube counts as in the valve during the self-test)
+    on_output       on_output(t, line, env, state), called every dt_out once the bench has set its origin, as
+                    sim.run does. The start-up is left out, and the first call is at about t = 1 s, because the
+                    bench sets the origin when the firmware enters RUN. state: valve_x (pincher-to-anvil
+                    distance of the bench valve model, mm), alarm_closed; n_detected is None and est is empty,
+                    because the firmware's count and volume are only read from its log after the run. The
+                    callback only reads: the Result is the same with and without it.
     """
     t_wall0 = time.perf_counter()
     bench_dir = Path(bench_dir).resolve()
@@ -491,7 +509,8 @@ def run_firmware(p: dict, events: Iterable[Event] = (), seed: int = 0, duration_
 
     def make_hyd(wld):
         return LineHydraulics(line, patient, p_occ_mm=wld.valve.p_occ, p_contact_mm=wld.valve.od, pinch_c=pc,
-                              roller_closed_at_start=roller_closed_at_start, couple_tilt=couple_tilt, dt_out=dt_out)
+                              roller_closed_at_start=roller_closed_at_start, couple_tilt=couple_tilt, dt_out=dt_out,
+                              on_output=on_output)
 
     # ---- bench scenario (no TOML file)
     rate = float(p["rate_mLh"])

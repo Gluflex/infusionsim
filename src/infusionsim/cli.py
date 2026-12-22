@@ -116,13 +116,19 @@ def cmd_view(a) -> int:
     if a.list_setups:
         cat = load_setups()
         for k, v in cat["setups"].items():
-            print(f"{k:16s} {v['label']}\n{'':16s} {v['about']}")
+            mark = "  [not run by the simulator alone: needs a local Dripito v3 bench]" if v.get("needs") else ""
+            print(f"{k:20s} {v['label']}{mark}\n{'':20s} {v['about']}")
         print("Disturbance sets: " + ", ".join(cat["disturbances"]))
         return 0
     if a.setup:
         if a.scenario:
             raise SystemExit("give a scenario file or --setup, not both")
-        trace = record_setup(a.setup, a.disturbances, a.rate, seed=a.seed, frame_s=a.frame_s)
+        from .adapters.dripito_v3 import AdapterUnavailable
+        try:
+            trace = record_setup(a.setup, a.disturbances, a.rate, seed=a.seed, frame_s=a.frame_s)
+        except AdapterUnavailable as e:
+            print(e, file=sys.stderr)
+            return 2
     else:
         sc = _scenario(a.scenario)
         trace = record(sc.params.nominal(), events=sc.build_events(), device=sc.device, seed=a.seed,

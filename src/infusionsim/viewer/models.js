@@ -324,16 +324,19 @@ export function buildBag(v0, nominal) {
 }
 
 // ------------------------------------------------------------------ spike, drip chamber, drop sensor clip
-export function buildChamber(GEO, DD) {
+// needle: the set drips from a thin metal needle (60 drops/mL sets); its radius is DD.microdrip_needle_radius_m
+export function buildChamber(GEO, DD, needle = false) {
   const group = new THREE.Group();          // origin: the drip tip; tilt rotates this group
   const R = GEO.chamber_radius_m, HC = GEO.chamber_len_m, SL = GEO.spike_len_m;
   const NIP = 0.016;                         // taper and outlet nipple below the chamber
   // spike body (white), grip plate, vent, spike
-  const body = new THREE.LatheGeometry([
-    [0.0016, 0.0], [0.0021, 0.0035], [R + 0.0016, 0.0035], [R + 0.0016, 0.0075], [0.0062, 0.0085], [0.0062, 0.013],
+  const rn = DD.microdrip_needle_radius_m || 0.6e-3;
+  const body = new THREE.LatheGeometry((needle ? [[rn + 0.0002, 0.0024], [0.0026, 0.0024], [0.0030, 0.0035]] : [[0.0016, 0.0], [0.0021, 0.0035]]).concat([
+    [R + 0.0016, 0.0035], [R + 0.0016, 0.0075], [0.0062, 0.0085], [0.0062, 0.013],
     [0.0118, 0.0135], [0.0118, 0.0158], [0.0058, 0.0165], [0.0052, SL - 0.012], [0.0031, SL - 0.008], [0.0029, SL + 0.012], [0.0004, SL + 0.024],
-  ].map(([x, y]) => new THREE.Vector2(x, y)), 36);
+  ]).map(([x, y]) => new THREE.Vector2(x, y)), 36);
   const bodyMesh = mk(body, MAT.abs2);
+  if (needle) bodyMesh.add(at(mk(new THREE.CylinderGeometry(rn, rn, 0.0034, 16, 1, true), S('#cfd4d9', { metalness: 0.9, roughness: 0.25, side: THREE.DoubleSide })), 0, 0.0017, 0));
   const vent = mk(new THREE.CylinderGeometry(0.003, 0.003, 0.011, 14), MAT.abs);
   vent.rotation.z = Math.PI / 2;
   vent.position.set(-0.0095, 0.024, 0);
@@ -556,6 +559,123 @@ export function buildPump() {
   };
   setScreen('run', 0, null);
   return { group, lamp, setScreen, labelOffset: new V3(0.04, 0.06, 0) };
+}
+
+// ------------------------------------------------------------------ low-cost roller pump (origin on the tube line, at the height of the rotor)
+// Display only. The model describes this pump by a rate error, wear and the absence of pressure sensors
+// (overlay_pump_lowcost.yaml); it has no rotor, no rollers and no housing. What is drawn is one plausible
+// build: a stepper motor behind a rotor with three rollers that press the tube of the gravity set into a
+// U-shaped track. The tube runs half a turn round the rotor. Every dimension here is a choice for the drawing.
+export function buildLowcostPump(GEO) {
+  const group = new THREE.Group();
+  const od = GEO.tube_od_m, RT = 0.024, RB = 0.014, DX = 0.040;        // track radius, bend radius, rotor centre at x = -DX
+  const ZF = -0.006;                                                    // front face of the housing
+  const shellM = S('#dde1e4', { roughness: 0.72 });
+  const body = at(mk(new RoundedBoxGeometry(0.106, 0.158, 0.05, 4, 0.008), shellM), -0.0455, -0.027, ZF - 0.025);
+  // U-shaped track that the rollers press the tube against
+  const ri = RT + od / 2 + 0.0003, ro = ri + 0.006, x1 = 0.014;
+  const track = new THREE.Shape();
+  track.moveTo(x1, ro);
+  track.absarc(0, 0, ro, Math.PI / 2, 1.5 * Math.PI, false);
+  track.lineTo(x1, -ro); track.lineTo(x1, -ri);
+  track.absarc(0, 0, ri, 1.5 * Math.PI, Math.PI / 2, true);
+  track.lineTo(x1, ri); track.lineTo(x1, ro);
+  const trackMesh = at(mk(new THREE.ExtrudeGeometry(track, { depth: 0.0105, bevelEnabled: false, curveSegments: 40 }), S('#c9ced3', { roughness: 0.6 })), -DX, 0, ZF);
+  // rotor: hub, three arms, three rollers
+  const rotor = new THREE.Group();
+  rotor.position.set(-DX, 0, ZF);
+  const rr = 0.0055, rc = RT + 0.0004 - rr;                             // roller radius, radius of the roller centres
+  const hub = mk(new THREE.CylinderGeometry(0.0085, 0.0085, 0.0072, 28), MAT.dark);
+  hub.rotation.x = Math.PI / 2; hub.position.z = 0.0046;
+  const cap = mk(new THREE.CylinderGeometry(0.003, 0.003, 0.0014, 6), MAT.steel);
+  cap.rotation.x = Math.PI / 2; cap.position.z = 0.0088;
+  rotor.add(hub, cap);
+  for (let i = 0; i < 3; i++) {
+    const a = i * 2 * Math.PI / 3;
+    const armM = mk(new RoundedBoxGeometry(rc, 0.0058, 0.0026, 2, 0.001), MAT.dark);
+    armM.position.set(0.5 * rc * Math.cos(a), 0.5 * rc * Math.sin(a), 0.0075);
+    armM.rotation.z = a;
+    const roller = mk(new THREE.CylinderGeometry(rr, rr, 0.0078, 24), S('#eef0f1', { roughness: 0.35 }));
+    roller.rotation.x = Math.PI / 2;
+    roller.position.set(rc * Math.cos(a), rc * Math.sin(a), 0.0042);
+    const pin = mk(new THREE.CylinderGeometry(0.0013, 0.0013, 0.0096, 10), MAT.steel);
+    pin.rotation.x = Math.PI / 2;
+    pin.position.set(rc * Math.cos(a), rc * Math.sin(a), 0.0048);
+    rotor.add(armM, roller, pin);
+  }
+  // clear cover over the head, held by four screws
+  const coverM = P({ color: '#9fb0bf', transparent: true, opacity: 0.3, roughness: 0.08, clearcoat: 1, depthWrite: false });
+  const cover = at(mk(new RoundedBoxGeometry(0.074, 0.078, 0.0024, 3, 0.001), coverM, false, false), -DX - 0.004, 0, ZF + 0.0122);
+  cover.renderOrder = 3;
+  group.add(body, trackMesh, rotor, cover);
+  [[-0.036, 0.035], [0.028, 0.035], [-0.036, -0.035], [0.028, -0.035]].forEach(([x, y]) => {
+    const post = mk(new THREE.CylinderGeometry(0.0022, 0.0022, 0.0125, 10), MAT.steel);
+    post.rotation.x = Math.PI / 2;
+    post.position.set(-DX - 0.004 + x, y, ZF + 0.0062);
+    const headS = mk(new THREE.CylinderGeometry(0.0034, 0.0034, 0.0016, 6), MAT.steel);
+    headS.rotation.x = Math.PI / 2;
+    headS.position.set(-DX - 0.004 + x, y, ZF + 0.0142);
+    group.add(post, headS);
+  });
+  // stepper motor behind the rotor
+  const motor = at(mk(new RoundedBoxGeometry(0.042, 0.042, 0.034, 2, 0.003), MAT.dark), -DX, 0, ZF - 0.05 - 0.017);
+  const motorEnd = at(mk(new RoundedBoxGeometry(0.042, 0.042, 0.006, 2, 0.002), MAT.steel), -DX, 0, ZF - 0.05 - 0.037);
+  group.add(motor, motorEnd);
+  // small display, knob, lamp
+  const cv = document.createElement('canvas');
+  cv.width = 320; cv.height = 176;
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const bezel = at(mk(new RoundedBoxGeometry(0.056, 0.034, 0.003, 2, 0.002), MAT.dark, false, true), -0.058, -0.070, ZF + 0.0008);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.0275), new THREE.MeshBasicMaterial({ map: t }));
+  screen.position.set(-0.058, -0.070, ZF + 0.0025);
+  const knob = mk(new THREE.CylinderGeometry(0.0085, 0.0095, 0.011, 28), S('#3b444e', { roughness: 0.45 }));
+  knob.rotation.x = Math.PI / 2;
+  knob.position.set(-0.014, -0.070, ZF + 0.0055);
+  const mark = at(mk(new THREE.BoxGeometry(0.0012, 0.006, 0.0006), S('#e9edf0', { roughness: 0.5 }), false, false), -0.014, -0.0665, ZF + 0.0112);
+  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.0016, 12), new THREE.MeshBasicMaterial({ color: 0x2e7d32 }));
+  lamp.rotation.x = Math.PI / 2;
+  lamp.position.set(-0.014, -0.090, ZF + 0.0008);
+  // pole clamp
+  const clampB = at(mk(new RoundedBoxGeometry(0.062, 0.06, 0.054, 2, 0.006), S('#5d6b78', { roughness: 0.45 })), -0.126, -0.02, -0.014);
+  const screw = mk(new THREE.CylinderGeometry(0.011, 0.011, 0.014, 7), MAT.dark);
+  screw.rotation.x = Math.PI / 2;
+  screw.position.set(-0.135, -0.02, 0.02);
+  group.add(bezel, screen, knob, mark, lamp, clampB, screw);
+  let last = '';
+  const setScreen = (state, rate, vol) => {
+    const key = `${state}|${rate}|${vol === null ? '' : vol.toFixed(1)}`;
+    if (key === last) return;
+    last = key;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#05080b'; c.fillRect(0, 0, 320, 176);
+    c.fillStyle = state === 'stopped' ? '#ff8a7a' : '#bfe9ff';
+    c.font = '600 26px "Consolas", "Courier New", monospace'; c.textAlign = 'left';
+    c.fillText(state === 'stopped' ? 'STOP' : (state === 'kvo' ? 'KVO' : 'RUN'), 14, 34);
+    c.fillStyle = '#eaf6ff'; c.font = '700 70px "Consolas", "Courier New", monospace';
+    c.fillText(String(rate), 14, 108);
+    c.font = '26px "Consolas", "Courier New", monospace'; c.fillText('mL/h', 226, 108);
+    c.fillStyle = '#8fb3c7';
+    c.fillText(vol === null ? '' : `${vol.toFixed(1)} mL`, 14, 156);
+    t.needsUpdate = true;
+  };
+  setScreen('run', 0, null);
+  // centre line of the tube through the head, in scene coordinates for a rotor at height yp: down the tube
+  // line, into the track, half a turn round the rotor, out and down again
+  const reach = RT + RB, halfLen = Math.PI * RB / 2 + (DX - RB) + Math.PI * RT / 2;
+  const tubePath = (yp) => {
+    const pts = [];
+    for (let i = 0; i <= 4; i++) { const a = -i * Math.PI / 8; pts.push(new V3(-RB + RB * Math.cos(a), yp + reach + RB * Math.sin(a), 0)); }
+    pts.push(new V3(-(RB + DX) / 2, yp + RT, 0));
+    for (let i = 0; i <= 12; i++) { const a = Math.PI / 2 + i * Math.PI / 12; pts.push(new V3(-DX + RT * Math.cos(a), yp + RT * Math.sin(a), 0)); }
+    pts.push(new V3(-(RB + DX) / 2, yp - RT, 0));
+    for (let i = 0; i <= 4; i++) { const a = Math.PI / 2 - i * Math.PI / 8; pts.push(new V3(-RB + RB * Math.cos(a), yp - reach + RB * Math.sin(a), 0)); }
+    return pts;
+  };
+  // liquid moved by one turn of the drawn rotor: lumen area times the length of the track circle (display only)
+  const volPerTurn = Math.PI * (GEO.tube_id_m / 2) ** 2 * 2 * Math.PI * RT;
+  const setRotor = (angle) => { rotor.rotation.z = angle; };
+  return { group, lamp, setScreen, setRotor, tubePath, reach, halfLen, volPerTurn, labelOffset: new V3(0.012, 0.062, 0) };
 }
 
 // ------------------------------------------------------------------ hanging tube: catenary of a given length between two points
@@ -928,7 +1048,58 @@ function buildArm(GEO) {
   return { shoulder, elbow, fore, route, swell };
 }
 
+// ------------------------------------------------------------------ head of the patient from a file
+// Reads the binary glTF file written by tools/build_patient_head.py (a head made from the CC0 data of the MakeHuman
+// project). This is no general glTF reader: one mesh, each part with positions, normals, texture coordinates,
+// 32 bit indices and one colour texture. Returns null when the file is missing, and the view then draws the head
+// that is built in code. Display only.
+export async function loadHeadModel(url) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const buf = await r.arrayBuffer(), dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x46546C67) return null;
+    const jl = dv.getUint32(12, true), b0 = 20 + jl + 8;
+    const doc = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl)));
+    const span = (i) => { const v = doc.bufferViews[i]; return [b0 + (v.byteOffset || 0), v.byteLength]; };
+    const arr = (i, T, n) => { const a = doc.accessors[i], o = span(a.bufferView)[0]; return new T(buf.slice(o, o + a.count * n * T.BYTES_PER_ELEMENT)); };
+    const group = new THREE.Group();
+    for (const p of doc.meshes[0].primitives) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(arr(p.attributes.POSITION, Float32Array, 3), 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(arr(p.attributes.NORMAL, Float32Array, 3), 3));
+      g.setAttribute('uv', new THREE.BufferAttribute(arr(p.attributes.TEXCOORD_0, Float32Array, 2), 2));
+      g.setIndex(new THREE.BufferAttribute(arr(p.indices, Uint32Array, 1), 1));
+      const m = doc.materials[p.material], img = doc.images[doc.textures[m.pbrMetallicRoughness.baseColorTexture.index].source];
+      const [o, l] = span(img.bufferView);
+      const t = new THREE.Texture(await createImageBitmap(new Blob([new Uint8Array(buf, o, l)], { type: img.mimeType })));
+      t.flipY = false;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      t.needsUpdate = true;
+      let mat;
+      if (m.name === 'skin') mat = P({ map: t, roughness: 0.56, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffb59a'), clearcoat: 0.04, clearcoatRoughness: 0.6 });
+      else if (m.name === 'hair') mat = S('#ffffff', { map: t, roughness: 0.62, side: THREE.DoubleSide, alphaTest: 0.55 });
+      else mat = S('#ffffff', { map: t, roughness: 0.8, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+      const mesh = mk(g, mat, m.name === 'skin' || m.name === 'hair', m.name === 'skin' || m.name === 'hair');
+      mesh.name = m.name;
+      if (m.name !== 'skin' && m.name !== 'hair') mesh.renderOrder = 2;
+      group.add(mesh);
+      if (m.name === 'hair') {
+        // second pass for the thin strands at the edge of the hair: blended, without writing depth
+        const soft = mk(g, S('#ffffff', { map: t, roughness: 0.62, side: THREE.DoubleSide, transparent: true, depthWrite: false, alphaTest: 0.03 }), false, false);
+        soft.renderOrder = 1;
+        group.add(soft);
+      }
+    }
+    return { group, info: doc.asset.extras || {} };
+  } catch (e) {
+    return null;
+  }
+}
+
 const GOWN = new THREE.Color('#dfe8e2'), GOWN2 = new THREE.Color('#9dbfb4');
+const HEAD_AT = [0, -0.022, 0.045];
 function gownMat() { return S('#dfe8e2', { roughness: 0.95, side: THREE.DoubleSide }); }
 
 // ear in head coordinates for |x|: a thin disc that stands off the head at the back, with a hollow inside the rim
@@ -1093,7 +1264,8 @@ function buildHead() {
   return g;
 }
 
-export function buildPatient(GEO) {
+// headModel: the result of loadHeadModel, or null for the head that is built in code
+export function buildPatient(GEO, headModel = null) {
   const group = new THREE.Group();          // moves with the bed
   const base = new THREE.Group();           // stands on the floor
   const XMID = 0.21;                         // body midline
@@ -1180,7 +1352,13 @@ export function buildPatient(GEO) {
   group.add(cloth(BZ0 - 0.012, BZ0 + 0.085, 14, 0.0035, () => W1, -0.05));
   // upper body in a gown, head
   // the head is turned a little towards the arm with the cannula and bent forward by the pillow
-  const head = buildHead();
+  let head;
+  if (headModel) {
+    // the file has its origin at the top of the neck; HEAD_AT puts that point where the head built in code has it
+    head = new THREE.Group();
+    headModel.group.position.set(HEAD_AT[0], HEAD_AT[1], HEAD_AT[2]);
+    head.add(headModel.group);
+  } else head = buildHead();
   head.position.set(XMID, YM + 0.128, -0.538);
   head.rotation.set(0.10, 0, 0.26);
   head.updateMatrix();
@@ -1202,7 +1380,8 @@ export function buildPatient(GEO) {
   };
   group.add(mk(polygonise(gownD, [XMID - 0.20, YM + 0.002, -0.47], [XMID + 0.20, YM + 0.16, -0.21], 0.0035, gcol), S('#ffffff', { vertexColors: true, roughness: 0.95 })));
   const nk0 = new V3(0, -0.0228, 0.060).applyMatrix4(head.matrix), nk1 = new V3(0, -0.0482, 0.150).applyMatrix4(head.matrix);
-  const chestD = (x, y, z) => Math.max(smin(torsoD(x, y, z) + 0.003, cone(x, y, z, [nk0.x, nk0.y, nk0.z], [nk1.x, nk1.y, nk1.z], 0.0279, 0.0321), 0.022), neckCut(x, z) - 0.010);
+  // with a head from a file the neck comes with it; the neck built here is left out
+  const chestD = (x, y, z) => Math.max(headModel ? torsoD(x, y, z) + 0.003 : smin(torsoD(x, y, z) + 0.003, cone(x, y, z, [nk0.x, nk0.y, nk0.z], [nk1.x, nk1.y, nk1.z], 0.0279, 0.0321), 0.022), neckCut(x, z) - 0.010);
   group.add(mk(polygonise(chestD, [XMID - 0.062, YM + 0.01, -0.505], [XMID + 0.062, YM + 0.14, -0.398], 0.0025, skinColour), skinMat()));
   const rim = [];
   for (let i = 0; i <= 60; i++) {
@@ -1265,5 +1444,7 @@ export function buildPatient(GEO) {
     return { edge, pts, len };
   };
   const site = () => { group.updateMatrixWorld(true); return arm.fore.localToWorld(new V3(0, 0.012, 0)); };
-  return { group, base, setLift, setHeight, tubePoints, site, swell: arm.swell, MAX_LIFT };
+  // world matrix of the forearm, for a camera that stays with the hand
+  const foreMatrix = () => { group.updateMatrixWorld(true); return arm.fore.matrixWorld; };
+  return { group, base, setLift, setHeight, tubePoints, site, foreMatrix, swell: arm.swell, MAX_LIFT };
 }

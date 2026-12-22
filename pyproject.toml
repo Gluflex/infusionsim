@@ -47,7 +47,7 @@ infusionsim = "infusionsim.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-infusionsim = ["data/**/*.yaml", "data/**/*.csv", "data/**/*.md", "viewer/*.html", "viewer/*.js", "viewer/vendor/*"]
+infusionsim = ["data/**/*.yaml", "data/**/*.csv", "data/**/*.md", "viewer/*.html", "viewer/*.js", "viewer/vendor/*", "viewer/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

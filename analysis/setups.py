@@ -43,7 +43,8 @@ def one(job):
 def main(seed: int = 0) -> None:
     from infusionsim.view import load_setups
     cat = load_setups()
-    keys = list(cat["setups"])
+    # a setup with the key `needs` is not run by sim.run (the firmware in its bench loop); it has no row here
+    keys = [k for k, v in cat["setups"].items() if not v.get("needs")]
     jobs = [(k, d, seed) for d in ("none", "bad_day") for k in keys]
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=6) as ex:
